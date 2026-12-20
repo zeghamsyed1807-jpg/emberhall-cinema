@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Movies | EmberHall Cinema</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="trailer.js" defer></script>
+  <style>
+    .catalog { padding: 150px 8% 80px; min-height: 100vh; }
+    .catalog h1 { font: 900 clamp(38px,6vw,75px) Orbitron,sans-serif; margin:20px 0; }
+    .catalog h1 span { color: var(--red); }
+    .catalog-controls { display:flex; gap:15px; flex-wrap:wrap; margin:35px 0; }
+    .catalog-controls input,.catalog-controls select {
+      background:#151121; color:white; border:1px solid #383044;
+      padding:15px 18px; min-width:190px;
+    }
+    .catalog-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:25px; }
+    .catalog-card { display:block; color:inherit; background:#110e1b; border:1px solid var(--border); overflow:hidden; transition:border-color .25s,transform .25s; }
+    .catalog-card:hover { border-color:rgba(255,189,69,.55); transform:translateY(-4px); }
+    .catalog-card img { width:100%; height:340px; object-fit:cover; }
+    .catalog-card .details { padding:18px; }
+    .catalog-card h3 { font:700 13px Orbitron,sans-serif; }
+    .catalog-card p { color:var(--muted); font-size:11px; margin:12px 0; }
+    .catalog-card .card-cta { color:var(--gold); font-size:11px; font-weight:800; }
+    @media(max-width:900px) { .catalog-grid { grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:500px) { .catalog-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+<header class="navbar" id="top">
+  <a href="index.html" class="logo">EMBER<span>HALL</span></a>
+  <nav id="navigation">
+    <a href="index.html">Home</a>
+    <a href="movies.html" class="active">Movies</a>
+    <a href="index.html#experience">Experience</a>
+    <a href="about.html">About</a>
+  </nav>
+  <a href="index.html" class="nav-btn">HOME ↗</a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main class="catalog">
+  <span class="section-tag">DISCOVER YOUR NEXT STORY</span>
+  <h1>EXPLORE <span>MOVIES.</span></h1>
+  <p style="color:#aaa">Choose your next cinematic adventure.</p>
+
+  <div class="catalog-controls">
+    <input id="movieSearch" type="search" placeholder="Search movies...">
+    <select id="genreFilter">
+      <option value="all">All genres</option>
+      <option value="Sci-Fi">Sci-Fi</option>
+      <option value="Drama">Drama</option>
+      <option value="Action">Action</option>
+      <option value="Thriller">Thriller</option>
+      <option value="Adventure">Adventure</option>
+      <option value="Animation">Animation</option>
+      <option value="Comedy">Comedy</option>
+    </select>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid"></div>
+  <p id="emptyMessage" hidden style="color:#aaa">No movies found.</p>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">EMBER<span>HALL</span></a>
+      <span class="footer-kicker">CINEMA, REIMAGINED</span>
+      <p>Big-screen stories, immersive sound, and nights worth remembering.</p>
+    </div>
+    <div class="footer-column">
+      <h2>EXPLORE</h2>
+      <nav class="footer-nav" aria-label="Explore">
+        <a href="movies.html">Now showing</a>
+        <a href="movie_details.html?id=dune">Featured film</a>
+        <a href="about.html">Our universe</a>
+      </nav>
+    </div>
+    <div class="footer-column">
+      <h2>THE EXPERIENCE</h2>
+      <nav class="footer-nav" aria-label="The experience">
+        <a href="index.html#experience">Cinema experience</a>
+        <a href="about.html#feedback">Guest feedback</a>
+        <a href="movies.html">Book a seat</a>
+      </nav>
+    </div>
+    <div class="footer-cta">
+      <span class="footer-kicker">YOUR NEXT STORY</span>
+      <h2>Ready for the big screen?</h2>
+      <a href="movies.html" class="footer-cta-link">Find your film <span>↗</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EMBERHALL CINEMA. ALL RIGHTS RESERVED.</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </div>
+</footer>
+<script src="animation.js"></script>
+<script src="main.js"></script>
+<script src="movies.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

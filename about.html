@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Universe | EmberHall Cinema</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="animation.css">
+<link rel="stylesheet" href="responsive.css">
+<style>
+.about-hero {min-height:650px;padding:180px 9% 100px;display:flex;align-items:center;background:linear-gradient(90deg,#080611 5%,rgba(8,6,17,.6)),url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?w=1800') center/cover}
+.about-hero h1 {font:900 clamp(42px,8vw,90px) Orbitron,sans-serif;margin:25px 0}
+.about-hero h1 span {color:var(--red)}
+.about-hero p {max-width:550px;color:#bbb;line-height:2}
+.about-block {padding:100px 9%;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-block h2 {font:800 40px Orbitron,sans-serif;margin:20px 0}
+.about-block p {color:#aaa;line-height:2}
+.about-image {width:100%;height:400px;object-fit:cover}
+.about-stats {padding:70px 9%;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:25px;background:#100d1b}
+.about-stats strong {display:block;font:800 35px Orbitron,sans-serif;color:var(--gold);margin-bottom:12px}
+.about-stats span {font-size:10px;color:#aaa;letter-spacing:2px}
+.feedback-section {padding:100px 9%;background:#0d0a19}
+.feedback-heading {text-align:center;margin-bottom:42px}
+.feedback-heading h2 {font:900 clamp(30px,5vw,52px) Orbitron,sans-serif;margin:18px 0}
+.feedback-note {color:#8f899b;font-size:11px;line-height:1.7}
+.feedback-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.feedback-card {padding:26px;background:#151121;border:1px solid var(--border);transition:transform .3s,border-color .3s,box-shadow .3s}
+.feedback-card:hover {transform:translateY(-7px);border-color:rgba(255,189,69,.55);box-shadow:0 16px 38px #0005}
+.feedback-stars {color:var(--gold);letter-spacing:3px;margin-bottom:18px}
+.feedback-card blockquote {color:#ddd;line-height:1.8;font-size:14px}
+.feedback-card cite {display:block;margin-top:18px;color:#9e97ac;font-size:10px;font-style:normal;letter-spacing:1px}
+@media(max-width:700px){.about-block{grid-template-columns:1fr}.about-stats{grid-template-columns:1fr}.about-image{height:280px}}
+@media(max-width:700px){.feedback-section{padding:70px 7%}.feedback-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="navbar" id="top">
+<a href="index.html" class="logo">EMBER<span>HALL</span></a>
+<nav id="navigation"><a href="index.html">Home</a><a href="movies.html">Movies</a><a href="index.html#experience">Experience</a><a class="active" href="#feedback">Guest Feedback</a></nav>
+<a href="movies.html" class="nav-btn">EXPLORE FILMS ↗</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<section class="about-hero">
+<div>
+<span class="section-tag">WELCOME TO OUR UNIVERSE</span>
+<h1>MORE THAN<br><span>JUST CINEMA.</span></h1>
+<p>We believe cinema is not simply something you watch. It is something you feel, experience and remember. Welcome to EmberHall, where imagination meets the big screen.</p>
+</div>
+</section>
+
+<section class="about-block">
+<div>
+<span class="section-tag">OUR PHILOSOPHY</span>
+<h2>BUILT FOR THE LOVE OF STORIES.</h2>
+<p>From extraordinary visuals to immersive sound and comfortable seating, every detail is designed around one thing: making your movie experience unforgettable.</p>
+</div>
+<img class="about-image" src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1000" alt="Cinema auditorium">
+</section>
+
+<section class="about-stats">
+<div><strong>4K</strong><span>ULTRA HD VISUALS</span></div>
+<div><strong>360°</strong><span>IMMERSIVE SOUND</span></div>
+<div><strong>100%</strong><span>CINEMA PASSION</span></div>
+</section>
+
+<section class="feedback-section" id="feedback">
+  <div class="feedback-heading">
+    <span class="section-tag">THE EMBERHALL FEELING</span>
+    <h2>MADE FOR <span style="color:var(--red)">MOVIE LOVERS.</span></h2>
+    <p class="feedback-note">Illustrative guest feedback — replace these sample quotes with verified customer reviews.</p>
+  </div>
+  <div class="feedback-grid">
+    <article class="feedback-card">
+      <div class="feedback-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“The huge screen and immersive sound make every film feel like an event.”</blockquote>
+      <cite>— SAMPLE GUEST</cite>
+    </article>
+    <article class="feedback-card">
+      <div class="feedback-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“A comfortable, welcoming place to make movie night feel special.”</blockquote>
+      <cite>— SAMPLE GUEST</cite>
+    </article>
+    <article class="feedback-card">
+      <div class="feedback-stars" aria-label="5 out of 5 stars">★★★★★</div>
+      <blockquote>“Great films, a warm atmosphere, and a screen worth coming back for.”</blockquote>
+      <cite>— SAMPLE GUEST</cite>
+    </article>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">EMBER<span>HALL</span></a>
+      <span class="footer-kicker">CINEMA, REIMAGINED</span>
+      <p>Big-screen stories, immersive sound, and nights worth remembering.</p>
+    </div>
+    <div class="footer-column">
+      <h2>EXPLORE</h2>
+      <nav class="footer-nav" aria-label="Explore">
+        <a href="movies.html">Now showing</a>
+        <a href="movie_details.html?id=dune">Featured film</a>
+        <a href="about.html">Our universe</a>
+      </nav>
+    </div>
+    <div class="footer-column">
+      <h2>THE EXPERIENCE</h2>
+      <nav class="footer-nav" aria-label="The experience">
+        <a href="index.html#experience">Cinema experience</a>
+        <a href="about.html#feedback">Guest feedback</a>
+        <a href="movies.html">Book a seat</a>
+      </nav>
+    </div>
+    <div class="footer-cta">
+      <span class="footer-kicker">YOUR NEXT STORY</span>
+      <h2>Ready for the big screen?</h2>
+      <a href="movies.html" class="footer-cta-link">Find your film <span>↗</span></a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 EMBERHALL CINEMA. ALL RIGHTS RESERVED.</span>
+    <a href="#top">BACK TO TOP ↑</a>
+  </div>
+</footer>
+<script src="main.js"></script>
+<script src="animation.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

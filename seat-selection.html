@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3D Auditorium | EmberHall</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<header class="navbar">
+<a href="index.html" class="logo">EMBER<span>HALL</span></a>
+<nav id="navigation">
+  <a href="index.html">Home</a>
+  <a class="active" href="movies.html">Movies</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="about.html#feedback">Guest Feedback</a>
+  <a href="about.html">About</a>
+</nav>
+<a href="movies.html" class="nav-btn">BACK TO MOVIES ↗</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main class="booking-page">
+  <span class="section-tag">YOUR PRIVATE CINEMA EXPERIENCE</span>
+  <h1 class="booking-heading">CHOOSE YOUR <span>SEAT.</span></h1>
+  <p class="booking-subtitle">Select your favourite seats in our immersive auditorium.</p>
+  <p class="booking-screening" id="selectedScreening" aria-live="polite"></p>
+
+  <div class="seat-camera-controls" role="group" aria-label="Auditorium camera views">
+    <span>VIEW</span>
+    <button type="button" class="active" data-camera-view="front">Front</button>
+    <button type="button" data-camera-view="top">Top</button>
+    <button type="button" data-camera-view="left">Left</button>
+    <button type="button" data-camera-view="right">Right</button>
+  </div>
+  <div class="seat-zoom-controls" role="group" aria-label="Seat map zoom controls">
+    <span>DRAG TO ORBIT · SCROLL TO ZOOM</span>
+    <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <output id="zoomLevel" aria-live="polite">100%</output>
+    <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+    <button type="button" data-zoom="reset">Reset</button>
+  </div>
+
+  <div class="screen-container">
+    <div class="screen-glow"></div>
+    <div class="cinema-screen">SCREEN</div>
+  </div>
+
+  <div id="auditorium" class="auditorium">
+    <div class="auditorium-loading">PREPARING YOUR AUDITORIUM...</div>
+  </div>
+
+  <div class="seat-legend">
+    <span><i class="seat-dot silver"></i> Silver · PKR 700</span>
+    <span><i class="seat-dot gold"></i> Gold · PKR 1,100</span>
+    <span><i class="seat-dot platinum"></i> Platinum · PKR 1,600</span>
+    <span><i class="seat-dot selected"></i> Selected</span>
+    <span><i class="seat-dot occupied"></i> Occupied</span>
+  </div>
+
+  <section class="snack-menu" aria-labelledby="snackHeading">
+    <div class="snack-heading">
+      <div>
+        <span class="section-tag">MAKE IT A MOVIE NIGHT</span>
+        <h2 id="snackHeading">ADD <span>SNACKS.</span></h2>
+      </div>
+      <p>Sample prices — update them to match your cinema menu.</p>
+    </div>
+    <div class="snack-grid">
+      <label class="snack-item" data-name="Classic Popcorn" data-price="500">
+        <span class="snack-icon" aria-hidden="true">🍿</span>
+        <span class="snack-name">Classic Popcorn</span>
+        <span class="snack-price">PKR 500</span>
+        <span class="snack-quantity">Quantity
+          <input type="number" name="snack-popcorn" min="0" max="10" value="0" inputmode="numeric">
+        </span>
+      </label>
+      <label class="snack-item" data-name="Chilled Drink" data-price="300">
+        <span class="snack-icon" aria-hidden="true">🥤</span>
+        <span class="snack-name">Chilled Drink</span>
+        <span class="snack-price">PKR 300</span>
+        <span class="snack-quantity">Quantity
+          <input type="number" name="snack-drink" min="0" max="10" value="0" inputmode="numeric">
+        </span>
+      </label>
+      <label class="snack-item" data-name="Popcorn + Drink Combo" data-price="700">
+        <span class="snack-icon" aria-hidden="true">🍿</span>
+        <span class="snack-name">Popcorn + Drink Combo</span>
+        <span class="snack-price">PKR 700</span>
+        <span class="snack-quantity">Quantity
+          <input type="number" name="snack-combo" min="0" max="10" value="0" inputmode="numeric">
+        </span>
+      </label>
+    </div>
+  </section>
+
+  <section class="booking-summary">
+    <div class="booking-summary-main">
+      <div>
+        <span class="summary-label">SELECTED SEATS</span>
+        <h3 id="selectedSeats">None selected</h3>
+      </div>
+      <div>
+        <span class="summary-label">SEATS + SNACKS</span>
+        <p id="priceBreakdown">Seats PKR 0 · Snacks PKR 0</p>
+      </div>
+      <div>
+        <span class="summary-label">TOTAL PRICE</span>
+        <h2 id="totalPrice">PKR 0</h2>
+      </div>
+    </div>
+    <fieldset class="payment-options">
+      <legend>PAYMENT METHOD</legend>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="JazzCash">
+        <span class="payment-option-card">
+          <span class="payment-option-icon" aria-hidden="true">J</span>
+          <span class="payment-option-copy"><strong>JazzCash</strong><small>Mobile wallet</small></span>
+          <span class="payment-option-check" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="Easypaisa">
+        <span class="payment-option-card">
+          <span class="payment-option-icon easypaisa" aria-hidden="true">E</span>
+          <span class="payment-option-copy"><strong>Easypaisa</strong><small>Mobile wallet</small></span>
+          <span class="payment-option-check" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="Card">
+        <span class="payment-option-card">
+          <span class="payment-option-icon card-icon" aria-hidden="true">▰</span>
+          <span class="payment-option-copy"><strong>Debit / Credit</strong><small>Card checkout</small></span>
+          <span class="payment-option-check" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="QR Payment">
+        <span class="payment-option-card">
+          <span class="payment-option-icon qr-icon" aria-hidden="true">▦</span>
+          <span class="payment-option-copy"><strong>QR Payment</strong><small>Scan to pay</small></span>
+          <span class="payment-option-check" aria-hidden="true"></span>
+        </span>
+      </label>
+      <label class="payment-option">
+        <input type="radio" name="paymentMethod" value="Pay at Counter" checked>
+        <span class="payment-option-card">
+          <span class="payment-option-icon counter-icon" aria-hidden="true">⌂</span>
+          <span class="payment-option-copy"><strong>At the cinema</strong><small>Pay at counter</small></span>
+          <span class="payment-option-check" aria-hidden="true"></span>
+        </span>
+      </label>
+    </fieldset>
+    <div class="payment-detail-panel" id="paymentDetails" aria-live="polite" hidden>
+      <div class="payment-detail-copy">
+        <span class="summary-label">SELECTED PAYMENT</span>
+        <strong id="paymentDetailsTitle"></strong>
+        <p id="paymentDetailsDescription"></p>
+        <div class="wallet-verification" id="walletVerification" hidden>
+          <label for="walletPhone">Mobile wallet number</label>
+          <div class="wallet-input-row">
+            <input id="walletPhone" type="tel" inputmode="tel" autocomplete="off"
+              maxlength="16" placeholder="03XX XXXXXXX" aria-describedby="walletVerifyStatus walletDemoHint">
+            <button type="button" class="wallet-action" id="sendDemoCode">Send demo code</button>
+          </div>
+          <div class="wallet-otp-step" id="walletOtpStep" hidden>
+            <label for="walletOtp">Demo verification code</label>
+            <div class="wallet-input-row">
+              <input id="walletOtp" type="text" inputmode="numeric" autocomplete="one-time-code"
+                maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code">
+              <button type="button" class="wallet-action" id="verifyDemoOtp">Verify number</button>
+            </div>
+          </div>
+          <p class="wallet-verification-status" id="walletVerifyStatus" role="status"></p>
+          <p class="wallet-demo-note" id="walletDemoHint">Demo only: the number stays in this page; no SMS is sent or payment processed.</p>
+        </div>
+      </div>
+      <span class="payment-demo-badge"><i></i> DEMO · NOT CONNECTED</span>
+      <div class="demo-qr" id="demoQr" role="img"
+        aria-label="Illustrative demo QR placeholder. It is not scannable and cannot accept payment."
+        hidden>DEMO</div>
+    </div>
+    <p class="payment-notice" id="paymentNotice" role="status">
+      Demo booking only. No payment is processed.
+    </p>
+    <button class="primary-btn" id="continueBooking" disabled>CONFIRM BOOKING ↗</button>
+  </section>
+</main>
+
+<script src="main.js"></script>
+<script src="auditorium.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,216 @@
+
+@media (max-width: 1000px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .navbar nav {
+    gap: clamp(4px,.7vw,7px);
+  }
+
+  .navbar nav a {
+    font-size: 9.5px;
+  }
+
+  .navbar nav .nav-auth-link {
+    padding: 7px 9px;
+  }
+
+  .nav-btn {
+    padding: 11px 14px;
+  }
+
+  .hero {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .movie-grid {
+    gap: 18px;
+  }
+
+  .poster {
+    height: 320px;
+  }
+
+  .experience-section {
+    gap: 35px;
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .experience-circle {
+    width: 290px;
+    height: 290px;
+  }
+
+  .circle-two {
+    width: 220px;
+    height: 220px;
+  }
+}
+
+@media (max-width: 700px) {
+  .navbar {
+    height: 70px;
+  }
+
+  .navbar nav {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    flex-direction: column;
+    gap: 25px;
+    background: rgba(8,6,17,.98);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .navbar nav.open {
+    display: flex;
+  }
+
+  .nav-btn {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .hero {
+    min-height: 750px;
+    height: auto;
+    padding: 150px 7% 90px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px,8.6vw,58px);
+    letter-spacing: -3px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-stats {
+    gap: 25px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stats strong {
+    font-size: 19px;
+  }
+
+  .hero-side-text {
+    display: none;
+  }
+
+  .scroll-indicator {
+    left: 7%;
+    font-size: 8px;
+  }
+
+  .section {
+    padding: 75px 6%;
+  }
+
+  .section-heading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .section-heading h2 {
+    font-size: 36px;
+  }
+
+  .movie-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .poster {
+    height: 440px;
+  }
+
+  .poster-overlay {
+    opacity: 1;
+    transform: none;
+  }
+
+  .experience-section {
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 65px 7%;
+  }
+
+  .experience-visual {
+    height: 350px;
+  }
+
+  .experience-circle {
+    width: 270px;
+    height: 270px;
+  }
+
+  .circle-two {
+    width: 200px;
+    height: 200px;
+  }
+
+  .experience-content h2 {
+    font-size: 36px;
+  }
+
+  .booking-banner {
+    min-height: 430px;
+    padding: 70px 6%;
+  }
+
+  .booking-banner h2 {
+    font-size: 35px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 32px 22px;
+    padding-bottom: 40px;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 740px) {
+  .navbar .nav-btn {display:none}
+}
+
+@media (max-width: 400px) {
+  .logo {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    align-items: center;
+    flex-direction: column;
+  }
+
+  .poster {
+    height: 350px;
+  }
+
+  .hero-stats {
+    gap: 18px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18px 0;
+    line-height: 1.8;
+  }
+}

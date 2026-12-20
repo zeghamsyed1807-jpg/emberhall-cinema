@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Movie Details | EmberHall</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="responsive.css">
+<style>
+.details-page { min-height:100vh; padding:150px 9% 80px; }
+.details-layout { display:grid; grid-template-columns:330px 1fr; gap:55px; margin-top:40px; align-items:center; }
+.details-layout img { width:100%; border:1px solid var(--border); box-shadow:0 20px 70px #000; }
+.details-copy h1 { font:900 clamp(30px,5vw,60px) Orbitron,sans-serif; margin:18px 0; }
+.details-copy p { color:#aaa; line-height:1.9; margin:20px 0; }
+.movie-meta { color:var(--gold); font-size:12px; letter-spacing:1px; }
+.show-dates { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px; margin:16px 0 28px; }
+.show-dates button,.showtimes button { background:#181324; border:1px solid #393244; color:#c8c1d2; cursor:pointer; transition:.2s; }
+.show-dates button { min-height:74px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:8px 4px; }
+.show-dates button span,.show-dates button small { color:#a49cad; font-size:9px; }
+.show-dates button strong { color:#fff; font:700 15px Orbitron,sans-serif; }
+.show-dates button.selected,.showtimes button.selected { border-color:var(--gold); background:rgba(255,189,69,.15); color:var(--gold); }
+.showtimes { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 25px; }
+.showtimes button { padding:12px 16px; }
+.schedule-note { color:#a49cad; font-size:10px; line-height:1.6; margin-top:12px; }
+#bookMovie.is-disabled { opacity:.45; filter:grayscale(.5); }
+@media(max-width:700px) { .show-dates { grid-template-columns:repeat(4,minmax(0,1fr)); } }
+@media(max-width:400px) { .show-dates { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:700px) { .details-layout { grid-template-columns:1fr; } .details-layout img { max-width:300px; } }
+</style>
+</head>
+<body>
+<header class="navbar">
+<a href="index.html" class="logo">EMBER<span>HALL</span></a>
+<nav id="navigation"><a href="index.html">Home</a><a class="active" href="movies.html">Movies</a><a href="index.html#experience">Experience</a><a href="about.html#feedback">Guest Feedback</a><a href="about.html">About</a></nav>
+<a href="movies.html" class="nav-btn">ALL MOVIES</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main class="details-page">
+<span class="section-tag">THE CINEMATIC COLLECTION</span>
+<div class="details-layout">
+<img id="detailPoster" alt="Movie poster">
+<div class="details-copy">
+<div class="movie-meta" id="detailMeta"></div>
+<h1 id="detailTitle">Loading movie...</h1>
+<p id="detailDescription"></p>
+<div class="movie-meta" id="detailRating"></div>
+<h3 style="margin-top:35px">SELECT DATE</h3>
+<div class="show-dates" id="showDates" role="group" aria-label="Select a movie date"></div>
+<p class="schedule-note">Sample schedule · choose a date to see its showtimes.</p>
+<h3 style="margin-top:22px">SELECT SHOWTIME</h3>
+<div class="showtimes" id="showtimes" role="group" aria-label="Showtimes for the selected date"></div>
+</div>
+<a href="seat-selection.html" class="primary-btn" id="bookMovie">SELECT YOUR SEATS ↗</a>
+</div>
+</div>
+</main>
+
+<script src="main.js"></script>
+<script src="movies.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

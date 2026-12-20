@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking Confirmed | EmberHall</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="booking.css">
+<link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+
+<header class="navbar">
+<a href="index.html" class="logo">EMBER<span>HALL</span></a>
+<nav id="navigation">
+  <a href="index.html">Home</a>
+  <a href="movies.html">Movies</a>
+  <a href="index.html#experience">Experience</a>
+  <a href="about.html#feedback">Guest Feedback</a>
+  <a href="about.html">About</a>
+</nav>
+<a href="index.html" class="nav-btn">HOME ↗</a>
+<button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+</header>
+
+<main class="confirmation-page">
+  <div class="success-icon">✓</div>
+  <span class="section-tag">YOUR CINEMATIC JOURNEY BEGINS</span>
+  <h1>BOOKING <span>CONFIRMED.</span></h1>
+  <p class="confirmation-subtitle">Your booking details are ready.</p>
+
+  <div class="ticket">
+    <div class="ticket-top">
+      <div>
+        <span class="summary-label">EMBERHALL CINEMA</span>
+        <h2 id="ticketMovie">Your Movie</h2>
+      </div>
+      <div class="ticket-status">DEMO BOOKING</div>
+    </div>
+
+    <div class="ticket-divider"></div>
+
+    <div class="ticket-details">
+      <div><span>MOVIE</span><strong id="confirmMovie">—</strong></div>
+      <div><span>SHOW DATE</span><strong id="confirmDate">—</strong></div>
+      <div><span>SHOWTIME</span><strong id="confirmTime">—</strong></div>
+      <div><span>SEATS</span><strong id="confirmSeats">—</strong></div>
+      <div><span>SNACKS</span><strong id="confirmSnacks">—</strong></div>
+      <div><span>TOTAL</span><strong id="confirmTotal">—</strong></div>
+      <div><span>PAYMENT</span><strong id="confirmPayment">—</strong></div>
+      <div><span>PAYMENT STATUS</span><strong id="confirmPaymentDetails">—</strong></div>
+      <div><span>REFERENCE</span><strong id="confirmReference">—</strong></div>
+    </div>
+
+    <div class="ticket-divider"></div>
+    <p class="ticket-note">
+      This is a front-end demonstration ticket, not a valid cinema admission pass.
+    </p>
+  </div>
+
+  <a href="index.html" class="primary-btn">BACK TO HOME ↗</a>
+</main>
+
+<script src="main.js"></script>
+<script src="booking.js"></script>
+<script src="chatbot.js"></script>
+</body>
+</html>

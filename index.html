@@ -1,0 +1,857 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080611">
+  <title>EMBERHALL — Cinema Beyond Reality</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animation.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="chatbot.js" defer></script>
+  <script src="trailer.js" defer></script>
+</head>
+
+<body>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <div class="loader" id="loader">
+    <div class="loader-logo">EMBER<span>HALL</span></div>
+    <div class="loader-line"><span></span></div>
+    <p>PREPARING YOUR CINEMATIC EXPERIENCE</p>
+  </div>
+
+  <header class="navbar" id="top">
+    <a href="index.html" class="logo">
+      EMBER<span>HALL</span><small> CINEMA</small>
+    </a>
+
+    <nav id="navigation">
+      <a href="index.html" class="active">Home</a>
+      <a href="movies.html">Movies</a>
+      <a href="#experience">Experience</a>
+      <a href="about.html#feedback">Guest Feedback</a>
+      <a href="about.html">About</a>
+      <a href="#authDialog" class="nav-auth-link" id="signInTrigger">SIGN IN</a>
+    </nav>
+
+    <a href="movies.html" class="nav-btn">BOOK YOUR SEAT ↗</a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+      ☰
+    </button>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+      <div class="hero-background"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-sun" id="heroSun" aria-hidden="true">
+        <div class="hero-sun-fallback"></div>
+        <canvas id="heroSunCanvas"></canvas>
+      </div>
+
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          THE FUTURE OF CINEMA IS HERE
+        </div>
+
+        <h1>
+          FEEL THE<br>
+          <span>FRAME.</span><br>
+          LIVE THE STORY.
+        </h1>
+
+        <p class="hero-description">
+          Big-screen stories. A universe of cinematic fire.
+        </p>
+
+        <div class="hero-buttons">
+          <a href="movies.html" class="primary-btn">
+            BOOK TICKETS <span>↗</span>
+          </a>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- FEATURED MOVIES -->
+
+    <section class="section movies-section" id="movies">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-tag">YOUR NEXT OBSESSION</span>
+          <h2>NOW <span>SHOWING.</span></h2>
+        </div>
+
+        <a href="movies.html" class="view-all">
+          VIEW ALL MOVIES ↗
+        </a>
+      </div>
+
+      <div class="movie-grid">
+
+        <article class="movie-card">
+          <div class="poster">
+            <img src="https://image.tmdb.org/t/p/w780/8b8R8l88Qje9dn9OE8PY05Nxl1X.jpg" alt="Dune movie poster">
+            <span class="poster-badge">FEATURED</span>
+            <div class="poster-overlay">
+              <a href="movie_details.html?id=dune" class="poster-btn">EXPLORE FILM ↗</a>
+            </div>
+          </div>
+          <div class="movie-info">
+            <div>
+              <h3>DUNE: PART TWO</h3>
+              <p>SCI-FI · ADVENTURE · 166 MIN</p>
+            </div>
+            <span class="rating">★ 8.5</span>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster">
+            <img src="https://image.tmdb.org/t/p/w780/8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg" alt="Oppenheimer movie poster">
+            <div class="poster-overlay">
+              <a href="movie_details.html?id=oppenheimer" class="poster-btn">EXPLORE FILM ↗</a>
+            </div>
+          </div>
+          <div class="movie-info">
+            <div>
+              <h3>OPPENHEIMER</h3>
+              <p>DRAMA · HISTORY · 180 MIN</p>
+            </div>
+            <span class="rating">★ 8.3</span>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster">
+            <img src="https://image.tmdb.org/t/p/w780/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg" alt="Interstellar movie poster">
+            <div class="poster-overlay">
+              <a href="movie_details.html?id=interstellar" class="poster-btn">EXPLORE FILM ↗</a>
+            </div>
+          </div>
+          <div class="movie-info">
+            <div>
+              <h3>INTERSTELLAR</h3>
+              <p>SCI-FI · DRAMA · 169 MIN</p>
+            </div>
+            <span class="rating">★ 8.7</span>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster">
+            <img src="https://image.tmdb.org/t/p/w780/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg" alt="Spider-Man: Across the Spider-Verse poster" loading="lazy">
+            <div class="poster-overlay">
+              <a href="movie_details.html?id=spider-verse" class="poster-btn">EXPLORE FILM ↗</a>
+            </div>
+          </div>
+          <div class="movie-info">
+            <div><h3>SPIDER-VERSE</h3><p>ANIMATION · ACTION · 140 MIN</p></div>
+            <span class="rating">★ 8.6</span>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster">
+            <img src="https://image.tmdb.org/t/p/w780/62HCnUTziyWcpDaBO2i1DX17ljH.jpg" alt="Top Gun: Maverick poster" loading="lazy">
+            <div class="poster-overlay">
+              <a href="movie_details.html?id=top-gun-maverick" class="poster-btn">EXPLORE FILM ↗</a>
+            </div>
+          </div>
+          <div class="movie-info">
+            <div><h3>TOP GUN: MAVERICK</h3><p>ACTION · DRAMA · 131 MIN</p></div>
+            <span class="rating">★ 8.2</span>
+          </div>
+        </article>
+
+        <article class="movie-card">
+          <div class="poster">
+            <img src="https://image.tmdb.org/t/p/w780/r2J02Z2OpNTctfOSN1Ydgii51I3.jpg" alt="Guardians of the Galaxy Vol. 3 poster" loading="lazy">
+            <div class="poster-overlay">
+              <a href="movie_details.html?id=guardians-vol3" class="poster-btn">EXPLORE FILM ↗</a>
+            </div>
+          </div>
+          <div class="movie-info">
+            <div><h3>GUARDIANS VOL. 3</h3><p>ADVENTURE · SCI-FI · 150 MIN</p></div>
+            <span class="rating">★ 7.9</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+
+    <section class="experience-section" id="experience">
+
+      <div class="experience-visual">
+        <div class="experience-circle circle-one"></div>
+        <div class="experience-circle circle-two"></div>
+        <div class="experience-center">EH</div>
+        <div class="experience-label">BEYOND THE SCREEN</div>
+      </div>
+
+      <div class="experience-content">
+        <span class="section-tag">NOT JUST A MOVIE THEATRE</span>
+        <h2>STEP INTO<br><span>ANOTHER WORLD.</span></h2>
+
+        <p>
+          Premium screens, immersive audio, extraordinary
+          comfort and an atmosphere built to make every
+          movie unforgettable.
+        </p>
+
+        <div class="feature-list">
+          <div><span>01</span> NEXT-GEN VISUALS</div>
+          <div><span>02</span> IMMERSIVE AUDIO</div>
+          <div><span>03</span> PREMIUM COMFORT</div>
+        </div>
+
+        <a href="about.html" class="primary-btn">
+          DISCOVER EMBERHALL ↗
+        </a>
+      </div>
+
+    </section>
+
+    <!-- BOOKING CTA -->
+
+    <section class="booking-banner">
+      <div class="booking-banner-content">
+        <span class="section-tag">YOUR SEAT IS WAITING</span>
+        <h2>THE BIG SCREEN.<br><span>THE BIG FEEL.</span></h2>
+        <p>Your next unforgettable experience starts here.</p>
+        <a href="movies.html" class="primary-btn">
+          BOOK YOUR EXPERIENCE ↗
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">EMBER<span>HALL</span></a>
+        <span class="footer-kicker">CINEMA, REIMAGINED</span>
+        <p>Big-screen stories, immersive sound, and nights worth remembering.</p>
+      </div>
+
+      <div class="footer-column">
+        <h2>EXPLORE</h2>
+        <nav class="footer-nav" aria-label="Explore">
+          <a href="movies.html">Now showing</a>
+          <a href="movie_details.html?id=dune">Featured film</a>
+          <a href="about.html">Our universe</a>
+        </nav>
+      </div>
+
+      <div class="footer-column">
+        <h2>THE EXPERIENCE</h2>
+        <nav class="footer-nav" aria-label="The experience">
+          <a href="index.html#experience">Cinema experience</a>
+          <a href="about.html#feedback">Guest feedback</a>
+          <a href="movies.html">Book a seat</a>
+        </nav>
+      </div>
+
+      <div class="footer-cta">
+        <span class="footer-kicker">YOUR NEXT STORY</span>
+        <h2>Ready for the big screen?</h2>
+        <a href="movies.html" class="footer-cta-link">Find your film <span>↗</span></a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 EMBERHALL CINEMA. ALL RIGHTS RESERVED.</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <dialog class="auth-dialog" id="authDialog" aria-labelledby="authTitle" aria-describedby="authDescription">
+    <div class="auth-card">
+      <div class="auth-dialog-top">
+        <span class="auth-kicker">EMBERHALL ACCOUNT</span>
+        <button class="auth-close" id="closeAuthDialog" type="button" aria-label="Close sign-in dialog">×</button>
+      </div>
+      <h2 id="authTitle">Welcome back</h2>
+      <p class="auth-description" id="authDescription">Sign in to pick up where your next movie night begins.</p>
+
+      <div class="auth-mode-switch" aria-label="Account options">
+        <button type="button" data-auth-mode="signin" class="is-active" aria-pressed="true">Sign in</button>
+        <button type="button" data-auth-mode="signup" aria-pressed="false">Create account</button>
+      </div>
+
+      <form class="auth-form" id="authForm">
+        <label for="authEmail">Email address</label>
+        <input id="authEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+        <div class="auth-password-label">
+          <label for="authPassword" id="authPasswordLabel">Password</label>
+          <button class="auth-text-button" id="forgotAuthPassword" type="button">Forgot password?</button>
+        </div>
+        <div class="auth-password-input">
+          <input id="authPassword" name="password" type="password" autocomplete="current-password" minlength="1" required>
+          <button class="auth-text-button" id="toggleAuthPassword" type="button" aria-label="Show password" aria-pressed="false">SHOW</button>
+        </div>
+
+        <button class="auth-submit" id="authSubmit" type="submit">SIGN IN</button>
+      </form>
+
+      <p class="auth-message" id="authMessage" role="status" aria-live="polite"></p>
+      <p class="auth-notice">Demo only: account access is not connected, and credentials are never saved or sent.</p>
+    </div>
+  </dialog>
+
+  <script src="main.js"></script>
+  <script src="animation.js"></script>
+  <script>
+    (function setupAccountDialog() {
+      const dialog = document.getElementById("authDialog");
+      const trigger = document.getElementById("signInTrigger");
+      const closeButton = document.getElementById("closeAuthDialog");
+      const form = document.getElementById("authForm");
+      const title = document.getElementById("authTitle");
+      const description = document.getElementById("authDescription");
+      const submit = document.getElementById("authSubmit");
+      const password = document.getElementById("authPassword");
+      const passwordLabel = document.getElementById("authPasswordLabel");
+      const passwordToggle = document.getElementById("toggleAuthPassword");
+      const forgotPassword = document.getElementById("forgotAuthPassword");
+      const message = document.getElementById("authMessage");
+      const modeButtons = document.querySelectorAll("[data-auth-mode]");
+      if (!dialog || !trigger || !form) return;
+
+      let mode = "signin";
+      let focusReturnElement = trigger;
+
+      function setMode(nextMode) {
+        mode = nextMode;
+        const creatingAccount = mode === "signup";
+        title.textContent = creatingAccount ? "Create your account" : "Welcome back";
+        description.textContent = creatingAccount
+          ? "Set up an EmberHall account to keep your cinema plans together."
+          : "Sign in to pick up where your next movie night begins.";
+        submit.textContent = creatingAccount ? "CREATE ACCOUNT" : "SIGN IN";
+        passwordLabel.textContent = creatingAccount ? "Create password" : "Password";
+        password.autocomplete = creatingAccount ? "new-password" : "current-password";
+        password.minLength = creatingAccount ? 8 : 1;
+        password.type = "password";
+        password.value = "";
+        passwordToggle.textContent = "SHOW";
+        passwordToggle.setAttribute("aria-label", "Show password");
+        passwordToggle.setAttribute("aria-pressed", "false");
+        forgotPassword.hidden = creatingAccount;
+        message.textContent = "";
+        message.classList.remove("is-visible");
+        modeButtons.forEach(button => {
+          const active = button.dataset.authMode === mode;
+          button.classList.toggle("is-active", active);
+          button.setAttribute("aria-pressed", String(active));
+        });
+      }
+
+      trigger.addEventListener("click", event => {
+        event.preventDefault();
+        const navigation = document.getElementById("navigation");
+        focusReturnElement = trigger;
+        if (navigation?.classList.contains("open")) {
+          navigation.classList.remove("open");
+          const menuToggle = document.getElementById("menuToggle");
+          if (menuToggle) {
+            menuToggle.textContent = "☰";
+            focusReturnElement = menuToggle;
+          }
+        }
+        setMode("signin");
+        dialog.showModal();
+        document.getElementById("authEmail").focus();
+      });
+
+      closeButton.addEventListener("click", () => dialog.close());
+      dialog.addEventListener("click", event => {
+        if (event.target === dialog) dialog.close();
+      });
+      dialog.addEventListener("cancel", event => {
+        event.preventDefault();
+        dialog.close();
+      });
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && dialog.open) {
+          event.preventDefault();
+          dialog.close();
+        }
+      });
+      dialog.addEventListener("close", () => {
+        document.getElementById("authEmail").value = "";
+        password.value = "";
+        focusReturnElement.focus();
+      });
+      modeButtons.forEach(button => {
+        button.addEventListener("click", () => setMode(button.dataset.authMode));
+      });
+
+      passwordToggle.addEventListener("click", () => {
+        const showingPassword = password.type === "password";
+        password.type = showingPassword ? "text" : "password";
+        passwordToggle.textContent = showingPassword ? "HIDE" : "SHOW";
+        passwordToggle.setAttribute("aria-label", showingPassword ? "Hide password" : "Show password");
+        passwordToggle.setAttribute("aria-pressed", String(showingPassword));
+      });
+
+      forgotPassword.addEventListener("click", () => {
+        message.textContent = "Password reset is not connected yet. No email was sent.";
+        message.classList.add("is-visible");
+      });
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        message.textContent = mode === "signup"
+          ? "Account creation is not connected yet. No account data was sent or saved."
+          : "Account sign-in is a demo only. No account data was sent or saved.";
+        message.classList.add("is-visible");
+      });
+    })();
+
+    const CONFIG = {
+      sunSize: 1, // Base sphere radius; the responsive canvas controls its on-screen size.
+      rotationSpeed: 0.075, // Automatic rotation in radians per second.
+      fireSpeed: 0.7, // Multiplier for the animated lava and plasma.
+      emberCount: 110, // Number of orbiting ember particles.
+      colors: {
+        deep: "#26020a",
+        red: "#f21b16",
+        gold: "#ff3a16",
+        hot: "#fff0bc",
+        corona: "#ff2815"
+      }
+    };
+
+    (function loadLavaSun() {
+      const container = document.getElementById("heroSun");
+      const canvas = document.getElementById("heroSunCanvas");
+      if (!container || !canvas) return;
+
+      function showFallback(error) {
+        document.body.classList.add("sun-fallback-active");
+        console.error("The 3D lava sun could not be initialized; using the static fallback.", error);
+      }
+
+      function initializeLavaSun() {
+        if (!window.THREE || !window.WebGLRenderingContext) {
+          showFallback(new Error("Three.js or WebGL is unavailable."));
+          return;
+        }
+
+        try {
+          const THREE = window.THREE;
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          const scene = new THREE.Scene();
+          const camera = new THREE.PerspectiveCamera(56, 1, 0.1, 30);
+          camera.position.z = 3.15;
+
+          const renderer = new THREE.WebGLRenderer({
+            canvas,
+            alpha: true,
+            antialias: true,
+            powerPreference: "high-performance"
+          });
+          renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+          renderer.setClearColor(0x000000, 0);
+
+          const sunGroup = new THREE.Group();
+          scene.add(sunGroup);
+
+          const sunUniforms = {
+            uTime: { value: 0 },
+            uDeep: { value: new THREE.Color(CONFIG.colors.deep) },
+            uRed: { value: new THREE.Color(CONFIG.colors.red) },
+            uGold: { value: new THREE.Color(CONFIG.colors.gold) },
+            uHot: { value: new THREE.Color(CONFIG.colors.hot) }
+          };
+
+          const sunVertexShader = `
+            varying vec3 vPosition;
+            varying vec3 vNormal;
+            varying vec3 vViewPosition;
+
+            float hash31(vec3 p) {
+              p = fract(p * 0.1031);
+              p += dot(p, p.yzx + 33.33);
+              return fract((p.x + p.y) * p.z);
+            }
+
+            float noise3(vec3 p) {
+              vec3 i = floor(p);
+              vec3 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(mix(hash31(i), hash31(i + vec3(1.0, 0.0, 0.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+                mix(mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), f.x), f.y),
+                f.z
+              );
+            }
+
+            void main() {
+              float detail = noise3(position * 5.0) * 0.55 + noise3(position * 11.0) * 0.3 + noise3(position * 23.0) * 0.15;
+              vec3 displaced = position + normal * ((detail - 0.5) * 0.035);
+              vec4 viewPosition = modelViewMatrix * vec4(displaced * ${CONFIG.sunSize.toFixed(1)}, 1.0);
+              vPosition = displaced;
+              vNormal = normalize(normalMatrix * normal);
+              vViewPosition = -viewPosition.xyz;
+              gl_Position = projectionMatrix * viewPosition;
+            }
+          `;
+
+          const sunFragmentShader = `
+            uniform float uTime;
+            uniform vec3 uDeep;
+            uniform vec3 uRed;
+            uniform vec3 uGold;
+            uniform vec3 uHot;
+            varying vec3 vPosition;
+            varying vec3 vNormal;
+            varying vec3 vViewPosition;
+
+            float hash31(vec3 p) {
+              p = fract(p * 0.1031);
+              p += dot(p, p.yzx + 33.33);
+              return fract((p.x + p.y) * p.z);
+            }
+
+            float noise3(vec3 p) {
+              vec3 i = floor(p);
+              vec3 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(mix(hash31(i), hash31(i + vec3(1.0, 0.0, 0.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+                mix(mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), f.x), f.y),
+                f.z
+              );
+            }
+
+            float fbm(vec3 p) {
+              float value = 0.0;
+              float amplitude = 0.5;
+              for (int i = 0; i < 4; i++) {
+                value += noise3(p) * amplitude;
+                p *= 2.03;
+                amplitude *= 0.5;
+              }
+              return value;
+            }
+
+            void main() {
+              float t = uTime;
+              float layerA = fbm(vPosition * 3.2 + vec3(0.0, t * 0.09, -t * 0.05));
+              float layerB = fbm(vPosition * 7.5 + vec3(t * 0.11, -t * 0.08, 0.0));
+              float layerC = fbm(vPosition * 15.0 - vec3(t * 0.13, t * 0.07, -t * 0.1));
+              float field = layerA * 0.48 + layerB * 0.34 + layerC * 0.18;
+              float heat = smoothstep(0.22, 0.62, field);
+              vec3 color = mix(uDeep, uRed, heat);
+              float molten = smoothstep(0.57, 0.76, field + layerC * 0.08);
+              color = mix(color, uGold, molten * 0.62);
+              float whiteHot = smoothstep(0.73, 0.88, field + layerB * 0.06);
+              color = mix(color, uHot, whiteHot * 0.55);
+
+              float contour = abs(fract((field + layerC * 0.12) * 8.0) - 0.5);
+              float cracks = 1.0 - smoothstep(0.035, 0.105, contour);
+              color *= 1.0 - cracks * 0.82;
+
+              vec3 normal = normalize(vNormal);
+              vec3 viewDirection = normalize(vViewPosition);
+              float fresnel = pow(1.0 - max(dot(normal, viewDirection), 0.0), 2.4);
+              color += mix(uRed, uGold, smoothstep(0.45, 0.95, fresnel)) * fresnel * 0.9;
+              gl_FragColor = vec4(color, 1.0);
+            }
+          `;
+
+          const sunMaterial = new THREE.ShaderMaterial({
+            uniforms: sunUniforms,
+            vertexShader: sunVertexShader,
+            fragmentShader: sunFragmentShader
+          });
+          const sun = new THREE.Mesh(
+            new THREE.SphereGeometry(1, 144, 112),
+            sunMaterial
+          );
+          sunGroup.add(sun);
+
+          const shellUniforms = { uTime: { value: 0 } };
+          const shellVertexShader = `
+            varying vec3 vPosition;
+            varying vec3 vNormal;
+            varying vec3 vViewPosition;
+            uniform float uTime;
+
+            float hash31(vec3 p) {
+              p = fract(p * 0.1031);
+              p += dot(p, p.yzx + 33.33);
+              return fract((p.x + p.y) * p.z);
+            }
+
+            float noise3(vec3 p) {
+              vec3 i = floor(p);
+              vec3 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(mix(hash31(i), hash31(i + vec3(1.0, 0.0, 0.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+                mix(mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), f.x), f.y),
+                f.z
+              );
+            }
+
+            void main() {
+              float n = noise3(position * 8.0 + vec3(uTime * 0.08, 0.0, -uTime * 0.06));
+              float tongues = noise3(position * 17.0 - vec3(0.0, uTime * 0.11, uTime * 0.07));
+              vec3 displaced = position * (1.075 + (n - 0.5) * 0.075 + tongues * 0.025);
+              vec4 viewPosition = modelViewMatrix * vec4(displaced, 1.0);
+              vPosition = displaced;
+              vNormal = normalize(normalMatrix * normal);
+              vViewPosition = -viewPosition.xyz;
+              gl_Position = projectionMatrix * viewPosition;
+            }
+          `;
+          const shellFragmentShader = `
+            uniform float uTime;
+            varying vec3 vPosition;
+            varying vec3 vNormal;
+            varying vec3 vViewPosition;
+
+            float hash31(vec3 p) {
+              p = fract(p * 0.1031);
+              p += dot(p, p.yzx + 33.33);
+              return fract((p.x + p.y) * p.z);
+            }
+
+            float noise3(vec3 p) {
+              vec3 i = floor(p);
+              vec3 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(mix(hash31(i), hash31(i + vec3(1.0, 0.0, 0.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 0.0)), hash31(i + vec3(1.0, 1.0, 0.0)), f.x), f.y),
+                mix(mix(hash31(i + vec3(0.0, 0.0, 1.0)), hash31(i + vec3(1.0, 0.0, 1.0)), f.x),
+                    mix(hash31(i + vec3(0.0, 1.0, 1.0)), hash31(i + vec3(1.0, 1.0, 1.0)), f.x), f.y),
+                f.z
+              );
+            }
+
+            void main() {
+              vec3 N = normalize(vNormal);
+              vec3 V = normalize(vViewPosition);
+              float rim = pow(1.0 - abs(dot(N, V)), 1.7);
+              float turbulence = noise3(vPosition * 18.0 + vec3(0.0, uTime * 0.1, -uTime * 0.07));
+              float flameCut = smoothstep(0.12, 0.88, turbulence + 0.12 * sin(vPosition.y * 19.0 + uTime));
+              float alpha = rim * (0.16 + turbulence * 0.3) * flameCut;
+              vec3 color = mix(vec3(0.85, 0.018, 0.008), vec3(1.0, 0.18, 0.025), turbulence);
+              gl_FragColor = vec4(color, alpha);
+            }
+          `;
+          const flameShell = new THREE.Mesh(
+            new THREE.SphereGeometry(1, 112, 88),
+            new THREE.ShaderMaterial({
+              uniforms: shellUniforms,
+              vertexShader: shellVertexShader,
+              fragmentShader: shellFragmentShader,
+              side: THREE.BackSide,
+              transparent: true,
+              depthWrite: false,
+              blending: THREE.AdditiveBlending
+            })
+          );
+          sunGroup.add(flameShell);
+
+          const glowCanvas = document.createElement("canvas");
+          glowCanvas.width = 256;
+          glowCanvas.height = 256;
+          const glowContext = glowCanvas.getContext("2d");
+          const glowGradient = glowContext.createRadialGradient(128, 128, 8, 128, 128, 128);
+          glowGradient.addColorStop(0, "rgba(255,115,35,0.8)");
+          glowGradient.addColorStop(0.22, "rgba(255,45,20,0.54)");
+          glowGradient.addColorStop(0.56, "rgba(220,15,20,0.22)");
+          glowGradient.addColorStop(1, "rgba(105,0,15,0)");
+          glowContext.fillStyle = glowGradient;
+          glowContext.fillRect(0, 0, 256, 256);
+          const corona = new THREE.Sprite(new THREE.SpriteMaterial({
+            map: new THREE.CanvasTexture(glowCanvas),
+            color: new THREE.Color(CONFIG.colors.corona),
+            transparent: true,
+            opacity: 0.58,
+            blending: THREE.AdditiveBlending,
+            depthWrite: false,
+            depthTest: false
+          }));
+          corona.scale.set(3.15, 3.15, 1);
+          corona.position.z = -0.5;
+          corona.renderOrder = -1;
+          sunGroup.add(corona);
+
+          const emberPositions = [];
+          const emberPhases = [];
+          const emberSizes = [];
+          for (let i = 0; i < CONFIG.emberCount; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const vertical = Math.random() * 2 - 1;
+            const ring = 1.18 + Math.random() * 0.62;
+            const horizontal = Math.sqrt(1 - vertical * vertical);
+            emberPositions.push(
+              Math.cos(angle) * horizontal * ring,
+              vertical * ring,
+              Math.sin(angle) * horizontal * ring
+            );
+            emberPhases.push(Math.random() * Math.PI * 2);
+            emberSizes.push(1.3 + Math.random() * 2.2);
+          }
+          const emberGeometry = new THREE.BufferGeometry();
+          emberGeometry.setAttribute("position", new THREE.Float32BufferAttribute(emberPositions, 3));
+          emberGeometry.setAttribute("aPhase", new THREE.Float32BufferAttribute(emberPhases, 1));
+          emberGeometry.setAttribute("aSize", new THREE.Float32BufferAttribute(emberSizes, 1));
+          const emberMaterial = new THREE.ShaderMaterial({
+            uniforms: { uTime: { value: 0 } },
+            vertexShader: `
+              uniform float uTime;
+              attribute float aPhase;
+              attribute float aSize;
+              varying float vAlpha;
+              void main() {
+                vec3 p = position;
+                float angle = uTime * 0.11 + aPhase;
+                float c = cos(angle);
+                float s = sin(angle);
+                p.xz = mat2(c, -s, s, c) * p.xz;
+                p.y += sin(uTime * 0.37 + aPhase) * 0.1;
+                vec4 viewPosition = modelViewMatrix * vec4(p, 1.0);
+                gl_Position = projectionMatrix * viewPosition;
+                gl_PointSize = clamp(aSize * (260.0 / -viewPosition.z), 1.0, 7.0);
+                vAlpha = 0.45 + 0.55 * (0.5 + 0.5 * sin(uTime * 1.7 + aPhase));
+              }
+            `,
+            fragmentShader: `
+              varying float vAlpha;
+              void main() {
+                vec2 point = gl_PointCoord - 0.5;
+                float glow = 1.0 - smoothstep(0.06, 0.25, dot(point, point));
+                if (glow < 0.02) discard;
+                vec3 ember = mix(vec3(1.0, 0.2, 0.04), vec3(1.0, 0.78, 0.32), glow);
+                gl_FragColor = vec4(ember, glow * vAlpha);
+              }
+            `,
+            transparent: true,
+            depthWrite: false,
+            blending: THREE.AdditiveBlending
+          });
+          const embers = new THREE.Points(emberGeometry, emberMaterial);
+          scene.add(embers);
+
+          let width = 0;
+          let height = 0;
+          function resize() {
+            const bounds = container.getBoundingClientRect();
+            width = Math.max(1, Math.round(bounds.width));
+            height = Math.max(1, Math.round(bounds.height));
+            renderer.setSize(width * 1.6, height * 1.6, false);
+            camera.aspect = 1;
+            camera.updateProjectionMatrix();
+          }
+          resize();
+          if ("ResizeObserver" in window) {
+            new ResizeObserver(resize).observe(container);
+          } else {
+            window.addEventListener("resize", resize);
+          }
+
+          let dragging = false;
+          let lastX = 0;
+          let lastY = 0;
+          let lastInteraction = 0;
+          const targetRotation = { x: 0.12, y: 0 };
+          const interactionSurface = document.querySelector(".hero");
+          interactionSurface.addEventListener("pointerdown", event => {
+            if (event.target.closest("a, button")) return;
+            dragging = true;
+            lastX = event.clientX;
+            lastY = event.clientY;
+            lastInteraction = performance.now();
+            interactionSurface.setPointerCapture(event.pointerId);
+          });
+          interactionSurface.addEventListener("pointermove", event => {
+            if (!dragging) return;
+            const deltaX = event.clientX - lastX;
+            const deltaY = event.clientY - lastY;
+            targetRotation.y += deltaX * 0.006;
+            targetRotation.x = THREE.MathUtils.clamp(targetRotation.x + deltaY * 0.006, -0.75, 0.75);
+            lastX = event.clientX;
+            lastY = event.clientY;
+            lastInteraction = performance.now();
+          });
+          function finishDrag() { dragging = false; }
+          interactionSurface.addEventListener("pointerup", finishDrag);
+          interactionSurface.addEventListener("pointercancel", finishDrag);
+
+          let previousTime = performance.now();
+          const startTime = previousTime;
+          function render(now) {
+            requestAnimationFrame(render);
+            const delta = Math.min((now - previousTime) / 1000, 0.05);
+            previousTime = now;
+            if (document.hidden) return;
+
+            const elapsed = (now - startTime) / 1000;
+            const fireTime = reducedMotion ? 0 : elapsed * CONFIG.fireSpeed;
+            sunUniforms.uTime.value = fireTime;
+            shellUniforms.uTime.value = fireTime;
+            emberMaterial.uniforms.uTime.value = reducedMotion ? 0 : elapsed;
+
+            if (!reducedMotion && !dragging && now - lastInteraction > 3000) {
+              targetRotation.y += CONFIG.rotationSpeed * delta;
+            }
+            sunGroup.rotation.x += (targetRotation.x - sunGroup.rotation.x) * Math.min(1, delta * 5);
+            sunGroup.rotation.y += (targetRotation.y - sunGroup.rotation.y) * Math.min(1, delta * 5);
+            corona.material.opacity = reducedMotion ? 0.55 : 0.5 + Math.sin(elapsed * 1.25) * 0.09;
+            renderer.render(scene, camera);
+          }
+          requestAnimationFrame(render);
+        } catch (error) {
+          showFallback(error);
+        }
+      }
+
+      if (window.THREE) {
+        initializeLavaSun();
+        return;
+      }
+
+      const threeScript = document.createElement("script");
+      threeScript.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+      threeScript.onload = initializeLavaSun;
+      threeScript.onerror = () => showFallback(new Error("Could not load Three.js from cdnjs."));
+      document.head.appendChild(threeScript);
+    })();
+  </script>
+
+</body>
+</html>
