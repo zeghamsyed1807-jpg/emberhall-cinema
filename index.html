@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -14,6 +13,10 @@
   <link rel="stylesheet" href="responsive.css">
   <script src="chatbot.js" defer></script>
   <script src="trailer.js" defer></script>
+  <style>
+    .movie-card { cursor: pointer; }
+    .movie-card .poster, .movie-card .poster img { cursor: pointer; }
+  </style>
 </head>
 
 <body>
@@ -139,7 +142,7 @@
 
         <article class="movie-card">
           <div class="poster">
-            <img src="https://image.tmdb.org/t/p/w780/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg" alt="Interstellar movie poster">
+            <img src="https://image.tmdb.org/t/p/w780/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg" alt="Interstellar movie poster">
             <div class="poster-overlay">
               <a href="movie_details.html?id=interstellar" class="poster-btn">EXPLORE FILM ↗</a>
             </div>
@@ -852,8 +855,22 @@
       document.head.appendChild(threeScript);
     })();
   </script>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
 <script src="booking.js"></script>
+<script>
+  // Clicking a movie poster (or anywhere on the card) opens the film page
+  // directly - no need to press the EXPLORE FILM button (it still works).
+  document.querySelectorAll(".movie-card").forEach(function (card) {
+    var link = card.querySelector(".poster-btn");
+    if (!link) return;
+    card.setAttribute("title", "Open film");
+    card.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return; // EXPLORE button handles itself
+      window.location.href = link.getAttribute("href");
+    });
+  });
+</script>
 </body>
 </html>
