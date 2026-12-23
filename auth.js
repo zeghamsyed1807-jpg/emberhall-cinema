@@ -1,0 +1,170 @@
+/* EmberHall Cinema — Authentication (Supabase Auth)
+   Load AFTER supabase-js CDN, before booking.js.
+   Header: any element with [data-auth-btn] or text "SIGN IN" becomes
+   user name + Logout when logged in. Booking pages: call
+   EmberAuth.requireLogin() before buying. */
+(function(){
+'use strict';
+var SB_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
+var SB_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5'; /* publishable = public */
+var client=null, currentUser=null, listeners=[];
+
+function sb(){
+  if(window.__sbMock) return window.__sbMock; /* test hook */
+  if(!client){
+    if(!window.supabase||!window.supabase.createClient) return null;
+    client=window.supabase.createClient(SB_URL,SB_KEY);
+  }
+  return client;
+}
+function displayName(u){
+  if(!u) return '';
+  var m=u.user_metadata||{};
+  return m.full_name||m.name||(u.email?u.email.split('@')[0]:'User');
+}
+function notify(){ listeners.forEach(function(f){try{f(currentUser);}catch(e){}}); paintHeader(); }
+
+function paintHeader(){
+  var btns=document.querySelectorAll('[data-auth-btn], a, button');
+  btns.forEach(function(el){
+    var t=(el.textContent||'').trim().toUpperCase();
+    if(el.hasAttribute('data-auth-btn')||t==='SIGN IN'||t==='LOG IN'||t==='LOGIN'||el.getAttribute('data-auth-name')){
+      el.setAttribute('data-auth-name','1');
+      if(currentUser){
+        el.textContent='👤 '+displayName(currentUser)+' · Logout';
+        el.onclick=function(e){e.preventDefault(); logout();};
+      }else{
+        el.textContent='SIGN IN';
+        el.onclick=function(e){e.preventDefault(); openModal('login');};
+      }
+    }
+  });
+}
+
+/* ---------- modal (EmberHall style) ---------- */
+function ensureModal(){
+  if(document.getElementById('emberAuthModal')) return;
+  var d=document.createElement('div');
+  d.id='emberAuthModal';
+  d.innerHTML=
+  '<style>'+
+  '#emberAuthModal{position:fixed;inset:0;z-index:99999;display:none;place-items:center;background:rgba(7,5,16,.82);backdrop-filter:blur(6px);font-family:Inter,system-ui,sans-serif}'+
+  '#emberAuthModal.open{display:grid}'+
+  '.ea-card{width:min(420px,92vw);background:linear-gradient(165deg,#1c1338,#0d091e);border:1px solid rgba(255,179,0,.35);border-radius:20px;padding:28px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}'+
+  '.ea-card h2{margin:0 0 4px;font-size:26px}.ea-card h2 span{color:#FFB300}'+
+  '.ea-sub{color:#b9b3d6;font-size:14px;margin:0 0 18px}'+
+  '.ea-card label{display:block;font-size:12px;letter-spacing:.08em;color:#b9b3d6;margin:12px 0 6px}'+
+  '.ea-card input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#070510;color:#fff;font-size:15px}'+
+  '.ea-btn{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;cursor:pointer;font-weight:800;font-size:15px;color:#fff;background:linear-gradient(92deg,#FFB300,#FF2E1F)}'+
+  '.ea-link{background:none;border:0;color:#FFB300;cursor:pointer;font-weight:700;padding:0}'+
+  '.ea-msg{display:none;margin-top:14px;padding:10px 12px;border-radius:10px;font-size:13px;background:rgba(255,46,31,.14);border:1px solid rgba(255,46,31,.45)}'+
+  '.ea-msg.ok{background:rgba(46,204,113,.14);border-color:rgba(46,204,113,.5)}'+
+  '.ea-x{float:right;background:none;border:0;color:#fff;font-size:20px;cursor:pointer}'+
+  '</style>'+
+  '<div class="ea-card"><button class="ea-x" id="eaClose">✕</button>'+
+  '<h2>EMBER<span>HALL</span></h2><p class="ea-sub" id="eaSub">Sign in to book your seats</p>'+
+  '<div id="eaNameWrap" style="display:none"><label>FULL NAME</label><input id="eaName" placeholder="Your name" autocomplete="name"></div>'+
+  '<label>EMAIL</label><input id="eaEmail" type="email" placeholder="you@example.com" autocomplete="email">'+
+  '<label>PASSWORD</label><input id="eaPass" type="password" placeholder="Minimum 6 characters" autocomplete="current-password">'+
+  '<div class="ea-msg" id="eaMsg"></div>'+
+  '<button class="ea-btn" id="eaSubmit">Sign In</button>'+
+  '<p style="text-align:center;color:#b9b3d6;font-size:14px" id="eaSwitch"></p></div>';
+  document.body.appendChild(d);
+  var mode='login';
+  window.__eaSetMode=function(m){
+    mode=m;
+    document.getElementById('eaNameWrap').style.display=m==='signup'?'block':'none';
+    document.getElementById('eaSubmit').textContent=m==='signup'?'Create Account':'Sign In';
+    document.getElementById('eaSub').textContent=m==='signup'?'Create your EmberHall account':'Sign in to book your seats';
+    document.getElementById('eaSwitch').innerHTML=m==='signup'
+      ?'Already have an account? <button class="ea-link" onclick="__eaSetMode(\'login\')">Sign in</button>'
+      :'New here? <button class="ea-link" onclick="__eaSetMode(\'signup\')">Create account</button>';
+    msg('');
+  };
+  function msg(t,ok){var e=document.getElementById('eaMsg');e.textContent=t;e.style.display=t?'block':'none';e.className='ea-msg'+(ok?' ok':'');}
+  document.getElementById('eaClose').onclick=closeModal;
+  d.addEventListener('click',function(e){if(e.target===d)closeModal();});
+  document.getElementById('eaSubmit').onclick=function(){
+    var email=document.getElementById('eaEmail').value.trim();
+    var pass=document.getElementById('eaPass').value;
+    var name=document.getElementById('eaName').value.trim();
+    if(!email||pass.length<6){msg('Sahi email aur kam az kam 6 characters ka password likho.');return;}
+    msg('Please wait…',true);
+    var p=mode==='signup'?signup(email,pass,name):login(email,pass);
+    p.then(function(r){
+      if(r&&r.needsConfirm){msg('Account ban gaya! Email par confirmation link bheja hai, woh click karke phir sign in karo.',true);return;}
+      msg('Welcome to EmberHall! 🎬',true);
+      setTimeout(closeModal,700);
+      if(window.__eaAfterLogin){var f=window.__eaAfterLogin;window.__eaAfterLogin=null;f(currentUser);}
+    }).catch(function(e){msg(friendly(e));});
+  };
+  window.__eaSetMode('login');
+}
+function friendly(e){
+  var m=(e&&e.message)||String(e);
+  if(/invalid login/i.test(m))return 'Email ya password galat hai.';
+  if(/already registered/i.test(m))return 'Ye email pehle se registered hai — sign in karo.';
+  if(/email not confirmed/i.test(m))return 'Pehle email wala confirmation link click karo.';
+  return m;
+}
+function openModal(mode){ensureModal();window.__eaSetMode(mode||'login');
+  document.getElementById('emberAuthModal').classList.add('open');}
+function closeModal(){var d=document.getElementById('emberAuthModal');if(d)d.classList.remove('open');}
+
+/* ---------- auth actions ---------- */
+function signup(email,password,name){
+  var c=sb(); if(!c)return Promise.reject(new Error('Supabase library load nahi hui — internet check karo.'));
+  return c.auth.signUp({email:email,password:password,
+    options:{data:{full_name:name||email.split('@')[0]}}}).then(function(r){
+    if(r.error)throw r.error;
+    if(r.data&&r.data.user&&!r.data.session)return {needsConfirm:true,user:r.data.user};
+    currentUser=r.data?r.data.user:null; notify();
+    return {user:currentUser};
+  });
+}
+function login(email,password){
+  var c=sb(); if(!c)return Promise.reject(new Error('Supabase library load nahi hui — internet check karo.'));
+  return c.auth.signInWithPassword({email:email,password:password}).then(function(r){
+    if(r.error)throw r.error;
+    currentUser=r.data?r.data.user:null; notify();
+    return {user:currentUser};
+  });
+}
+function logout(){
+  var c=sb(); currentUser=null; notify();
+  if(c&&c.auth.signOut)return c.auth.signOut();
+  return Promise.resolve();
+}
+function init(){
+  var c=sb(); paintHeader();
+  if(!c)return Promise.resolve(null);
+  return c.auth.getSession().then(function(r){
+    currentUser=r.data&&r.data.session?r.data.session.user:null; notify();
+    if(c.auth.onAuthStateChange)c.auth.onAuthStateChange(function(_e,session){
+      currentUser=session?session.user:null; notify();});
+    return currentUser;
+  }).catch(function(){return null;});
+}
+/* Protect booking: resolves user, or opens login and resolves after login.
+   Guest note: booking without account is intentionally NOT allowed;
+   user must sign in so booking appears in admin panel with their name. */
+function requireLogin(){
+  if(currentUser)return Promise.resolve(currentUser);
+  return init().then(function(u){
+    if(u)return u;
+    return new Promise(function(resolve){
+      window.__eaAfterLogin=resolve; openModal('login');
+    });
+  });
+}
+
+window.EmberAuth={
+  sb:sb, init:init, signup:signup, login:login, logout:logout,
+  openModal:openModal, closeModal:closeModal, requireLogin:requireLogin,
+  user:function(){return currentUser;},
+  displayName:displayName,
+  onChange:function(f){listeners.push(f); if(currentUser)f(currentUser);}
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
+else init();
+})();
