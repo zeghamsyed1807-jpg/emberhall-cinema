@@ -792,6 +792,10 @@
           let lastY = 0;
           let lastInteraction = 0;
           const targetRotation = { x: 0.12, y: 0 };
+          // Cursor-follow (hover) rotation: the globe turns toward wherever
+          // the cursor is in the hero, smoothly eased in the render loop.
+          const cursorTarget = { x: 0, y: 0 };
+          const cursorOffset = { x: 0, y: 0 };
           const interactionSurface = document.querySelector(".hero");
           interactionSurface.addEventListener("pointerdown", event => {
             if (event.target.closest("a, button")) return;
@@ -802,14 +806,35 @@
             interactionSurface.setPointerCapture(event.pointerId);
           });
           interactionSurface.addEventListener("pointermove", event => {
-            if (!dragging) return;
-            const deltaX = event.clientX - lastX;
-            const deltaY = event.clientY - lastY;
-            targetRotation.y += deltaX * 0.006;
-            targetRotation.x = THREE.MathUtils.clamp(targetRotation.x + deltaY * 0.006, -0.75, 0.75);
-            lastX = event.clientX;
-            lastY = event.clientY;
+            if (dragging) {
+              // Drag (mouse or touch) rotates the globe directly.
+              const deltaX = event.clientX - lastX;
+              const deltaY = event.clientY - lastY;
+              targetRotation.y += deltaX * 0.006;
+              targetRotation.x = THREE.MathUtils.clamp(targetRotation.x + deltaY * 0.006, -0.75, 0.75);
+              lastX = event.clientX;
+              lastY = event.clientY;
+              lastInteraction = performance.now();
+              return;
+            }
+            // Hover (no click): globe follows the cursor. Position inside
+            // the hero maps to a rotation offset — cursor right turns the
+            // globe right, cursor down tilts it down, and so on.
+            if (reducedMotion || event.pointerType === "touch") return;
+            const rect = interactionSurface.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const nx = THREE.MathUtils.clamp(((event.clientX - rect.left) / rect.width) * 2 - 1, -1, 1);
+            const ny = THREE.MathUtils.clamp(((event.clientY - rect.top) / rect.height) * 2 - 1, -1, 1);
+            cursorTarget.y = nx * 0.7;
+            cursorTarget.x = ny * 0.38;
             lastInteraction = performance.now();
+          });
+          interactionSurface.addEventListener("pointerleave", () => {
+            // Cursor left the hero: ease back to centre and let the
+            // idle auto-rotation take over again right away.
+            cursorTarget.x = 0;
+            cursorTarget.y = 0;
+            if (!dragging) lastInteraction = performance.now() - 3000;
           });
           function finishDrag() { dragging = false; }
           interactionSurface.addEventListener("pointerup", finishDrag);
@@ -832,8 +857,15 @@
             if (!reducedMotion && !dragging && now - lastInteraction > 3000) {
               targetRotation.y += CONFIG.rotationSpeed * delta;
             }
-            sunGroup.rotation.x += (targetRotation.x - sunGroup.rotation.x) * Math.min(1, delta * 5);
-            sunGroup.rotation.y += (targetRotation.y - sunGroup.rotation.y) * Math.min(1, delta * 5);
+            // Ease the cursor offset toward its target, then combine it
+            // with the base (drag / auto-rotate) rotation.
+            const ease = Math.min(1, delta * 4);
+            cursorOffset.x += (cursorTarget.x - cursorOffset.x) * ease;
+            cursorOffset.y += (cursorTarget.y - cursorOffset.y) * ease;
+            const finalX = THREE.MathUtils.clamp(targetRotation.x + cursorOffset.x, -0.9, 0.9);
+            const finalY = targetRotation.y + cursorOffset.y;
+            sunGroup.rotation.x += (finalX - sunGroup.rotation.x) * Math.min(1, delta * 5);
+            sunGroup.rotation.y += (finalY - sunGroup.rotation.y) * Math.min(1, delta * 5);
             corona.material.opacity = reducedMotion ? 0.55 : 0.5 + Math.sin(elapsed * 1.25) * 0.09;
             renderer.render(scene, camera);
           }
