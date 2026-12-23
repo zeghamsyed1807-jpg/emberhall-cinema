@@ -7,18 +7,12 @@
 <link rel="icon" href="data:,">
 <title>EmberHall Cinema — Admin Panel</title>
 <!--
-  EmberHall Cinema Admin Panel (single-file demo) — live site https://emberhall-cinema.vercel.app/
-  DATA: localStorage demo only (versioned key emberhall_admin_v3). Nothing leaves this browser.
-  SUPABASE PLUG-IN POINT: paste project URL + anon key in Settings, then replace load()/save()
-  in the main script with Supabase queries, e.g.
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    const { data } = await sb.from('movies').select('*').order('title');
-    await sb.from('bookings').insert({ customer_name, phone, movie_id, seats, total, status });
-    await sb.from('showtimes').update({ price }).eq('id', id);
-  Tables: movies(id,title,genre,duration,rating,poster,status,price),
-  showtimes(id,movie_id,hall,date,time,seats_total,price),
-  bookings(id,customer_name,phone,movie_title,hall,seats,total,status,created_at).
-  Enable Row Level Security; only authenticated admins may write.
+  EmberHall Cinema Admin Panel — live site https://emberhall-cinema.vercel.app/
+  DATA: Supabase (movies / showtimes / bookings tables) when available;
+  automatic localStorage demo fallback if tables are missing/empty or offline.
+  Run supabase-setup.sql once in the Supabase SQL Editor to create + seed tables.
+  The publishable key below is a public client key (safe in browser code);
+  real protection comes from Row Level Security policies in the SQL file.
 -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -117,6 +111,11 @@ th:hover{color:var(--gold)}tr:hover td{background:rgba(124,58,237,.07)}
 .toast{background:#1c1338;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:13px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.55);animation:fade .25s}
 .toast.success{border-left-color:var(--green)}.toast.error{border-left-color:var(--red)}
 .list-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(42,33,72,.6)}
+.sb-banner{display:flex;align-items:center;gap:10px;border-radius:13px;padding:12px 16px;margin-bottom:18px;font-weight:600;font-size:.92rem;border:1px solid var(--line);background:rgba(255,179,0,.08)}
+.sb-banner .dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.sb-banner.connected{background:rgba(46,230,168,.09);border-color:rgba(46,230,168,.4)}
+.sb-banner.connected .dot{background:var(--green);box-shadow:0 0 12px var(--green)}
+.sb-banner button{margin-left:auto}
 footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px solid var(--line);text-align:center}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}.app{grid-template-columns:1fr}
 .sidebar{position:fixed;left:0;top:0;width:264px;transform:translateX(-105%);transition:.25s;box-shadow:30px 0 60px rgba(0,0,0,.5)}
@@ -190,7 +189,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
       <button class="nav-item" id="logoutBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
         Log out</button>
-      <p class="small muted" style="padding:8px 13px 0">Demo data · localStorage only</p>
+      <p class="small muted" id="sbSideStatus" style="padding:8px 13px 0">Checking Supabase…</p>
     </div>
   </aside>
   <div class="main">
@@ -202,6 +201,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
         <div class="who"><b id="adminName">Zaigham Syed</b><small>Admin</small></div></div>
     </header>
     <main class="content">
+    <div class="sb-banner" id="sbBanner" role="status"><span class="dot"></span><span id="sbBannerText">Checking Supabase connection…</span><button class="btn btn-sm" id="sbRetryBtn" type="button">Retry</button></div>
 
     <section class="section active" id="sec-dashboard">
       <div class="kpis" id="kpiRow"></div>
@@ -285,29 +285,30 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
       </div>
       <div class="grid2">
         <div class="card"><div class="card-head"><h3>Data</h3></div>
-          <p class="muted small">This is a <b>localStorage demo</b> — movies, bookings, showtimes and settings are saved only in this browser (key <code>emberhall_admin_v3</code>). Clearing browser data or using another device will not carry them over.</p>
+          <p class="muted small">When Supabase is connected, movies / showtimes / bookings live in the database and appear on every device. Demo fallback data and settings are cached in this browser (key <code>emberhall_admin_v3</code>). Reset only clears the local demo cache — it does not delete Supabase rows.</p>
           <button class="btn btn-lava" id="resetDataBtn">Reset demo data</button></div>
-        <div class="card"><div class="card-head"><h3>Supabase (go live later)</h3></div>
-          <p class="muted small">Plug-in point: create a free Supabase project, make tables <code>movies</code>, <code>showtimes</code>, <code>bookings</code>, paste the project URL + anon key here, then swap the <code>load()/save()</code> functions for Supabase queries (example queries are in the code comments at the top of this file). Turn on Row Level Security so only you can write.</p>
+        <div class="card"><div class="card-head"><h3>Supabase Database</h3></div>
+          <p class="muted small" id="sbSettingsStatus">Checking connection…</p>
+          <p class="muted small">Movies, showtimes and bookings load from Supabase tables <code>movies</code>, <code>showtimes</code>, <code>bookings</code> and every add / edit / delete is written back. If the tables are missing or empty, the panel safely falls back to local demo data. First time: run <code>supabase-setup.sql</code> in your Supabase SQL Editor.</p>
           <div class="field"><label>Supabase project URL</label><input id="setSbUrl" placeholder="https://xxxx.supabase.co"></div>
-          <div class="field"><label>Supabase anon key</label><input id="setSbKey" placeholder="eyJ…"></div>
-          <button class="btn btn-violet" id="saveSbBtn">Save Supabase settings</button></div>
+          <div class="field"><label>Supabase publishable key</label><input id="setSbKey" placeholder="sb_publishable_…"></div>
+          <button class="btn btn-violet" id="saveSbBtn">Save &amp; reconnect</button></div>
       </div>
       <div class="card"><div class="card-head"><h3>Keyboard Shortcuts</h3></div>
         <div id="shortcutList"></div></div>
     </section>
 
     </main>
-    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> Customers · <b>r</b> Reports · <b>g</b> Settings · localStorage demo</footer>
+    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> Customers · <b>r</b> Reports · <b>g</b> Settings · Supabase + demo fallback</footer>
   </div>
 </div>
 <div id="modalRoot"></div>
 <div id="toasts" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ================= EmberHall Admin — main app =================
-   Demo persistence: localStorage key below. SUPABASE: replace load()/save() with
-   sb.from('movies').select('*') / .insert() / .update().eq('id',id) / .delete().eq('id',id)
-   (same for showtimes & bookings). See header comment + Settings. */
+   Supabase is the source of truth when its tables exist and have movies;
+   otherwise localStorage demo data is used and a banner says so. */
 (function(){
 'use strict';
 var KEY='emberhall_admin_v3';
@@ -380,6 +381,99 @@ function save(d){try{store.set(KEY,JSON.stringify(d||state));}catch(e){}}
 var state=load();
 var ui={section:'dashboard',chartDays:7,movieView:'grid',selected:{},
   bookingPage:1,bookingSort:{key:'createdAt',dir:-1},perPage:8};
+
+/* ---------- Supabase connection ---------- */
+var SB_DEFAULT_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
+var SB_DEFAULT_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5';
+var sb=null,sbMode='checking'; /* checking | connected | demo */
+function sbConfig(){
+  return {url:(state.settings.sbUrl||'').trim()||SB_DEFAULT_URL,
+          key:(state.settings.sbKey||'').trim()||SB_DEFAULT_KEY};
+}
+function sbClient(){
+  var c=sbConfig();
+  if(window.__sbMock)return window.__sbMock; /* test hook */
+  if(!window.supabase||!window.supabase.createClient)return null;
+  if(!sb||sb.__url!==c.url||sb.__key!==c.key){
+    try{sb=window.supabase.createClient(c.url,c.key);sb.__url=c.url;sb.__key=c.key;}
+    catch(e){return null;}
+  }
+  return sb;
+}
+function setSbStatus(mode,msg){
+  sbMode=mode;
+  var banner=$('sbBanner'),text=$('sbBannerText'),side=$('sbSideStatus'),set=$('sbSettingsStatus');
+  if(banner)banner.classList.toggle('connected',mode==='connected');
+  if(text)text.textContent=msg;
+  if(side)side.textContent=mode==='connected'?'Supabase connected':'Demo mode · localStorage';
+  if(set)set.innerHTML=mode==='connected'
+    ?'<b style="color:var(--green)">● Supabase connected</b> — changes save to the database.'
+    :'<b style="color:var(--gold)">● Demo mode</b> — '+esc(msg);
+}
+function movieToDb(m){return{id:m.id,title:m.title,genre:m.genre,duration:m.duration,
+  rating:m.rating,poster:m.poster||'',status:m.status,price:m.price};}
+function movieFromDb(r){return{id:String(r.id),title:r.title||'',genre:r.genre||'',
+  duration:+r.duration||0,rating:+r.rating||0,poster:r.poster||'',
+  status:r.status||'coming',price:+r.price||0};}
+function showToDb(s){return{id:s.id,movie_id:s.movieId,movie_title:s.movieTitle,hall:s.hall,
+  show_date:s.date,show_time:s.time,seats_total:s.seatsTotal,price:s.price};}
+function showFromDb(r){return{id:String(r.id),movieId:String(r.movie_id||''),
+  movieTitle:r.movie_title||'',hall:r.hall||'Hall 1',
+  date:String(r.show_date||r.date||'').slice(0,10),
+  time:String(r.show_time||r.time||'').slice(0,5),
+  seatsTotal:+r.seats_total||140,price:+r.price||0};}
+function bookingToDb(b){return{id:b.id,customer_name:b.customer,phone:b.phone,
+  movie_title:b.movieTitle,hall:b.hall,seats:b.seats,total:b.total,status:b.status,
+  created_at:b.createdAt};}
+function bookingFromDb(r){return{id:String(r.id),customer:r.customer_name||r.customer||'',
+  phone:r.phone||'',movieTitle:r.movie_title||'',hall:r.hall||'',seats:+r.seats||0,
+  total:+r.total||0,status:r.status||'confirmed',
+  createdAt:r.created_at||new Date().toISOString()};}
+function sbWrite(promise,label){
+  if(sbMode!=='connected'||!promise)return;
+  Promise.resolve(promise).then(function(res){
+    if(res&&res.error){console.warn('[Supabase]',label,res.error);
+      toast('Supabase save failed ('+label+'): '+(res.error.message||'check RLS policies'),'error');}
+  }).catch(function(e){console.warn('[Supabase]',label,e);
+    toast('Supabase save failed ('+label+')','error');});
+}
+function sbUpsert(table,row,label){var c=sbClient();if(c)sbWrite(c.from(table).upsert(row),label);}
+function sbDelete(table,id,label){var c=sbClient();if(c)sbWrite(c.from(table).delete().eq('id',id),label);}
+function sbPushMovie(m){sbUpsert('movies',movieToDb(m),'movie');}
+function sbPushShow(s){sbUpsert('showtimes',showToDb(s),'showtime');}
+function sbPushBooking(b){sbUpsert('bookings',bookingToDb(b),'booking');}
+function sbLoad(){
+  var c=sbClient();
+  if(!c){setSbStatus('demo','Demo mode — Supabase library could not load (offline?). Showing local demo data.');return Promise.resolve(false);}
+  setSbStatus('checking','Checking Supabase connection…');
+  return Promise.all([
+    c.from('movies').select('*').order('title'),
+    c.from('showtimes').select('*').order('show_date'),
+    c.from('bookings').select('*').order('created_at',{ascending:false})
+  ]).then(function(res){
+    var err=res.filter(function(r){return r&&r.error;})[0];
+    if(err)throw err.error;
+    var movies=(res[0].data||[]).map(movieFromDb);
+    if(!movies.length){
+      setSbStatus('demo','Demo mode — Supabase tables are empty. Run supabase-setup.sql in the SQL Editor, then press Retry.');
+      return false;
+    }
+    state.movies=movies;
+    state.showtimes=(res[1].data||[]).map(showFromDb);
+    state.bookings=(res[2].data||[]).map(bookingFromDb);
+    ui.selected={};ui.bookingPage=1;
+    setSbStatus('connected','Supabase connected — '+movies.length+' movies loaded from the database. Changes save online.');
+    save();renderAll();
+    return true;
+  }).catch(function(e){
+    console.warn('[Supabase] load failed',e);
+    var hint=/relation|does not exist|schema cache|404/i.test((e&&e.message)||'')
+      ?'Tables not found yet — run supabase-setup.sql in the Supabase SQL Editor, then press Retry.'
+      :'Could not reach Supabase ('+((e&&e.message)||'network error')+').';
+    setSbStatus('demo','Demo mode — '+hint+' Showing local demo data.');
+    return false;
+  });
+}
 
 /* ---------- toast + modal ---------- */
 function toast(msg,type){
@@ -477,7 +571,10 @@ function renderDashboard(){
 function bookingRow(b){
   return '<tr><td><b>'+esc(b.customer)+'</b><br><span class="muted small">'+esc(b.phone)+'</span></td>'+
     '<td>'+esc(b.movieTitle)+'</td><td>'+esc(b.hall)+'</td><td>'+b.seats+'</td>'+
-    '<td><b>'+pkr(b.total)+'</b></td><td>'+statusBadge(b.status)+'</td><td>'+fmtDate(b.createdAt)+'</td></tr>';
+    '<td><b>'+pkr(b.total)+'</b></td><td>'+statusBadge(b.status)+
+    ' <select data-booking-status="'+b.id+'" aria-label="Change booking status" style="background:#0c0820;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px">'+
+    ['confirmed','pending','cancelled'].map(function(st){return '<option value="'+st+'"'+(b.status===st?' selected':'')+'>'+st+'</option>';}).join('')+
+    '</select></td><td>'+fmtDate(b.createdAt)+'</td></tr>';
 }
 function dailyRevenue(days){
   var out=[];
@@ -559,7 +656,8 @@ function bindMovieButtons(){
       confirmModal('Delete movie?','“'+m.title+'” and its showtimes will be removed.',function(){
         state.movies=state.movies.filter(function(x){return x.id!==m.id;});
         state.showtimes=state.showtimes.filter(function(s){return s.movieId!==m.id;});
-        delete ui.selected[m.id];save();renderAll();toast('Movie deleted','success');});};});
+        delete ui.selected[m.id];sbDelete('movies',m.id,'delete movie');
+        save();renderAll();toast('Movie deleted','success');});};});
 }
 function movieModal(m){
   m=m||{title:'',genre:'',duration:120,rating:7.5,poster:'',status:'coming',price:900};
@@ -590,15 +688,16 @@ function movieModal(m){
     var data={title:title,genre:genre,duration:dur,rating:rating,price:price,
       status:$('mfStatus').value,poster:$('mfPoster').value.trim()};
     if(m.id){Object.assign(m,data);
-      state.showtimes.forEach(function(s){if(s.movieId===m.id)s.movieTitle=title;});
-      toast('Movie updated','success');}
-    else{data.id=uid('mov');state.movies.unshift(data);toast('Movie added: '+title,'success');}
+      state.showtimes.forEach(function(s){if(s.movieId===m.id){s.movieTitle=title;sbPushShow(s);}});
+      sbPushMovie(m);toast('Movie updated','success');}
+    else{data.id=uid('mov');state.movies.unshift(data);sbPushMovie(data);
+      toast('Movie added: '+title,'success');}
     save();closeModal();renderAll();
   };
 }
 function bulkStatus(status){
   var ids=Object.keys(ui.selected).filter(function(k){return ui.selected[k];});
-  state.movies.forEach(function(m){if(ids.indexOf(m.id)>-1)m.status=status;});
+  state.movies.forEach(function(m){if(ids.indexOf(m.id)>-1){m.status=status;sbPushMovie(m);}});
   ui.selected={};save();renderAll();toast(ids.length+' movie(s) updated','success');
 }
 
@@ -619,6 +718,7 @@ function renderShowtimes(){
     b.onclick=function(){var s=state.showtimes.filter(function(x){return x.id===b.getAttribute('data-del-show');})[0];
       confirmModal('Delete showtime?','“'+s.movieTitle+'” · '+s.hall+' · '+fmtDate(s.date)+' '+s.time+' will be removed.',function(){
         state.showtimes=state.showtimes.filter(function(x){return x.id!==s.id;});
+        sbDelete('showtimes',s.id,'delete showtime');
         save();renderAll();toast('Showtime deleted','success');});};});
 }
 function showModal(s){
@@ -650,8 +750,8 @@ function showModal(s){
     if(!ok)return;
     var data={movieId:movie.id,movieTitle:movie.title,hall:$('sfHall').value,
       date:$('sfDate').value,time:$('sfTime').value,seatsTotal:seats,price:price};
-    if(isNew){data.id=uid('show');state.showtimes.push(data);toast('Showtime added','success');}
-    else{Object.assign(s,data);toast('Showtime updated','success');}
+    if(isNew){data.id=uid('show');state.showtimes.push(data);sbPushShow(data);toast('Showtime added','success');}
+    else{Object.assign(s,data);sbPushShow(s);toast('Showtime updated','success');}
     save();closeModal();renderAll();
   };
 }
@@ -796,8 +896,8 @@ function exportReportCSV(){
 function renderSettings(){
   $('setAdminName').value=state.settings.adminName||'';
   $('setCinemaName').value=state.settings.cinemaName||'';
-  $('setSbUrl').value=state.settings.sbUrl||'';
-  $('setSbKey').value=state.settings.sbKey||'';
+  $('setSbUrl').value=state.settings.sbUrl||SB_DEFAULT_URL;
+  $('setSbKey').value=state.settings.sbKey||SB_DEFAULT_KEY;
   $('adminName').textContent=state.settings.adminName||'Admin';
   $('adminAvatar').textContent=(state.settings.adminName||'A').split(' ')
     .map(function(w){return w[0];}).slice(0,2).join('').toUpperCase();
@@ -811,12 +911,18 @@ function renderSettings(){
 function renderAll(){
   renderDashboard();renderMovies();renderShowtimes();renderBookings();
   renderCustomers();renderReports();renderSettings();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-booking-status]'),function(sel){
+    sel.onchange=function(){
+      var b=state.bookings.filter(function(x){return x.id===sel.getAttribute('data-booking-status');})[0];
+      if(!b)return;b.status=sel.value;sbPushBooking(b);save();renderAll();
+      toast('Booking status: '+sel.value,'success');};});
 }
 var booted=false;
 window.__emberBoot=function(){
   if(booted){renderAll();return;}
   booted=true;
-  buildNav();renderAll();
+  buildNav();renderAll();sbLoad();
+  $('sbRetryBtn').onclick=function(){sbLoad();};
   $('hamburger').onclick=function(){$('sidebar').classList.add('open');$('scrim').classList.remove('hidden');};
   $('scrim').onclick=closeSidebar;
   $('logoutBtn').onclick=function(){
@@ -851,6 +957,7 @@ window.__emberBoot=function(){
     confirmModal('Delete '+ids.length+' movie(s)?','Selected movies and their showtimes will be removed.',function(){
       state.movies=state.movies.filter(function(m){return ids.indexOf(m.id)===-1;});
       state.showtimes=state.showtimes.filter(function(s){return ids.indexOf(s.movieId)===-1;});
+      ids.forEach(function(id){sbDelete('movies',id,'delete movie');});
       ui.selected={};save();renderAll();toast(ids.length+' movie(s) deleted','success');});};
   $('exportCsvBtn').onclick=exportBookingsCSV;
   $('exportReportBtn').onclick=exportReportCSV;
@@ -866,11 +973,13 @@ window.__emberBoot=function(){
   $('saveSbBtn').onclick=function(){
     state.settings.sbUrl=$('setSbUrl').value.trim();
     state.settings.sbKey=$('setSbKey').value.trim();
-    save();toast('Supabase settings saved (demo still uses localStorage)','success');};
+    sb=null;save();toast('Supabase settings saved — reconnecting…','success');sbLoad();};
   $('resetDataBtn').onclick=function(){
     confirmModal('Reset demo data?','All movies, bookings, showtimes and settings go back to the original demo data.',function(){
-      state=seed();ui.selected={};ui.bookingPage=1;save();renderAll();
-      toast('Demo data reset','success');});};
+      var keepSb={sbUrl:state.settings.sbUrl,sbKey:state.settings.sbKey};
+      state=seed();state.settings.sbUrl=keepSb.sbUrl;state.settings.sbKey=keepSb.sbKey;
+      ui.selected={};ui.bookingPage=1;save();renderAll();sbLoad();
+      toast('Local demo cache reset (Supabase rows untouched)','success');});};
   window.addEventListener('resize',function(){if(ui.section==='dashboard')drawChart();});
   document.addEventListener('keydown',function(e){
     var tag=(e.target&&e.target.tagName)||'';
@@ -886,7 +995,8 @@ window.__emberBoot=function(){
 };
 /* test hooks */
 window.__ember={getState:function(){return state;},navigate:navigate,
-  exportBookingsCSV:exportBookingsCSV,renderAll:renderAll};
+  exportBookingsCSV:exportBookingsCSV,renderAll:renderAll,
+  sbLoad:sbLoad,getSbMode:function(){return sbMode;}};
 })();
 </script>
 </body>
