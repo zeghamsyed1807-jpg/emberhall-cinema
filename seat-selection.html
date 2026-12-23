@@ -199,5 +199,96 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
 <script src="booking.js"></script>
+
+<script>
+/* EmberHall — seat booking ko Supabase se jodo.
+   CONFIRM BOOKING dabane par: login lazmi, phir booking database
+   mein save, admin panel mein automatic aa jayegi. */
+(function(){
+'use strict';
+var btn=document.getElementById('continueBooking');
+if(!btn)return;
+var notice=document.getElementById('paymentNotice');
+if(notice)notice.textContent='Login karke confirm karo — booking admin panel mein automatic aa jayegi. Payment counter par / demo hai, asal paisay nahi kategay.';
+var busy=false;
+
+function txt(id){var e=document.getElementById(id);return e?(e.textContent||'').trim():'';}
+function money(s){var m=String(s||'').replace(/,/g,'').match(/\d+(\.\d+)?/g);return m?+m[m.length-1]:0;}
+function parseSeats(){
+  var t=txt('selectedSeats');
+  if(!t||/none selected/i.test(t))return [];
+  var found=t.toUpperCase().match(/\b[A-Z]\d{1,2}\b/g)||[];
+  return found.filter(function(v,i){return found.indexOf(v)===i;});
+}
+function screening(){
+  var q=new URLSearchParams(location.search);
+  var movie=q.get('movie')||q.get('title')||q.get('movieTitle')||'';
+  var show=q.get('showtime')||q.get('time')||'';
+  var date=q.get('date')||'';
+  var hall=q.get('hall')||'Hall 1';
+  var s=txt('selectedScreening');
+  if(s){
+    var parts=s.split(/[•|·—–-]/).map(function(x){return x.trim();}).filter(Boolean);
+    if(!movie&&parts.length)movie=parts[0].replace(/^(movie|film)\s*:\s*/i,'');
+    if(!show&&parts.length>1)show=parts.slice(1).join(' · ');
+    var hm=s.match(/hall\s*\d+|imax/i); if(hm)hall=hm[0].replace(/\s+/g,' ');
+  }
+  try{
+    if(!movie)movie=localStorage.getItem('emberhall_movie')||localStorage.getItem('selectedMovie')||'';
+    if(!show)show=localStorage.getItem('emberhall_showtime')||localStorage.getItem('selectedShowtime')||'';
+  }catch(e){}
+  return {movieTitle:movie||'EmberHall Movie',
+          showtime:[date,show].filter(Boolean).join(' ').trim(),
+          hall:hall};
+}
+function snacks(){
+  var out=[];
+  document.querySelectorAll('.snack-item').forEach(function(el){
+    var input=el.querySelector('input[type="number"]');
+    var qty=input?+input.value||0:0;
+    if(qty>0)out.push((el.getAttribute('data-name')||'Snack')+' x'+qty);
+  });
+  return out.join(', ');
+}
+
+btn.addEventListener('click',function(e){
+  e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+  if(busy)return;
+  var seats=parseSeats();
+  if(!seats.length){alert('Pehle seat select karo, phir CONFIRM BOOKING dabao.');return;}
+  var total=money(txt('totalPrice'));
+  var bd=txt('priceBreakdown');
+  var seatTotal=0; var m=bd.replace(/,/g,'').match(/Seats\s*PKR\s*([\d.]+)/i);
+  if(m)seatTotal=+m[1];
+  if(!total)total=seatTotal;
+  if(!total){alert('Total price nahi mila — seat dobara select karke try karo.');return;}
+  var pay=document.querySelector('input[name="paymentMethod"]:checked');
+  var phoneEl=document.getElementById('walletPhone');
+  var scr=screening();
+  if(!window.EmberBooking){alert('Booking system load nahi hua — page refresh karke try karo.');return;}
+  busy=true;
+  var oldText=btn.textContent;
+  btn.disabled=true; btn.textContent='PROCESSING…';
+  if(notice)notice.textContent='Booking save ho rahi hai…';
+  window.EmberBooking.confirmBooking({
+    movieTitle:scr.movieTitle, hall:scr.hall, showtime:scr.showtime,
+    seats:seats,
+    pricePerSeat:seatTotal?Math.round(seatTotal/seats.length):Math.round(total/seats.length),
+    total:total, totalAmount:total,
+    paymentMethod:pay?pay.value:'Pay at Counter',
+    phone:phoneEl?phoneEl.value.trim():'',
+    snacks:snacks()
+  }).then(function(ticket){
+    btn.textContent='BOOKING CONFIRMED ✓';
+    if(notice)notice.textContent='Booking confirm ho gayi! Ticket ID: '+(ticket&&ticket.id?ticket.id:'')+' — admin panel mein aa gayi hai.';
+  }).catch(function(err){
+    busy=false; btn.disabled=false; btn.textContent=oldText;
+    var msg=(err&&err.message)?err.message:String(err||'');
+    if(notice)notice.textContent='Booking nahi hui: '+msg;
+    alert('Booking nahi hui.\n'+msg+'\nLogin karke dobara try karo.');
+  });
+},true);
+})();
+</script>
 </body>
 </html>
