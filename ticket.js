@@ -1,6 +1,7 @@
 /* EmberHall Cinema — Ticket Receipt + QR
-   Load AFTER qrcode CDN (https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js)
-   and booking.js. Booking success par receipt card dikhta hai, PNG
+   QR library lazmi nahi: ticket.js khud pehle maujooda QRCode lib,
+   phir cdnjs qrcodejs, phir api.qrserver.com image try karta hai.
+   Booking success par receipt card dikhta hai, PNG
    auto-download hota hai, aur receipt par QR code hota hai. QR scan
    karne se ticket.html khulta hai jahan seat map + seat numbers
    dikhte hain. */
@@ -39,19 +40,137 @@ function dateStr(b){
   return isNaN(d)?'':d.toLocaleString('en-PK',{dateStyle:'medium',timeStyle:'short'});
 }
 
-/* QR ko canvas par banao (CDN wala QRCode; na ho to khaali canvas) */
-function makeQrCanvas(text,size){
+/* QR banana — kai layers, jo pehle kaam kare:
+   1) window.QRCode.toCanvas (node-qrcode) — draw verify karke
+   2) qrcodejs constructor (cdnjs se khud load karke bhi)
+   3) api.qrserver.com ki QR image
+   4) aakhir mein ticket link text (kabhi khaali "QR" box nahi) */
+var QRJS_CDN='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+var qrScriptPromise=null;
+
+function blankCanvas(size){
   var c=document.createElement('canvas'); c.width=size; c.height=size;
-  if(window.QRCode&&window.QRCode.toCanvas){
-    return new Promise(function(res){
+  var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,size,size);
+  return c;
+}
+/* Canvas par asal QR pattern draw hua hai ya khaali hai? */
+function canvasHasQr(c){
+  try{
+    var x=c.getContext('2d');
+    var d=x.getImageData(0,0,c.width,c.height).data;
+    var dark=0;
+    for(var i=0;i<d.length;i+=28){ if(d[i]<110&&d[i+1]<110&&d[i+2]<140)dark++; }
+    return dark>25;
+  }catch(e){ return false; }
+}
+function normalizeQr(src,size){
+  var c=blankCanvas(size);
+  c.getContext('2d').drawImage(src,0,0,size,size);
+  if(src&&src._tainted)c._tainted=true;
+  return c;
+}
+/* Layer 1: node-qrcode style QRCode.toCanvas */
+function qrViaToCanvas(text,size){
+  if(!(window.QRCode&&typeof window.QRCode.toCanvas==='function'))
+    return Promise.resolve(null);
+  return new Promise(function(res){
+    var done=false;
+    function finish(c){ if(!done){done=true;res(c);} }
+    try{
+      var c=document.createElement('canvas');
       window.QRCode.toCanvas(c,text,{width:size,margin:1,
-        color:{dark:'#0d091e',light:'#ffffff'}},function(){res(c);});
+        color:{dark:'#0d091e',light:'#ffffff'}},function(err){
+          finish(!err&&canvasHasQr(c)?normalizeQr(c,size):null);
+        });
+      setTimeout(function(){finish(null);},3000);
+    }catch(e){ finish(null); }
+  });
+}
+/* Layer 2: qrcodejs style new QRCode(el,{text,...}) */
+function qrViaConstructor(text,size){
+  if(typeof window.QRCode!=='function')return Promise.resolve(null);
+  return new Promise(function(res){
+    try{
+      var div=document.createElement('div');
+      div.style.position='absolute'; div.style.left='-9999px'; div.style.top='0';
+      document.body.appendChild(div);
+      new window.QRCode(div,{text:text,width:size,height:size,
+        colorDark:'#0d091e',colorLight:'#ffffff',
+        correctLevel:(window.QRCode.CorrectLevel&&window.QRCode.CorrectLevel.M)||undefined});
+      setTimeout(function(){
+        var out=null;
+        var cv=div.querySelector?div.querySelector('canvas'):null;
+        if(cv&&canvasHasQr(cv))out=normalizeQr(cv,size);
+        if(div.remove)div.remove();
+        res(out);
+      },60);
+    }catch(e){ res(null); }
+  });
+}
+function loadQrScript(){
+  if(qrScriptPromise)return qrScriptPromise;
+  qrScriptPromise=new Promise(function(res){
+    try{
+      var s=document.createElement('script');
+      s.src=QRJS_CDN; s.async=true;
+      var done=false;
+      function finish(ok){ if(!done){done=true;res(ok);} }
+      s.onload=function(){finish(true);};
+      s.onerror=function(){finish(false);};
+      (document.head||document.body).appendChild(s);
+      setTimeout(function(){finish(false);},4000);
+    }catch(e){ res(false); }
+  });
+  return qrScriptPromise;
+}
+/* Layer 3: QR image service (CORS ke saath, taaki PNG receipt mein bhi aaye) */
+function qrViaImageService(text,size){
+  var url='https://api.qrserver.com/v1/create-qr-code/?size='+size+'x'+size+
+    '&margin=8&color=0d091e&data='+encodeURIComponent(text);
+  function attempt(withCors){
+    return new Promise(function(res){
+      var img=new Image();
+      var done=false;
+      function finish(c){ if(!done){done=true;res(c);} }
+      img.onload=function(){
+        var c=normalizeQr(img,size);
+        if(!withCors)c._tainted=true;
+        finish(c);
+      };
+      img.onerror=function(){finish(null);};
+      if(withCors)img.crossOrigin='anonymous';
+      img.src=url;
+      setTimeout(function(){finish(null);},6000);
     });
   }
-  var x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,size,size);
-  x.fillStyle='#0d091e'; x.font='bold 14px sans-serif'; x.textAlign='center';
-  x.fillText('QR',size/2,size/2);
-  return Promise.resolve(c);
+  return attempt(true).then(function(c){ return c||attempt(false); });
+}
+/* Layer 4: link text — user phir bhi ticket khol sakta hai */
+function qrFallbackText(text,size){
+  var c=blankCanvas(size),x=c.getContext('2d');
+  x.fillStyle='#0d091e'; x.textAlign='center';
+  x.font='bold 15px sans-serif';
+  x.fillText('QR load nahi hua',size/2,34);
+  x.font='12px sans-serif';
+  x.fillText('Neeche wala link kholo:',size/2,56);
+  var words=String(text).match(/.{1,30}/g)||[];
+  words.slice(0,7).forEach(function(w,i){ x.fillText(w,size/2,86+i*20); });
+  c._fallback=true;
+  return c;
+}
+function makeQrCanvas(text,size){
+  size=size||210;
+  return qrViaToCanvas(text,size)
+    .then(function(c){ return c||qrViaConstructor(text,size); })
+    .then(function(c){
+      if(c)return c;
+      return loadQrScript().then(function(ok){
+        return ok?qrViaConstructor(text,size):null;
+      });
+    })
+    .then(function(c){ return c||qrViaImageService(text,size); })
+    .then(function(c){ return c||qrFallbackText(text,size); })
+    .catch(function(){ return qrFallbackText(text,size); });
 }
 
 /* Receipt PNG pure canvas se draw karo */
@@ -103,7 +222,17 @@ function drawReceipt(b){
     x.beginPath();
     if(x.roundRect)x.roundRect(qx-18,qy-18,qs+36,qs+36,24);else x.rect(qx-18,qy-18,qs+36,qs+36);
     x.fill();
-    x.drawImage(qr,qx,qy,qs,qs);
+    if(qr._tainted){
+      /* Cross-origin QR canvas receipt ko taint kar dega (PNG save fail),
+         is liye PNG par ticket link likh do; modal mein QR phir bhi dikhta hai */
+      x.fillStyle='#0d091e'; x.textAlign='center'; x.font='bold 30px Arial';
+      x.fillText('Ticket link:',W/2,qy+70);
+      x.font='25px Arial';
+      (String(qrText(b)).match(/.{1,34}/g)||[]).slice(0,6)
+        .forEach(function(w,i){ x.fillText(w,W/2,qy+125+i*38); });
+    }else{
+      x.drawImage(qr,qx,qy,qs,qs);
+    }
     x.textAlign='center'; x.fillStyle='#b9b3d6'; x.font='26px Arial';
     x.fillText('QR scan karo — seat map aur seat numbers dikhenge',W/2,qy+qs+70);
     return c;
@@ -163,5 +292,6 @@ function showReceipt(b){
 }
 
 window.EmberTicket={showReceipt:showReceipt,downloadReceipt:downloadReceipt,
-  drawReceipt:drawReceipt,ticketUrl:ticketUrl,qrText:qrText,seatsOf:seatsOf};
+  drawReceipt:drawReceipt,ticketUrl:ticketUrl,qrText:qrText,seatsOf:seatsOf,
+  makeQrCanvas:makeQrCanvas};
 })();
