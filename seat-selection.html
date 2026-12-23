@@ -199,6 +199,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
 <script src="booking.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="ticket.js"></script>
 
 <script>
 /* EmberHall — seat booking ko Supabase se jodo.
@@ -280,7 +282,7 @@ btn.addEventListener('click',function(e){
     snacks:snacks()
   }).then(function(ticket){
     btn.textContent='BOOKING CONFIRMED ✓';
-    if(notice)notice.textContent='Booking confirm ho gayi! Ticket ID: '+(ticket&&ticket.id?ticket.id:'')+' — admin panel mein aa gayi hai.';
+    if(notice)notice.textContent='Booking confirm ho gayi! Ticket ID: '+(ticket&&ticket.id?ticket.id:'')+' — QR wali receipt save ho gayi hai aur booking admin panel mein aa gayi hai.';
   }).catch(function(err){
     busy=false; btn.disabled=false; btn.textContent=oldText;
     var msg=(err&&err.message)?err.message:String(err||'');

@@ -64,6 +64,10 @@ function confirmBooking(opts){
 }
 
 function showConfirmation(b){
+  /* ticket.js loaded ho to QR receipt + auto-download wala card */
+  if(window.EmberTicket&&window.EmberTicket.showReceipt){
+    window.EmberTicket.showReceipt(b); return;
+  }
   var old=document.getElementById('emberTicket'); if(old)old.remove();
   var d=document.createElement('div'); d.id='emberTicket';
   d.innerHTML='<style>#emberTicket{position:fixed;inset:0;z-index:99998;display:grid;place-items:center;background:rgba(7,5,16,.85);font-family:Inter,system-ui,sans-serif}'+
