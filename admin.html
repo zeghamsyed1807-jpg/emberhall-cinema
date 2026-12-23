@@ -196,7 +196,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     <header class="topbar">
       <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
       <h2 id="pageTitle">Dashboard</h2>
-      <div class="search"><input id="globalSearch" type="search" placeholder="Search movies, customers, bookings…"><span class="kbd">/</span></div>
+      <div class="search"><input id="globalSearch" type="search" autocomplete="off" placeholder="Search movies, customers, bookings…"><span class="kbd">/</span></div>
       <div class="profile"><div class="avatar" id="adminAvatar">ZS</div>
         <div class="who"><b id="adminName">Zaigham Syed</b><small>Admin</small></div></div>
     </header>
@@ -256,7 +256,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     </section>
 
     <section class="section" id="sec-customers">
-      <div class="toolbar"><input id="customerSearch" type="search" placeholder="Search customers…"><span class="spacer"></span>
+      <div class="toolbar"><input id="customerSearch" type="search" autocomplete="off" placeholder="Search customers…"><span class="spacer"></span>
       <span class="muted small" id="customerCount"></span></div>
       <div id="customersWrap"></div>
     </section>
@@ -422,11 +422,13 @@ function showFromDb(r){return{id:String(r.id),movieId:String(r.movie_id||''),
   date:String(r.show_date||r.date||'').slice(0,10),
   time:String(r.show_time||r.time||'').slice(0,5),
   seatsTotal:+r.seats_total||140,price:+r.price||0};}
-function bookingToDb(b){return{id:b.id,customer_name:b.customer,phone:b.phone,
+function bookingToDb(b){return{id:b.id,customer_name:b.customer,customer_email:b.email||'',phone:b.phone,
   movie_title:b.movieTitle,hall:b.hall,seats:b.seats,total:b.total,status:b.status,
   created_at:b.createdAt};}
-function bookingFromDb(r){return{id:String(r.id),customer:r.customer_name||r.customer||'',
-  phone:r.phone||'',movieTitle:r.movie_title||'',hall:r.hall||'',seats:+r.seats||0,
+function bookingFromDb(r){var email=r.customer_email||r.email||'';
+  return{id:String(r.id),
+  customer:r.customer_name||r.customer||r.name||(email?email.split('@')[0]:'')||'Guest',
+  email:email,phone:r.phone||'',movieTitle:r.movie_title||r.movieTitle||'',hall:r.hall||'',seats:+r.seats||0,
   total:+r.total||0,status:r.status||'confirmed',
   createdAt:r.created_at||new Date().toISOString()};}
 function sbWrite(promise,label){
@@ -569,7 +571,7 @@ function renderDashboard(){
     '<tr><td colspan="7">'+emptyState('🎟️','No bookings yet','New bookings will show here.')+'</td></tr>';
 }
 function bookingRow(b){
-  return '<tr><td><b>'+esc(b.customer)+'</b><br><span class="muted small">'+esc(b.phone)+'</span></td>'+
+  return '<tr><td><b>'+esc(b.customer||'Guest')+'</b><br><span class="muted small">'+esc(b.email||b.phone||'')+'</span></td>'+
     '<td>'+esc(b.movieTitle)+'</td><td>'+esc(b.hall)+'</td><td>'+b.seats+'</td>'+
     '<td><b>'+pkr(b.total)+'</b></td><td>'+statusBadge(b.status)+
     ' <select data-booking-status="'+b.id+'" aria-label="Change booking status" style="background:#0c0820;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:4px">'+
@@ -761,7 +763,7 @@ function filteredBookings(){
   var q=($('bookingSearch').value||'').toLowerCase(),st=$('bookingStatusFilter').value;
   var g=($('globalSearch').value||'').toLowerCase();
   var list=state.bookings.filter(function(b){
-    var hay=(b.customer+' '+b.phone+' '+b.movieTitle+' '+b.hall).toLowerCase();
+    var hay=((b.customer||'')+' '+(b.email||'')+' '+(b.phone||'')+' '+b.movieTitle+' '+b.hall).toLowerCase();
     return (!q||hay.indexOf(q)>-1)&&(!st||b.status===st)&&
            (!g||ui.section!=='bookings'||hay.indexOf(g)>-1);
   });
@@ -830,26 +832,34 @@ function exportBookingsCSV(){
 /* ---------- customers (derived from bookings) ---------- */
 function customers(){
   var map={};
-  state.bookings.forEach(function(b){
-    var key=b.customer+'|'+b.phone;
-    if(!map[key])map[key]={name:b.customer,phone:b.phone,count:0,spent:0,last:b.createdAt};
-    map[key].count++;
-    if(paid(b))map[key].spent+=b.total;
-    if(b.createdAt>map[key].last)map[key].last=b.createdAt;
+  (state.bookings||[]).forEach(function(b){
+    var email=(b.customer_email||b.email||'').trim();
+    var name=(b.customer_name||b.customer||b.name||'').trim()||
+      (email?email.split('@')[0]:'')||'Guest';
+    var phone=(b.phone||'').trim();
+    var key=(email||phone||name).toLowerCase();
+    if(!map[key])map[key]={name:name,email:email,phone:phone,count:0,spent:0,last:b.createdAt||''};
+    var c=map[key];
+    if(c.name==='Guest'&&name!=='Guest')c.name=name;
+    if(!c.email&&email)c.email=email;
+    if(!c.phone&&phone)c.phone=phone;
+    c.count++;
+    if(paid(b))c.spent+=(+b.total||0);
+    if((b.createdAt||'')>c.last)c.last=b.createdAt;
   });
   return Object.keys(map).map(function(k){return map[k];})
-    .sort(function(a,b){return b.spent-a.spent;});
+    .sort(function(a,b){return b.spent-a.spent||b.count-a.count;});
 }
 function renderCustomers(){
   var q=($('customerSearch').value||'').toLowerCase();
   var g=($('globalSearch').value||'').toLowerCase();
   var list=customers().filter(function(c){
-    var hay=(c.name+' '+c.phone).toLowerCase();
+    var hay=(c.name+' '+(c.email||'')+' '+(c.phone||'')).toLowerCase();
     return (!q||hay.indexOf(q)>-1)&&(!g||ui.section!=='customers'||hay.indexOf(g)>-1);});
   $('customerCount').textContent=list.length+' customer(s)';
   if(!list.length){$('customersWrap').innerHTML=emptyState('👥','No customers found','Customers appear automatically from bookings.');return;}
-  $('customersWrap').innerHTML='<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Bookings</th><th>Total spent</th><th>Last visit</th></tr></thead><tbody>'+
-    list.map(function(c){return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.phone)+'</td><td>'+c.count+'</td><td><b style="color:var(--gold)">'+pkr(c.spent)+'</b></td><td>'+fmtDate(c.last)+'</td></tr>';}).join('')+
+  $('customersWrap').innerHTML='<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Bookings</th><th>Total spent</th><th>Last booking</th></tr></thead><tbody>'+
+    list.map(function(c){return '<tr><td><b>'+esc(c.name)+'</b>'+(c.email?'<br><span class="muted small">'+esc(c.email)+'</span>':'')+'</td><td>'+esc(c.phone||'—')+'</td><td>'+c.count+'</td><td><b style="color:var(--gold)">'+pkr(c.spent)+'</b></td><td>'+(c.last?fmtDate(c.last):'—')+'</td></tr>';}).join('')+
     '</tbody></table></div>';
 }
 
@@ -996,7 +1006,7 @@ window.__emberBoot=function(){
 /* test hooks */
 window.__ember={getState:function(){return state;},navigate:navigate,
   exportBookingsCSV:exportBookingsCSV,renderAll:renderAll,
-  sbLoad:sbLoad,getSbMode:function(){return sbMode;}};
+  sbLoad:sbLoad,getSbMode:function(){return sbMode;},customers:customers,bookingFromDb:bookingFromDb,renderCustomers:renderCustomers};
 })();
 </script>
 </body>
