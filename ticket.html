@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your Ticket | EmberHall</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#070510;color:#fff;padding:22px 14px 50px}
+.wrap{max-width:640px;margin:0 auto}
+.logo{text-align:center;font-weight:900;font-size:34px;letter-spacing:2px;color:#FFB300}
+.logo span{color:#FF2E1F}.sub{text-align:center;color:#b9b3d6;margin:2px 0 20px;font-size:13px;letter-spacing:3px}
+.card{background:linear-gradient(165deg,#1c1338,#0d091e);border:1px solid rgba(255,179,0,.45);border-radius:20px;padding:24px}
+h1{margin:0 0 4px;font-size:30px;text-align:center}
+.id{text-align:center;color:#b9b3d6;font-size:14px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);font-size:15px}
+.row b{text-align:right}.total b{color:#FFB300;font-size:19px}
+.seats-big{text-align:center;margin:20px 0 4px}
+.seats-big .lbl{color:#b9b3d6;letter-spacing:2px;font-size:12px}
+.seat-chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+.chip{background:linear-gradient(92deg,#FFB300,#FF2E1F);color:#fff;font-weight:900;font-size:22px;padding:10px 18px;border-radius:14px 14px 6px 6px;box-shadow:0 6px 18px rgba(255,46,31,.35)}
+.map{margin-top:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px 10px}
+.screen{margin:0 auto 20px;width:82%;text-align:center;padding:8px;border-radius:0 0 40px 40px;background:linear-gradient(180deg,rgba(255,179,0,.85),rgba(255,46,31,.25));color:#0d091e;font-weight:900;letter-spacing:4px;font-size:13px}
+.srow{display:flex;align-items:center;justify-content:center;gap:5px;margin:6px 0}
+.rlbl{width:18px;color:#b9b3d6;font-weight:800;font-size:13px;text-align:center}
+.seat{width:30px;height:28px;border-radius:9px 9px 4px 4px;background:#2a2150;border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px;color:#8f87b8;position:relative}
+.seat::after{content:'';position:absolute;left:4px;right:4px;bottom:-4px;height:5px;border-radius:3px;background:#1c1540}
+.seat.mine{background:linear-gradient(160deg,#FFB300,#FF2E1F);color:#fff;font-weight:900;font-size:13px;border-color:#FFB300;box-shadow:0 0 14px rgba(255,179,0,.75);transform:scale(1.18);z-index:1}
+.seat.mine::after{background:#FF2E1F}
+.legend{display:flex;gap:18px;justify-content:center;color:#b9b3d6;font-size:13px;margin-top:16px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:4px 4px 2px 2px;vertical-align:-2px;margin-right:6px}
+.msg{text-align:center;color:#b9b3d6;padding:30px 10px}
+.btn{display:block;text-align:center;margin-top:18px;padding:14px;border-radius:12px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(92deg,#FFB300,#FF2E1F)}
+@media(max-width:480px){.seat{width:23px;height:22px;font-size:9px}.seat.mine{font-size:11px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="wrap">
+  <div class="logo">EMBER<span>HALL</span></div>
+  <p class="sub">YOUR TICKET</p>
+  <div class="card" id="card"><p class="msg">Ticket load ho raha hai…</p></div>
+  <a class="btn" href="index.html">&larr; EmberHall Home</a>
+</div>
+<script>
+(function(){
+'use strict';
+var SB_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
+var SB_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5';
+var q=new URLSearchParams(location.search);
+var card=document.getElementById('card');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){
+  return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function seatsOf(b){
+  var raw=b.seat_labels||b.seats||'';
+  return String(raw).toUpperCase().match(/\b[A-Z]\d{1,2}\b/g)||[];
+}
+function fromParams(){
+  return {id:q.get('id')||'',movie_title:q.get('movie')||'EmberHall Movie',
+    hall:q.get('hall')||'Hall 1',showtime:q.get('showtime')||'',
+    seat_labels:q.get('seats')||'',total:+q.get('total')||0,
+    customer_name:q.get('name')||'Guest',customer_email:'',
+    payment_method:q.get('payment')||'Pay at Counter',status:'confirmed'};
+}
+function seatMap(mine){
+  var rows='ABCDEFGH'.split(''),maxNum=12;
+  mine.forEach(function(s){var n=+s.slice(1);if(n>maxNum)maxNum=n;});
+  var html='<div class="map"><div class="screen">SCREEN</div>';
+  rows.forEach(function(r){
+    html+='<div class="srow"><span class="rlbl">'+r+'</span>';
+    for(var i=1;i<=maxNum;i++){
+      var label=r+i,isMine=mine.indexOf(label)>-1;
+      html+='<span class="seat'+(isMine?' mine':'')+'" title="'+label+'">'+i+'</span>';
+      if(i===Math.floor(maxNum/2))html+='<span style="width:16px"></span>';
+    }
+    html+='<span class="rlbl">'+r+'</span></div>';
+  });
+  html+='<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Tumhari seat</span>'+
+        '<span><i class="dot" style="background:#2a2150"></i>Baaki seats</span></div></div>';
+  return html;
+}
+function render(b){
+  var mine=seatsOf(b);
+  var chips=mine.length?mine.map(function(s){return '<span class="chip">&#128186; '+esc(s)+'</span>';}).join('')
+                       :'<span class="chip">'+esc(b.seats||'—')+' seat(s)</span>';
+  var date=b.created_at?new Date(b.created_at).toLocaleString('en-PK',{dateStyle:'medium',timeStyle:'short'}):'';
+  card.innerHTML='<h1>'+esc(b.movie_title||'Movie')+'</h1>'+
+    '<p class="id">Ticket ID: <b>'+esc(b.id||'—')+'</b>'+(date?' · '+esc(date):'')+
+    ' · <span style="color:#7CFC9A;font-weight:800">'+esc((b.status||'confirmed').toUpperCase())+'</span></p>'+
+    '<div class="row"><span>Name</span><b>'+esc(b.customer_name||'Guest')+'</b></div>'+
+    (b.customer_email?'<div class="row"><span>Email</span><b>'+esc(b.customer_email)+'</b></div>':'')+
+    '<div class="row"><span>Hall</span><b>'+esc(b.hall||'Hall 1')+'</b></div>'+
+    '<div class="row"><span>Showtime</span><b>'+esc(b.showtime||'—')+'</b></div>'+
+    '<div class="row"><span>Payment</span><b>'+esc(b.payment_method||'Pay at Counter')+'</b></div>'+
+    '<div class="row total"><span>Total</span><b>PKR '+Number(b.total||0).toLocaleString('en-PK')+'</b></div>'+
+    '<div class="seats-big"><div class="lbl">TUMHARI SEATS</div><div class="seat-chips">'+chips+'</div></div>'+
+    seatMap(mine)+
+    '<p class="msg" style="padding:16px 0 0">Cinema par ye ticket dikhao. Enjoy the movie!</p>';
+}
+var id=q.get('id');
+if(id&&window.supabase&&window.supabase.createClient){
+  var sb=window.__sbMock||window.supabase.createClient(SB_URL,SB_KEY);
+  sb.from('bookings').select('*').eq('id',id).single().then(function(r){
+    render((r.error||!r.data)?fromParams():r.data);
+  }).catch(function(){render(fromParams());});
+}else{render(fromParams());}
+})();
+</script>
+</body>
+</html>
