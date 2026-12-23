@@ -30,9 +30,14 @@ h1{margin:0 0 4px;font-size:30px;text-align:center}
 .dot{display:inline-block;width:14px;height:14px;border-radius:4px 4px 2px 2px;vertical-align:-2px;margin-right:6px}
 .msg{text-align:center;color:#b9b3d6;padding:30px 10px}
 .btn{display:block;text-align:center;margin-top:18px;padding:14px;border-radius:12px;font-weight:800;color:#fff;text-decoration:none;background:linear-gradient(92deg,#FFB300,#FF2E1F)}
+.map3d{position:relative;height:400px;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#2a1a5e,#070510 70%);cursor:grab;touch-action:none}
+.map3d:active{cursor:grabbing}.map3d canvas{display:block}
+.hint3d{text-align:center;color:#b9b3d6;font-size:12px;letter-spacing:2px;margin:10px 0 2px}
+@media(max-width:480px){.map3d{height:320px}}
 @media(max-width:480px){.seat{width:23px;height:22px;font-size:9px}.seat.mine{font-size:11px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -64,7 +69,9 @@ function fromParams(){
 function seatMap(mine){
   var rows='ABCDEFGH'.split(''),maxNum=12;
   mine.forEach(function(s){var n=+s.slice(1);if(n>maxNum)maxNum=n;});
-  var html='<div class="map"><div class="screen">SCREEN</div>';
+  var html='<div class="map"><div class="map3d" id="map3d"></div>'+
+    '<p class="hint3d">DRAG KARO &middot; 3D MEIN GHUMAO</p>'+
+    '<div id="map2d" style="display:none"><div class="screen">SCREEN</div>';
   rows.forEach(function(r){
     html+='<div class="srow"><span class="rlbl">'+r+'</span>';
     for(var i=1;i<=maxNum;i++){
@@ -75,9 +82,145 @@ function seatMap(mine){
     html+='<span class="rlbl">'+r+'</span></div>';
   });
   html+='<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Tumhari seat</span>'+
-        '<span><i class="dot" style="background:#2a2150"></i>Baaki seats</span></div></div>';
+        '<span><i class="dot" style="background:#2a2150"></i>Baaki seats</span></div></div>'+
+    '<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Tumhari seat</span>'+
+    '<span><i class="dot" style="background:#2a2150"></i>Baaki seats</span></div></div>';
   return html;
 }
+
+function makeLabel(text){
+  var c=document.createElement('canvas');c.width=256;c.height=128;
+  var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,256,0);g.addColorStop(0,'#FFB300');g.addColorStop(1,'#FF2E1F');
+  x.fillStyle=g;
+  if(x.roundRect){x.beginPath();x.roundRect(28,24,200,80,36);x.fill();}
+  else{x.fillRect(28,24,200,80);}
+  x.fillStyle='#fff';x.font='900 52px Inter,system-ui,sans-serif';
+  x.textAlign='center';x.textBaseline='middle';x.fillText(text,128,66);
+  x.beginPath();x.moveTo(112,104);x.lineTo(144,104);x.lineTo(128,126);x.closePath();
+  x.fillStyle='#FF2E1F';x.fill();
+  var tex=new THREE.CanvasTexture(c);
+  var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false}));
+  sp.scale.set(1.5,0.75,1);return sp;
+}
+function init3D(mine){
+  var box=document.getElementById('map3d');
+  var fallback=document.getElementById('map2d');
+  function fail(){if(box)box.style.display='none';if(fallback)fallback.style.display='block';}
+  if(!box||!window.THREE){fail();return;}
+  var renderer;
+  try{
+    renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+    if(!renderer.getContext())throw new Error('no webgl');
+  }catch(e){fail();return;}
+  var W=box.clientWidth||560,H=box.clientHeight||400;
+  renderer.setSize(W,H);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  box.appendChild(renderer.domElement);
+  var scene=new THREE.Scene();
+  scene.fog=new THREE.Fog(0x070510,18,34);
+  var camera=new THREE.PerspectiveCamera(48,W/H,0.1,100);
+  scene.add(new THREE.AmbientLight(0x8877cc,0.85));
+  var key=new THREE.DirectionalLight(0xffffff,0.55);key.position.set(4,10,8);scene.add(key);
+  var glow=new THREE.PointLight(0xffb300,1.5,22);glow.position.set(0,3.2,-3);scene.add(glow);
+  var lava=new THREE.PointLight(0xff2e1f,0.9,16);lava.position.set(0,2,5);scene.add(lava);
+  // Floor
+  var floor=new THREE.Mesh(new THREE.PlaneGeometry(22,16),
+    new THREE.MeshStandardMaterial({color:0x120b2a,roughness:0.9}));
+  floor.rotation.x=-Math.PI/2;floor.position.set(0,-0.35,2.5);scene.add(floor);
+  // Glowing screen
+  var screenMat=new THREE.MeshBasicMaterial({color:0xffe9b0});
+  var screen=new THREE.Mesh(new THREE.PlaneGeometry(11,2.6),screenMat);
+  screen.position.set(0,2.1,-4.2);scene.add(screen);
+  var frame=new THREE.Mesh(new THREE.BoxGeometry(11.5,3.05,0.18),
+    new THREE.MeshStandardMaterial({color:0x1c1338,emissive:0xff2e1f,emissiveIntensity:0.35}));
+  frame.position.set(0,2.1,-4.35);scene.add(frame);
+  var halo=new THREE.Mesh(new THREE.PlaneGeometry(14,4.4),
+    new THREE.MeshBasicMaterial({color:0xffb300,transparent:true,opacity:0.16,depthWrite:false}));
+  halo.position.set(0,2.1,-4.1);scene.add(halo);
+  var sCanvas=document.createElement('canvas');sCanvas.width=512;sCanvas.height=128;
+  var sx=sCanvas.getContext('2d');sx.fillStyle='#ffe9b0';sx.fillRect(0,0,512,128);
+  sx.fillStyle='#3a2400';sx.font='900 64px Inter,system-ui,sans-serif';
+  sx.textAlign='center';sx.textBaseline='middle';sx.fillText('SCREEN',256,68);
+  screenMat.map=new THREE.CanvasTexture(sCanvas);screenMat.needsUpdate=true;
+  // Seats
+  var rows='ABCDEFGH'.split(''),maxNum=12;
+  mine.forEach(function(s){var n=+s.slice(1);if(n>maxNum)maxNum=n;});
+  var dimMat=new THREE.MeshStandardMaterial({color:0x342a66,roughness:0.65,metalness:0.1});
+  var dimBack=new THREE.MeshStandardMaterial({color:0x2a2150,roughness:0.7});
+  var mineMat=new THREE.MeshStandardMaterial({color:0xff6a00,emissive:0xff2e1f,emissiveIntensity:0.85,roughness:0.35});
+  var mineBack=new THREE.MeshStandardMaterial({color:0xffb300,emissive:0xff8a00,emissiveIntensity:0.9,roughness:0.35});
+  var baseGeo=new THREE.BoxGeometry(0.58,0.14,0.52);
+  var backGeo=new THREE.BoxGeometry(0.58,0.72,0.13);
+  var armGeo=new THREE.BoxGeometry(0.09,0.3,0.48);
+  var labels=[],mineSeats=[];
+  rows.forEach(function(r,ri){
+    for(var i=1;i<=maxNum;i++){
+      var label=r+i,isMine=mine.indexOf(label)>-1;
+      var seat=new THREE.Group();
+      var aisle=i>Math.floor(maxNum/2)?0.55:0;
+      var x=(i-(maxNum+1)/2)*0.78+(i>Math.floor(maxNum/2)?0.28:-0.28);
+      var y=ri*0.24,z=-0.6+ri*1.02;
+      var base=new THREE.Mesh(baseGeo,isMine?mineMat:dimMat);
+      base.position.y=0.32;seat.add(base);
+      var back=new THREE.Mesh(backGeo,isMine?mineBack:dimBack);
+      back.position.set(0,0.66,0.27);back.rotation.x=0.14;seat.add(back);
+      [-0.34,0.34].forEach(function(ax){
+        var arm=new THREE.Mesh(armGeo,isMine?mineMat:dimBack);
+        arm.position.set(ax,0.48,0);seat.add(arm);
+      });
+      var leg=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.3,0.36),dimBack);
+      leg.position.y=0.12;seat.add(leg);
+      seat.position.set(x,y,z);
+      if(isMine){seat.scale.set(1.14,1.14,1.14);mineSeats.push(seat);
+        var sp=makeLabel(label);sp.position.set(x,y+1.75,z);scene.add(sp);
+        labels.push({sp:sp,y:y+1.75});}
+      scene.add(seat);
+    }
+  });
+  // Orbit (drag + touch), slow auto-rotate when idle
+  var theta=0,phi=0.95,radius=13.8,dragging=false,lastX=0,lastY=0,idle=999,autoDir=1;
+  var el=renderer.domElement;
+  function down(e){dragging=true;idle=0;
+    var t=e.touches?e.touches[0]:e;lastX=t.clientX;lastY=t.clientY;}
+  function move(e){if(!dragging)return;idle=0;
+    var t=e.touches?e.touches[0]:e;
+    theta-=(t.clientX-lastX)*0.008;phi-=(t.clientY-lastY)*0.006;
+    theta=Math.max(-1.15,Math.min(1.15,theta));
+    phi=Math.max(0.45,Math.min(1.35,phi));
+    lastX=t.clientX;lastY=t.clientY;if(e.cancelable)e.preventDefault();}
+  function up(){dragging=false;}
+  el.addEventListener('mousedown',down);window.addEventListener('mousemove',move);
+  window.addEventListener('mouseup',up);
+  el.addEventListener('touchstart',down,{passive:true});
+  el.addEventListener('touchmove',move,{passive:false});
+  el.addEventListener('touchend',up);
+  window.addEventListener('resize',function(){
+    var w=box.clientWidth||W,h=box.clientHeight||H;
+    camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});
+  var t0=performance.now();
+  function animate(now){
+    requestAnimationFrame(animate);
+    var t=(now-t0)/1000;idle+=1/60;
+    if(!dragging&&idle>2.5){
+      theta+=0.0016*autoDir;
+      if(theta>0.55)autoDir=-1;if(theta<-0.55)autoDir=1;
+    }
+    camera.position.set(
+      Math.sin(theta)*Math.sin(phi)*radius,
+      Math.cos(phi)*radius+2.2,
+      Math.cos(theta)*Math.sin(phi)*radius+1.2);
+    camera.lookAt(0,0.7,0.6);
+    labels.forEach(function(L,i){L.sp.position.y=L.y+Math.sin(t*2.2+i)*0.09;});
+    mineSeats.forEach(function(s,i){
+      var sc=1.14+Math.sin(t*2.6+i*1.3)*0.035;s.scale.set(sc,sc,sc);});
+    halo.material.opacity=0.13+Math.sin(t*1.8)*0.045;
+    renderer.render(scene,camera);
+  }
+  requestAnimationFrame(animate);
+  window.__ticket3d={scene:scene,camera:camera,labels:labels.length,mine:mineSeats.length};
+}
+
 function render(b){
   var mine=seatsOf(b);
   var chips=mine.length?mine.map(function(s){return '<span class="chip">&#128186; '+esc(s)+'</span>';}).join('')
@@ -95,6 +238,7 @@ function render(b){
     '<div class="seats-big"><div class="lbl">TUMHARI SEATS</div><div class="seat-chips">'+chips+'</div></div>'+
     seatMap(mine)+
     '<p class="msg" style="padding:16px 0 0">Cinema par ye ticket dikhao. Enjoy the movie!</p>';
+  init3D(mine);
 }
 var id=q.get('id');
 if(id&&window.supabase&&window.supabase.createClient){
