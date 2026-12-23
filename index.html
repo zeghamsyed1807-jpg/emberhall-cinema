@@ -16,10 +16,54 @@
   <style>
     .movie-card { cursor: pointer; }
     .movie-card .poster, .movie-card .poster img { cursor: pointer; }
+
+    /* ===== EMBERHALL V2 — Cinematic Opening Intro (Step 1) ===== */
+    #emberIntro{position:fixed;inset:0;z-index:200000;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;cursor:pointer;opacity:1;transition:opacity .55s ease}
+    #emberIntro.is-leaving{opacity:0;pointer-events:none}
+    #emberIntro.is-hidden{display:none!important}
+    #emberIntroCanvas{position:absolute;inset:0;width:100%;height:100%}
+    .ember-intro-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 0%,rgba(0,0,0,.25) 48%,#000 100%);pointer-events:none}
+    .ember-intro-glow{position:absolute;width:min(72vmin,640px);height:min(72vmin,640px);border-radius:50%;background:radial-gradient(circle,rgba(255,46,31,.34) 0%,rgba(255,179,0,.16) 34%,transparent 68%);filter:blur(10px);animation:emberGlow 2.5s ease both}
+    @keyframes emberGlow{0%{opacity:0;transform:scale(.55)}45%{opacity:1}100%{opacity:.82;transform:scale(1.08)}}
+    .ember-intro-center{position:relative;z-index:2;text-align:center;padding:24px;animation:emberCenter 2.5s cubic-bezier(.22,1,.36,1) both}
+    @keyframes emberCenter{0%{opacity:0;transform:scale(.92) translateY(14px);filter:blur(14px)}38%{opacity:1;filter:blur(0)}82%{opacity:1;transform:scale(1.015)}100%{opacity:1;transform:scale(1.035)}}
+    .ember-intro-kicker{font-family:Inter,sans-serif;font-size:clamp(10px,1.6vw,13px);font-weight:700;letter-spacing:.52em;text-indent:.52em;color:#ffb300;margin-bottom:18px;animation:emberKicker 2.5s ease both}
+    @keyframes emberKicker{0%,18%{opacity:0;letter-spacing:.9em}55%,100%{opacity:1;letter-spacing:.52em}}
+    .ember-intro-logo{font-family:Orbitron,Inter,sans-serif;font-size:clamp(42px,10vw,118px);line-height:1;font-weight:900;letter-spacing:.06em;color:#fff;text-shadow:0 0 18px rgba(255,179,0,.45),0 0 54px rgba(255,46,31,.55),0 0 110px rgba(255,46,31,.35)}
+    .ember-intro-logo span{color:#ff2e1f}
+    .ember-intro-line{height:2px;width:min(520px,72vw);margin:26px auto 20px;background:linear-gradient(90deg,transparent,#ff2e1f,#ffb300,#ff2e1f,transparent);transform-origin:center;animation:emberLine 2.5s cubic-bezier(.22,1,.36,1) both;box-shadow:0 0 22px rgba(255,120,0,.8)}
+    @keyframes emberLine{0%,25%{transform:scaleX(0);opacity:0}62%,100%{transform:scaleX(1);opacity:1}}
+    .ember-intro-tagline{font-family:Inter,sans-serif;font-size:clamp(11px,2vw,16px);font-weight:600;letter-spacing:.34em;text-indent:.34em;color:rgba(255,255,255,.86);animation:emberTag 2.5s ease both}
+    @keyframes emberTag{0%,42%{opacity:0;transform:translateY(10px)}72%,100%{opacity:1;transform:none}}
+    .ember-intro-skip{position:absolute;right:22px;bottom:20px;z-index:3;font-family:Inter,sans-serif;font-size:11px;font-weight:700;letter-spacing:.28em;color:rgba(255,255,255,.55);animation:emberTag 2.5s ease both}
+    body.ember-intro-lock{overflow:hidden!important}
+    @media (prefers-reduced-motion:reduce){#emberIntro{display:none!important}}
   </style>
 </head>
 
 <body>
+
+  <!-- EMBERHALL V2 cinematic opening: black screen, embers, logo reveal -->
+  <div id="emberIntro" role="button" aria-label="Skip EmberHall intro" tabindex="0">
+    <canvas id="emberIntroCanvas" aria-hidden="true"></canvas>
+    <div class="ember-intro-glow" aria-hidden="true"></div>
+    <div class="ember-intro-vignette" aria-hidden="true"></div>
+    <div class="ember-intro-center">
+      <div class="ember-intro-kicker">CINEMA BEYOND REALITY</div>
+      <div class="ember-intro-logo">EMBER<span>HALL</span></div>
+      <div class="ember-intro-line"></div>
+      <div class="ember-intro-tagline">FEEL THE FRAME. LIVE THE STORY.</div>
+    </div>
+    <div class="ember-intro-skip">CLICK TO SKIP</div>
+  </div>
+  <script>
+    (function(){try{
+      var force=/[?&]intro=1(?:&|$)/.test(location.search);
+      if(!force&&(window.matchMedia("(prefers-reduced-motion: reduce)").matches||sessionStorage.getItem("emberhall-intro-seen")==="1")){
+        document.getElementById("emberIntro").classList.add("is-hidden");
+      }else{document.body.classList.add("ember-intro-lock");}
+    }catch(e){}})();
+  </script>
 
   <div class="cursor-glow" id="cursorGlow"></div>
 
@@ -888,6 +932,72 @@
     })();
   </script>
 
+
+<script>
+(function setupEmberIntro(){
+  var intro=document.getElementById("emberIntro");
+  var canvas=document.getElementById("emberIntroCanvas");
+  if(!intro||!canvas||intro.classList.contains("is-hidden")) return;
+  var ctx=canvas.getContext("2d");
+  var W=0,H=0,raf=0,done=false,start=performance.now();
+  var DPR=Math.min(window.devicePixelRatio||1,1.75);
+  function resize(){W=innerWidth;H=innerHeight;canvas.width=W*DPR;canvas.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);}
+  resize(); addEventListener("resize",resize);
+  var particles=[];
+  for(var i=0;i<150;i++){
+    var angle=Math.random()*Math.PI*2, radius=Math.random();
+    particles.push({
+      x:Math.random(), y:1.05+Math.random()*0.25,
+      tx:0.5+Math.cos(angle)*radius*0.34, ty:0.5+Math.sin(angle)*radius*0.24,
+      r:0.8+Math.random()*2.6, speed:0.10+Math.random()*0.24,
+      drift:(Math.random()-0.5)*0.05, phase:Math.random()*Math.PI*2,
+      hue:Math.random()
+    });
+  }
+  function frame(now){
+    if(done) return;
+    var t=Math.min((now-start)/2500,1);
+    ctx.clearRect(0,0,W,H);
+    // deep cinematic centre light grows as logo emerges
+    var g=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.max(W,H)*0.62);
+    g.addColorStop(0,"rgba(255,70,20,"+(0.05+t*0.16)+")");
+    g.addColorStop(0.45,"rgba(124,20,30,"+(t*0.10)+")");
+    g.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
+    particles.forEach(function(p){
+      // embers rise, then gather around the logo, then drift outward
+      var rise=Math.min(t/0.62,1), gather=Math.max(0,Math.min((t-0.35)/0.45,1));
+      var ease=1-Math.pow(1-gather,3);
+      var x0=p.x+Math.sin(now*0.001+p.phase)*0.012+p.drift*t;
+      var y0=p.y-p.speed*(now-start)/1000;
+      var x=(x0*(1-ease)+p.tx*ease)*W;
+      var y=(y0*(1-ease)+p.ty*ease)*H;
+      var flicker=0.55+0.45*Math.sin(now*0.008+p.phase*3);
+      var alpha=Math.min(1,t*3)*flicker*(1-Math.max(0,t-0.88)*4);
+      var color=p.hue>0.72?"255,211,90":(p.hue>0.35?"255,122,24":"255,46,31");
+      ctx.beginPath();
+      ctx.fillStyle="rgba("+color+","+Math.max(alpha,0)+")";
+      ctx.shadowColor="rgba(255,110,0,.95)"; ctx.shadowBlur=14;
+      ctx.arc(x,y,p.r*(0.75+t*0.45),0,Math.PI*2); ctx.fill();
+    });
+    ctx.shadowBlur=0;
+    if(t<1) raf=requestAnimationFrame(frame);
+  }
+  raf=requestAnimationFrame(frame);
+  function finish(){
+    if(done) return; done=true;
+    try{sessionStorage.setItem("emberhall-intro-seen","1");}catch(e){}
+    intro.classList.add("is-leaving");
+    document.body.classList.remove("ember-intro-lock");
+    setTimeout(function(){cancelAnimationFrame(raf);removeEventListener("resize",resize);intro.remove();},580);
+  }
+  var timer=setTimeout(finish,2500);
+  function skip(){clearTimeout(timer);finish();}
+  intro.addEventListener("click",skip);
+  intro.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "||e.key==="Escape")skip();});
+  document.addEventListener("keydown",function onKey(e){if(e.key==="Escape"){skip();document.removeEventListener("keydown",onKey);}});
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
 <script src="booking.js"></script>
