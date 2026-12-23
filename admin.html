@@ -1,0 +1,893 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>EmberHall Cinema — Admin Panel</title>
+<!--
+  EmberHall Cinema Admin Panel (single-file demo) — live site https://emberhall-cinema.vercel.app/
+  DATA: localStorage demo only (versioned key emberhall_admin_v3). Nothing leaves this browser.
+  SUPABASE PLUG-IN POINT: paste project URL + anon key in Settings, then replace load()/save()
+  in the main script with Supabase queries, e.g.
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const { data } = await sb.from('movies').select('*').order('title');
+    await sb.from('bookings').insert({ customer_name, phone, movie_id, seats, total, status });
+    await sb.from('showtimes').update({ price }).eq('id', id);
+  Tables: movies(id,title,genre,duration,rating,poster,status,price),
+  showtimes(id,movie_id,hall,date,time,seats_total,price),
+  bookings(id,customer_name,phone,movie_title,hall,seats,total,status,created_at).
+  Enable Row Level Security; only authenticated admins may write.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--midnight:#070510;--panel:#100b22;--panel2:#171031;--line:#2a2148;--lava:#FF2E1F;--gold:#FFB300;--violet:#7C3AED;--text:#f5f1ff;--muted:#a79fc4;--faint:#6f6791;--green:#2ee6a8;--red:#ff5a4d;--r:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--midnight);color:var(--text);font-family:Outfit,system-ui,sans-serif;min-height:100dvh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(720px 460px at 85% -10%,rgba(255,46,31,.18),transparent 62%),radial-gradient(640px 520px at -12% 30%,rgba(124,58,237,.20),transparent 62%),radial-gradient(520px 380px at 55% 115%,rgba(255,179,0,.09),transparent 60%),var(--midnight)}
+h1,h2,h3{font-family:"Bebas Neue",sans-serif;letter-spacing:.06em;font-weight:400;margin:0}
+button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inherit}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.82rem}
+.login-wrap{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.login-card{width:min(430px,100%);background:linear-gradient(165deg,rgba(28,19,56,.94),rgba(13,9,30,.97));border:1px solid var(--line);border-radius:24px;padding:34px 30px 28px;text-align:center;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 70px rgba(255,46,31,.12)}
+.sun{width:104px;height:104px;margin:0 auto 14px;position:relative}
+.sun .core{position:absolute;inset:20px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#ffe9a8,var(--gold) 34%,#ff6a00 62%,var(--lava) 88%);box-shadow:0 0 44px rgba(255,120,0,.65);animation:pulse 3s ease-in-out infinite}
+.sun .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(255,179,0,.45);animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.05)}}
+.login-card h1{font-size:2.6rem}.login-card h1 span{color:var(--gold)}
+.field{text-align:left;margin:14px 0}.field label{display:block;font-size:.82rem;color:var(--muted);margin-bottom:6px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;background:#0c0820;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 14px;font-size:1rem;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,179,0,.15)}
+.field .err{color:var(--red);font-size:.8rem;margin-top:4px;min-height:1em}
+.pw-wrap{position:relative}.pw-wrap button{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--muted);padding:8px;font-size:.82rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:11px 18px;font-weight:700;font-size:.95rem;transition:.15s}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold),#ff7a00);color:#1a0e00;border:0;width:100%;font-size:1.05rem;padding:15px;box-shadow:0 10px 30px rgba(255,150,0,.35)}
+.btn-lava{background:linear-gradient(135deg,var(--lava),#b80f04);border:0;color:#fff}
+.btn-violet{background:linear-gradient(135deg,var(--violet),#4c1d95);border:0;color:#fff}
+.btn-sm{padding:7px 12px;font-size:.85rem;border-radius:9px}.btn-block{width:100%}
+.divider{display:flex;align-items:center;gap:12px;color:var(--faint);margin:18px 0;font-size:.8rem}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100dvh}
+.sidebar{background:rgba(13,9,30,.92);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:4px;z-index:40}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
+.brand .orb{width:40px;height:40px;border-radius:50%;flex:none;background:radial-gradient(circle at 38% 34%,#ffe9a8,var(--gold) 38%,#ff6a00 65%,var(--lava));box-shadow:0 0 22px rgba(255,120,0,.6)}
+.brand b{font-family:"Bebas Neue";font-size:1.45rem;letter-spacing:.08em;line-height:1}.brand b span{color:var(--gold)}
+.brand small{display:block;color:var(--muted);font-family:Outfit;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase}
+.nav-item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--muted);padding:11px 13px;border-radius:12px;font-weight:600;font-size:.96rem}
+.nav-item svg{width:20px;height:20px;flex:none}
+.nav-item:hover{color:var(--text);background:rgba(124,58,237,.14)}
+.nav-item.active{color:#fff;background:linear-gradient(90deg,rgba(255,46,31,.22),rgba(124,58,237,.22));border-color:rgba(255,179,0,.35)}
+.nav-item .kbd{margin-left:auto;font-size:.68rem;color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px 24px;background:rgba(7,5,16,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.topbar h2{font-size:1.7rem;margin-right:auto}
+.hamburger{display:none;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-size:1.05rem}
+.search{position:relative}.search input{background:#0c0820;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 38px 11px 14px;width:min(320px,44vw);outline:none}
+.search input:focus{border-color:var(--gold)}.search .kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:.72rem}
+.profile{display:flex;align-items:center;gap:10px}.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1a0e00;background:linear-gradient(135deg,var(--gold),var(--lava))}
+.profile small{display:block;color:var(--muted)}
+.content{padding:24px;max-width:1400px;width:100%;margin:0 auto}
+.section{display:none;animation:fade .25s ease}.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:20px}
+.card{background:linear-gradient(165deg,rgba(28,19,56,.75),rgba(13,9,30,.92));border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.kpi .label{color:var(--muted);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.kpi .value{font-size:2rem;font-weight:800;margin:6px 0 2px}
+.trend{font-size:.85rem;font-weight:700}.trend.up{color:var(--green)}.trend.down{color:var(--red)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-bottom:20px}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;flex-wrap:wrap}.card-head h3{font-size:1.35rem;margin-right:auto}
+.toggle{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.toggle button{background:none;border:0;color:var(--muted);padding:8px 14px;font-weight:700}
+.toggle button.active{background:var(--violet);color:#fff}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input,.toolbar select{background:#0c0820;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:10px 13px;outline:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--gold)}
+.toolbar .spacer{flex:1}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:rgba(13,9,30,.7)}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:13px 16px;text-align:left;border-bottom:1px solid rgba(42,33,72,.6);font-size:.93rem;white-space:nowrap}
+th{color:var(--muted);font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;cursor:pointer;user-select:none}
+th:hover{color:var(--gold)}tr:hover td{background:rgba(124,58,237,.07)}
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:.76rem;font-weight:800}
+.badge.confirmed,.badge.now{background:rgba(46,230,168,.15);color:var(--green)}
+.badge.pending,.badge.coming{background:rgba(255,179,0,.15);color:var(--gold)}
+.badge.cancelled,.badge.ended{background:rgba(255,90,77,.15);color:var(--red)}
+.pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.pagination button{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:8px 13px;font-weight:700}
+.pagination button.active{background:var(--gold);color:#1a0e00}.pagination button:disabled{opacity:.4;cursor:default}
+.movies-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.movie-card{background:linear-gradient(165deg,rgba(28,19,56,.8),rgba(13,9,30,.95));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;position:relative}
+.movie-card.selected{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,179,0,.4)}
+.poster{aspect-ratio:2/3;background:linear-gradient(150deg,var(--violet),var(--lava));display:grid;place-items:center;font-family:"Bebas Neue";font-size:1.5rem;text-align:center;padding:14px;position:relative}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.movie-card .body{padding:14px}.movie-card h4{margin:0 0 4px;font-size:1.02rem}
+.movie-card .actions{display:flex;gap:8px;margin-top:12px}
+.check{position:absolute;top:10px;left:10px;z-index:2;width:20px;height:20px;accent-color:var(--gold)}
+.empty{text-align:center;padding:56px 20px;color:var(--muted)}
+.empty .big{font-size:2.6rem;margin-bottom:8px}
+.modal-back{position:fixed;inset:0;background:rgba(3,2,10,.78);backdrop-filter:blur(4px);z-index:80;display:grid;place-items:center;padding:16px}
+.modal{width:min(560px,100%);max-height:92dvh;overflow:auto;background:linear-gradient(165deg,#1c1338,#0d091e);border:1px solid var(--line);border-radius:20px;padding:26px}
+.modal h3{font-size:1.7rem;margin-bottom:6px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .full{grid-column:1/-1}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
+#toasts{position:fixed;bottom:20px;right:20px;z-index:120;display:flex;flex-direction:column;gap:10px;max-width:min(360px,90vw)}
+.toast{background:#1c1338;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:13px;padding:14px 16px;box-shadow:0 16px 40px rgba(0,0,0,.55);animation:fade .25s}
+.toast.success{border-left-color:var(--green)}.toast.error{border-left-color:var(--red)}
+.list-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid rgba(42,33,72,.6)}
+footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px solid var(--line);text-align:center}
+@media(max-width:900px){.grid2{grid-template-columns:1fr}.app{grid-template-columns:1fr}
+.sidebar{position:fixed;left:0;top:0;width:264px;transform:translateX(-105%);transition:.25s;box-shadow:30px 0 60px rgba(0,0,0,.5)}
+.sidebar.open{transform:none}.hamburger{display:block}
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:39}
+.profile .who{display:none}.content{padding:16px}.topbar{padding:12px 16px}.form-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="sun"><div class="ring"></div><div class="core"></div></div>
+    <h1>EMBER<span>HALL</span></h1>
+    <p class="muted" style="margin:4px 0 6px">Cinema Admin Panel</p>
+    <button id="demoLoginBtn" class="btn btn-gold" type="button">Demo Login — One Click</button>
+    <div class="divider">or use password</div>
+    <form id="loginForm" novalidate>
+      <div class="field"><label for="loginPassword">Admin password</label>
+        <div class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password (demo: 123)">
+        <button type="button" id="togglePw" aria-label="Show or hide password">Show</button></div>
+        <div class="err" id="loginError"></div></div>
+      <button class="btn btn-violet btn-block" type="submit" style="padding:14px">Sign In</button>
+    </form>
+    <p class="small muted" style="margin-top:16px">Demo password: <b style="color:var(--gold)">123</b> · also works: ember123</p>
+  </div>
+</div>
+<script>
+/* LOGIN FIRST: self-contained, safe storage + in-memory fallback, so preview iframes
+   that block localStorage/sessionStorage can never block sign-in. */
+(function(){
+  var mem={};
+  window.__safeStore={
+    get:function(k){try{return window.localStorage.getItem(k)}catch(e){return k in mem?mem[k]:null}},
+    set:function(k,v){mem[k]=v;try{window.localStorage.setItem(k,v)}catch(e){}},
+    remove:function(k){delete mem[k];try{window.localStorage.removeItem(k)}catch(e){}},
+    sGet:function(k){try{return window.sessionStorage.getItem(k)}catch(e){return k in mem?mem[k]:null}},
+    sSet:function(k,v){mem[k]=v;try{window.sessionStorage.setItem(k,v)}catch(e){}},
+    sRemove:function(k){delete mem[k];try{window.sessionStorage.removeItem(k)}catch(e){}}
+  };
+  function storedPassword(){try{var raw=window.__safeStore.get('emberhall_admin_v3');if(raw){var d=JSON.parse(raw);if(d&&d.settings&&d.settings.password)return d.settings.password;}}catch(e){}return null;}
+  window.__emberEnter=function(){
+    window.__safeStore.sSet('emberhall_session','1');
+    var lv=document.getElementById('loginView'),app=document.getElementById('appView');
+    if(lv)lv.classList.add('hidden');if(app)app.classList.remove('hidden');
+    if(window.__emberBoot)window.__emberBoot();
+  };
+  document.getElementById('demoLoginBtn').addEventListener('click',function(){window.__emberEnter();});
+  document.getElementById('loginForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var pw=document.getElementById('loginPassword').value.trim(),custom=storedPassword();
+    if(pw==='123'||pw==='ember123'||(custom&&pw===custom)){window.__emberEnter();}
+    else{document.getElementById('loginError').textContent='Wrong password. Demo password is 123.';}
+  });
+  document.getElementById('togglePw').addEventListener('click',function(){
+    var i=document.getElementById('loginPassword'),show=i.type==='password';
+    i.type=show?'text':'password';this.textContent=show?'Hide':'Show';i.focus();
+  });
+  if(window.__safeStore.sGet('emberhall_session')==='1'){
+    setTimeout(function(){if(document.getElementById('appView'))window.__emberEnter();},0);
+  }
+})();
+</script>
+
+<div id="appView" class="app hidden">
+  <div id="scrim" class="scrim hidden"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="orb"></div><b>EMBER<span>HALL</span><small>Cinema Admin</small></b></div>
+    <nav id="mainNav"></nav>
+    <div class="side-foot">
+      <button class="nav-item" id="logoutBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
+        Log out</button>
+      <p class="small muted" style="padding:8px 13px 0">Demo data · localStorage only</p>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      <h2 id="pageTitle">Dashboard</h2>
+      <div class="search"><input id="globalSearch" type="search" placeholder="Search movies, customers, bookings…"><span class="kbd">/</span></div>
+      <div class="profile"><div class="avatar" id="adminAvatar">ZS</div>
+        <div class="who"><b id="adminName">Zaigham Syed</b><small>Admin</small></div></div>
+    </header>
+    <main class="content">
+
+    <section class="section active" id="sec-dashboard">
+      <div class="kpis" id="kpiRow"></div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>Revenue</h3>
+          <div class="toggle" id="chartToggle"><button data-days="7" class="active">7 days</button><button data-days="30">30 days</button></div></div>
+          <canvas id="revenueChart" height="240" style="width:100%"></canvas>
+          <p class="small muted" id="chartNote"></p></div>
+        <div class="card"><div class="card-head"><h3>Top Movies</h3></div><div id="topMovies"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Recent Bookings</h3>
+        <button class="btn btn-sm" data-goto="bookings">View all</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Customer</th><th>Movie</th><th>Hall</th><th>Seats</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody id="recentBookings"></tbody></table></div></div>
+    </section>
+
+    <section class="section" id="sec-movies">
+      <div class="toolbar">
+        <input id="movieSearch" type="search" placeholder="Search movies…">
+        <select id="movieStatusFilter"><option value="">All statuses</option><option value="now">Now Showing</option><option value="coming">Coming Soon</option><option value="ended">Ended</option></select>
+        <div class="toggle" id="movieViewToggle"><button data-view="grid" class="active">Grid</button><button data-view="table">Table</button></div>
+        <span class="spacer"></span>
+        <span id="bulkBar" class="hidden">
+          <button class="btn btn-sm" id="bulkNow">Set Now Showing</button>
+          <button class="btn btn-sm" id="bulkEnded">Set Ended</button>
+          <button class="btn btn-sm btn-lava" id="bulkDelete">Delete selected</button>
+        </span>
+        <button class="btn btn-violet" id="addMovieBtn">+ Add Movie</button>
+      </div>
+      <div id="moviesWrap"></div>
+    </section>
+
+    <section class="section" id="sec-showtimes">
+      <div class="toolbar">
+        <input id="showSearch" type="search" placeholder="Search movie or hall…">
+        <select id="showHallFilter"><option value="">All halls</option><option>Hall 1</option><option>Hall 2</option><option>Hall 3</option><option>IMAX</option></select>
+        <span class="spacer"></span>
+        <button class="btn btn-violet" id="addShowBtn">+ Add Showtime</button>
+      </div>
+      <div id="showtimesWrap"></div>
+    </section>
+
+    <section class="section" id="sec-bookings">
+      <div class="toolbar">
+        <input id="bookingSearch" type="search" placeholder="Search customer, phone, movie…">
+        <select id="bookingStatusFilter"><option value="">All statuses</option><option value="confirmed">Confirmed</option><option value="pending">Pending</option><option value="cancelled">Cancelled</option></select>
+        <span class="spacer"></span>
+        <button class="btn" id="exportCsvBtn">⬇ Export CSV</button>
+      </div>
+      <div id="bookingsWrap"></div>
+      <div class="pagination" id="bookingPagination"></div>
+    </section>
+
+    <section class="section" id="sec-customers">
+      <div class="toolbar"><input id="customerSearch" type="search" placeholder="Search customers…"><span class="spacer"></span>
+      <span class="muted small" id="customerCount"></span></div>
+      <div id="customersWrap"></div>
+    </section>
+
+    <section class="section" id="sec-reports">
+      <div class="kpis" id="reportKpis"></div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>Revenue by Hall (30 days)</h3></div><div id="hallReport"></div></div>
+        <div class="card"><div class="card-head"><h3>Revenue by Movie (30 days)</h3></div><div id="movieReport"></div></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Daily Revenue (last 14 days)</h3>
+        <button class="btn btn-sm" id="exportReportBtn">⬇ Export report CSV</button></div>
+        <div id="dailyReport"></div></div>
+    </section>
+
+    <section class="section" id="sec-settings">
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>Admin Profile</h3></div>
+          <div class="field"><label>Admin name</label><input id="setAdminName"></div>
+          <div class="field"><label>Cinema name</label><input id="setCinemaName"></div>
+          <button class="btn btn-violet" id="saveProfileBtn">Save profile</button></div>
+        <div class="card"><div class="card-head"><h3>Change Password</h3></div>
+          <div class="field"><label>New password (min 3 characters)</label><input id="setNewPassword" type="password" placeholder="New password"><div class="err" id="pwErr"></div></div>
+          <button class="btn btn-violet" id="savePasswordBtn">Change password</button>
+          <p class="small muted">Demo passwords 123 / ember123 always keep working as a fallback.</p></div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="card-head"><h3>Data</h3></div>
+          <p class="muted small">This is a <b>localStorage demo</b> — movies, bookings, showtimes and settings are saved only in this browser (key <code>emberhall_admin_v3</code>). Clearing browser data or using another device will not carry them over.</p>
+          <button class="btn btn-lava" id="resetDataBtn">Reset demo data</button></div>
+        <div class="card"><div class="card-head"><h3>Supabase (go live later)</h3></div>
+          <p class="muted small">Plug-in point: create a free Supabase project, make tables <code>movies</code>, <code>showtimes</code>, <code>bookings</code>, paste the project URL + anon key here, then swap the <code>load()/save()</code> functions for Supabase queries (example queries are in the code comments at the top of this file). Turn on Row Level Security so only you can write.</p>
+          <div class="field"><label>Supabase project URL</label><input id="setSbUrl" placeholder="https://xxxx.supabase.co"></div>
+          <div class="field"><label>Supabase anon key</label><input id="setSbKey" placeholder="eyJ…"></div>
+          <button class="btn btn-violet" id="saveSbBtn">Save Supabase settings</button></div>
+      </div>
+      <div class="card"><div class="card-head"><h3>Keyboard Shortcuts</h3></div>
+        <div id="shortcutList"></div></div>
+    </section>
+
+    </main>
+    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> Customers · <b>r</b> Reports · <b>g</b> Settings · localStorage demo</footer>
+  </div>
+</div>
+<div id="modalRoot"></div>
+<div id="toasts" aria-live="polite"></div>
+<script>
+/* ================= EmberHall Admin — main app =================
+   Demo persistence: localStorage key below. SUPABASE: replace load()/save() with
+   sb.from('movies').select('*') / .insert() / .update().eq('id',id) / .delete().eq('id',id)
+   (same for showtimes & bookings). See header comment + Settings. */
+(function(){
+'use strict';
+var KEY='emberhall_admin_v3';
+var store=window.__safeStore;
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function pkr(n){return 'PKR '+Math.round(n).toLocaleString('en-PK');}
+function uid(p){return p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+function fmtDate(iso){var d=new Date(iso);return d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});}
+function daysAgo(n){var d=new Date();d.setDate(d.getDate()-n);return d.toISOString();}
+function dateOnly(offset){var d=new Date();d.setDate(d.getDate()+offset);return d.toISOString().slice(0,10);}
+
+/* ---------- seed demo data ---------- */
+function seed(){
+  var P='https://image.tmdb.org/t/p/w500/';
+  var movies=[
+    ['Dune: Part Two','Sci-Fi / Adventure',166,8.6,'1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg','now',1200],
+    ['Oppenheimer','Drama / History',180,8.4,'8Gxv8gSFCU0XGDykEGv7zR1n2ua.jpg','now',1100],
+    ['Interstellar','Sci-Fi / Drama',169,8.7,'gEU2QniE6E77NI6lCU6MxlNBvIx.jpg','now',1000],
+    ['Spider-Man: Across the Spider-Verse','Animation / Action',140,8.6,'8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg','now',900],
+    ['Top Gun: Maverick','Action / Drama',130,8.2,'62HCnUTziyWcpDaBO2i1DX17ljH.jpg','now',950],
+    ['Guardians of the Galaxy Vol. 3','Sci-Fi / Comedy',150,7.9,'r2J02Z2OpNTctfOSN1Ydgii51I3.jpg','now',900],
+    ['The Batman','Crime / Action',176,7.7,'74xTEgt7R36Fpooo50r9T25onhq.jpg','now',950],
+    ['Joker','Crime / Drama',122,8.1,'udDclJoHjfjb8Ekgsd4FDteOkCU.jpg','ended',800],
+    ['Avatar: The Way of Water','Sci-Fi / Adventure',192,7.6,'t6HIqrRAclMCA60NsSmeqe9RmNV.jpg','now',1300],
+    ['John Wick: Chapter 4','Action / Thriller',169,7.7,'vZloFAK7NmvMGKE7VkF5UHaz0I.jpg','now',1000],
+    ['Avengers: Endgame','Action / Adventure',181,8.2,'or06FN3Dka5tukK1e9sl16pB3iy.jpg','ended',900],
+    ['Inception','Sci-Fi / Thriller',148,8.4,'9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg','now',850],
+    ['Dune','Sci-Fi / Adventure',155,7.8,'d5NXSklXo0qyIYkgV94XAgMIckC.jpg','ended',850],
+    ['Barbie','Comedy / Fantasy',114,7.0,'iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg','coming',900],
+    ['Mission: Impossible – Dead Reckoning','Action / Spy',163,7.5,'NNx6uzapf51fWkHvT3B1tqL4V.jpg','coming',1100],
+    ['Kung Fu Panda 4','Animation / Family',94,7.1,'kDp1vUBnMpe8ak4rjgl3cLELqjU.jpg','coming',750]
+  ].map(function(m,i){return{id:'mov_'+(i+1),title:m[0],genre:m[1],duration:m[2],rating:m[3],poster:P+m[4],status:m[5],price:m[6]};});
+  var halls=['Hall 1','Hall 2','Hall 3','IMAX'];
+  var times=['12:30','15:45','18:30','21:15','23:45'];
+  var showtimes=[];
+  movies.filter(function(m){return m.status==='now';}).slice(0,8).forEach(function(m,i){
+    for(var d=0;d<3;d++){showtimes.push({id:'show_'+showtimes.length,movieId:m.id,movieTitle:m.title,
+      hall:halls[(i+d)%4],date:dateOnly(d),time:times[(i+d)%5],seatsTotal:halls[(i+d)%4]==='IMAX'?220:140,
+      price:m.price+(halls[(i+d)%4]==='IMAX'?500:0)});}
+  });
+  var names=['Ahmed Raza','Fatima Noor','Ali Hassan','Ayesha Khan','Bilal Ahmed','Maryam Tariq','Usman Ghani','Hira Shahid','Hamza Iqbal','Zainab Ali','Omar Farooq','Noor Fatima','Saad Mehmood','Iqra Bibi','Danish Ali','Mahnoor Aslam','Shahzaib Khan','Areeba Sohail','Talha Nadeem','Kinza Riaz','Arslan Haider','Sana Javed','Fahad Mustafa','Laiba Noor','Huzaifa Tariq'];
+  /* deterministic pseudo-random so demo looks stable */
+  var s=42;function rnd(){s=(s*1103515245+12345)%2147483648;return s/2147483648;}
+  var nowMovies=movies.filter(function(m){return m.status==='now';});
+  var bookings=[];
+  for(var i=0;i<44;i++){
+    var mv=nowMovies[Math.floor(rnd()*nowMovies.length)];
+    var hall=halls[Math.floor(rnd()*4)];
+    var seats=1+Math.floor(rnd()*6);
+    var price=mv.price+(hall==='IMAX'?500:0);
+    var dayOffset=Math.min(29,Math.floor(i/44*30+rnd()*2)); /* even spread over 30 days */
+    var r=rnd();
+    bookings.push({id:'bk_'+(1001+i),customer:names[Math.floor(rnd()*names.length)],
+      phone:'03'+(10+Math.floor(rnd()*39))+'-'+(1000000+Math.floor(rnd()*8999999)),
+      movieTitle:mv.title,hall:hall,seats:seats,total:seats*price,
+      status:r<0.78?'confirmed':(r<0.92?'pending':'cancelled'),
+      createdAt:daysAgo(dayOffset)});
+  }
+  bookings.sort(function(a,b){return new Date(b.createdAt)-new Date(a.createdAt);});
+  return {version:3,movies:movies,showtimes:showtimes,bookings:bookings,
+    settings:{adminName:'Zaigham Syed',cinemaName:'EmberHall Cinema',password:'',sbUrl:'',sbKey:''}};
+}
+function load(){
+  try{var raw=store.get(KEY);if(raw){var d=JSON.parse(raw);
+    if(d&&d.version===3&&d.movies&&d.bookings&&d.showtimes&&d.settings)return d;}}catch(e){}
+  var d=seed();save(d);return d;
+}
+function save(d){try{store.set(KEY,JSON.stringify(d||state));}catch(e){}}
+var state=load();
+var ui={section:'dashboard',chartDays:7,movieView:'grid',selected:{},
+  bookingPage:1,bookingSort:{key:'createdAt',dir:-1},perPage:8};
+
+/* ---------- toast + modal ---------- */
+function toast(msg,type){
+  var t=document.createElement('div');t.className='toast '+(type||'');t.textContent=msg;
+  $('toasts').appendChild(t);setTimeout(function(){t.remove();},3600);
+}
+function openModal(html){$('modalRoot').innerHTML='<div class="modal-back" id="modalBack"><div class="modal" role="dialog" aria-modal="true">'+html+'</div></div>';
+  $('modalBack').addEventListener('click',function(e){if(e.target===this)closeModal();});}
+function closeModal(){$('modalRoot').innerHTML='';}
+function confirmModal(title,msg,onYes){
+  openModal('<h3>'+esc(title)+'</h3><p class="muted">'+esc(msg)+'</p>'+
+    '<div class="modal-actions"><button class="btn" id="cfNo">Cancel</button>'+
+    '<button class="btn btn-lava" id="cfYes">Yes, delete</button></div>');
+  $('cfNo').onclick=closeModal;
+  $('cfYes').onclick=function(){closeModal();onYes();};
+}
+function emptyState(icon,title,sub){
+  return '<div class="empty"><div class="big">'+icon+'</div><h3 style="font-size:1.5rem;color:var(--text)">'+esc(title)+'</h3><p>'+esc(sub)+'</p></div>';
+}
+function statusBadge(st){
+  var label={confirmed:'Confirmed',pending:'Pending',cancelled:'Cancelled',now:'Now Showing',coming:'Coming Soon',ended:'Ended'}[st]||st;
+  return '<span class="badge '+esc(st)+'">'+label+'</span>';
+}
+
+/* ---------- navigation ---------- */
+var ICONS={
+ dashboard:'<path d="M3 12l9-9 9 9"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
+ movies:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>',
+ showtimes:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>',
+ bookings:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
+ customers:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .7 3.3 2.2 3.8 4.7"/>',
+ reports:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'};
+var NAV=[['dashboard','Dashboard','d'],['movies','Movies','m'],['showtimes','Showtimes','s'],
+ ['bookings','Bookings','b'],['customers','Customers','c'],['reports','Revenue / Reports','r'],['settings','Settings','g']];
+function buildNav(){
+  $('mainNav').innerHTML=NAV.map(function(n){
+    return '<button class="nav-item'+(ui.section===n[0]?' active':'')+'" data-nav="'+n[0]+'">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICONS[n[0]]+'</svg>'+
+      n[1]+'<span class="kbd">'+n[2]+'</span></button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-nav]'),function(b){
+    b.onclick=function(){navigate(b.getAttribute('data-nav'));};});
+}
+function navigate(sec){
+  ui.section=sec;
+  NAV.forEach(function(n){$('sec-'+n[0]).classList.toggle('active',n[0]===sec);
+    if(n[0]===sec)$('pageTitle').textContent=n[1];});
+  buildNav();closeSidebar();renderAll();
+}
+function closeSidebar(){$('sidebar').classList.remove('open');$('scrim').classList.add('hidden');}
+
+/* ---------- computed helpers ---------- */
+function paid(b){return b.status!=='cancelled';}
+function sum(list,f){return list.reduce(function(a,x){return a+f(x);},0);}
+function inRange(b,fromDays,toDays){ /* age in days within [toDays, fromDays) */
+  var age=(Date.now()-new Date(b.createdAt).getTime())/86400000;
+  return age>=toDays&&age<fromDays;
+}
+function trendHtml(cur,prev){
+  if(!prev)return '<span class="trend up">▲ new</span> <span class="muted">vs last week</span>';
+  var pct=Math.round((cur-prev)/prev*100),up=pct>=0;
+  return '<span class="trend '+(up?'up':'down')+'">'+(up?'▲':'▼')+' '+Math.abs(pct)+'%</span> <span class="muted">vs last week</span>';
+}
+function kpiCard(label,value,cur,prev){
+  return '<div class="card kpi"><div class="label">'+label+'</div><div class="value">'+value+'</div><div>'+trendHtml(cur,prev)+'</div></div>';
+}
+
+/* ---------- dashboard ---------- */
+function renderDashboard(){
+  var bk=state.bookings.filter(paid);
+  var rev7=sum(bk.filter(function(b){return inRange(b,7,0);}),function(b){return b.total;});
+  var revPrev=sum(bk.filter(function(b){return inRange(b,14,7);}),function(b){return b.total;});
+  var cnt7=bk.filter(function(b){return inRange(b,7,0);}).length;
+  var cntPrev=bk.filter(function(b){return inRange(b,14,7);}).length;
+  var seats7=sum(bk.filter(function(b){return inRange(b,7,0);}),function(b){return b.seats;});
+  var seatsPrev=sum(bk.filter(function(b){return inRange(b,14,7);}),function(b){return b.seats;});
+  var nowCount=state.movies.filter(function(m){return m.status==='now';}).length;
+  $('kpiRow').innerHTML=
+    kpiCard('Revenue (7 days)',pkr(rev7),rev7,revPrev)+
+    kpiCard('Bookings (7 days)',cnt7,cnt7,cntPrev)+
+    kpiCard('Tickets sold (7 days)',seats7,seats7,seatsPrev)+
+    kpiCard('Movies now showing',nowCount,nowCount,Math.max(1,nowCount-1));
+  drawChart();
+  var byMovie={};
+  bk.forEach(function(b){byMovie[b.movieTitle]=(byMovie[b.movieTitle]||0)+b.total;});
+  var top=Object.keys(byMovie).sort(function(a,b){return byMovie[b]-byMovie[a];}).slice(0,5);
+  $('topMovies').innerHTML=top.length?top.map(function(t,i){
+    return '<div class="list-row"><span>'+(i+1)+'. '+esc(t)+'</span><b style="color:var(--gold)">'+pkr(byMovie[t])+'</b></div>';
+  }).join(''):emptyState('🎬','No revenue yet','Bookings will appear here.');
+  var recent=state.bookings.slice(0,6);
+  $('recentBookings').innerHTML=recent.length?recent.map(bookingRow).join(''):
+    '<tr><td colspan="7">'+emptyState('🎟️','No bookings yet','New bookings will show here.')+'</td></tr>';
+}
+function bookingRow(b){
+  return '<tr><td><b>'+esc(b.customer)+'</b><br><span class="muted small">'+esc(b.phone)+'</span></td>'+
+    '<td>'+esc(b.movieTitle)+'</td><td>'+esc(b.hall)+'</td><td>'+b.seats+'</td>'+
+    '<td><b>'+pkr(b.total)+'</b></td><td>'+statusBadge(b.status)+'</td><td>'+fmtDate(b.createdAt)+'</td></tr>';
+}
+function dailyRevenue(days){
+  var out=[];
+  for(var i=days-1;i>=0;i--){
+    var d=new Date();d.setDate(d.getDate()-i);
+    var key=d.toISOString().slice(0,10);
+    var total=sum(state.bookings.filter(function(b){return paid(b)&&b.createdAt.slice(0,10)===key;}),
+      function(b){return b.total;});
+    out.push({label:d.toLocaleDateString('en-GB',{day:'numeric',month:'short'}),total:total});
+  }
+  return out;
+}
+function drawChart(){
+  var data=dailyRevenue(ui.chartDays);
+  $('chartNote').textContent='Total last '+ui.chartDays+' days: '+pkr(sum(data,function(d){return d.total;}))+' (cancelled bookings excluded)';
+  var cv=$('revenueChart');if(!cv)return;
+  var ctx=null;try{ctx=cv.getContext&&cv.getContext('2d');}catch(e){}
+  if(!ctx)return; /* jsdom / no-canvas fallback: note above still shows totals */
+  var w=cv.clientWidth||720,h=240,dpr=window.devicePixelRatio||1;
+  cv.width=w*dpr;cv.height=h*dpr;ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);
+  var max=Math.max.apply(null,data.map(function(d){return d.total;}).concat([1]));
+  var padL=8,padB=26,padT=16,bw=(w-padL*2)/data.length;
+  ctx.strokeStyle='rgba(167,159,196,.18)';ctx.beginPath();
+  for(var g=0;g<4;g++){var y=padT+(h-padT-padB)*g/3;ctx.moveTo(padL,y);ctx.lineTo(w-padL,y);}ctx.stroke();
+  data.forEach(function(d,i){
+    var bh=(h-padT-padB)*(d.total/max),x=padL+i*bw+bw*0.18,y=h-padB-bh;
+    var grad=ctx.createLinearGradient(0,y,0,h-padB);
+    grad.addColorStop(0,'#FFB300');grad.addColorStop(1,'#FF2E1F');
+    ctx.fillStyle=grad;
+    if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,bw*0.64,Math.max(bh,2),4);ctx.fill();}
+    else ctx.fillRect(x,y,bw*0.64,Math.max(bh,2));
+    if(ui.chartDays===7||i%5===0){ctx.fillStyle='#a79fc4';ctx.font='11px Outfit';ctx.textAlign='center';
+      ctx.fillText(d.label,x+bw*0.32,h-8);}
+  });
+}
+
+
+/* ---------- movies ---------- */
+function filteredMovies(){
+  var q=($('movieSearch').value||'').toLowerCase(),st=$('movieStatusFilter').value;
+  var g=($('globalSearch').value||'').toLowerCase();
+  return state.movies.filter(function(m){
+    return (!q||m.title.toLowerCase().indexOf(q)>-1||m.genre.toLowerCase().indexOf(q)>-1)&&
+           (!st||m.status===st)&&(!g||ui.section!=='movies'||m.title.toLowerCase().indexOf(g)>-1);
+  });
+}
+function renderMovies(){
+  var list=filteredMovies();
+  var selCount=Object.keys(ui.selected).filter(function(k){return ui.selected[k];}).length;
+  $('bulkBar').classList.toggle('hidden',selCount===0);
+  if(!list.length){$('moviesWrap').innerHTML=emptyState('🎬','No movies found','Try a different search, or add a new movie.');return;}
+  if(ui.movieView==='grid'){
+    $('moviesWrap').innerHTML='<div class="movies-grid">'+list.map(function(m){
+      return '<div class="movie-card'+(ui.selected[m.id]?' selected':'')+'">'+
+        '<input class="check" type="checkbox" data-select="'+m.id+'" '+(ui.selected[m.id]?'checked':'')+' aria-label="Select '+esc(m.title)+'">'+
+        '<div class="poster">'+esc(m.title)+(m.poster?'<img src="'+esc(m.poster)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div>'+
+        '<div class="body"><h4>'+esc(m.title)+'</h4><div class="muted small">'+esc(m.genre)+' · '+m.duration+' min · ★ '+m.rating+'</div>'+
+        '<div style="margin:8px 0">'+statusBadge(m.status)+' <b style="color:var(--gold)">'+pkr(m.price)+'</b></div>'+
+        '<div class="actions"><button class="btn btn-sm" data-edit-movie="'+m.id+'">Edit</button>'+
+        '<button class="btn btn-sm btn-lava" data-del-movie="'+m.id+'">Delete</button></div></div></div>';
+    }).join('')+'</div>';
+  }else{
+    $('moviesWrap').innerHTML='<div class="table-wrap"><table><thead><tr><th></th><th>Title</th><th>Genre</th><th>Duration</th><th>Rating</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+
+      list.map(function(m){return '<tr><td><input type="checkbox" data-select="'+m.id+'" '+(ui.selected[m.id]?'checked':'')+'></td>'+
+        '<td><b>'+esc(m.title)+'</b></td><td>'+esc(m.genre)+'</td><td>'+m.duration+' min</td><td>★ '+m.rating+'</td>'+
+        '<td>'+pkr(m.price)+'</td><td>'+statusBadge(m.status)+'</td>'+
+        '<td><button class="btn btn-sm" data-edit-movie="'+m.id+'">Edit</button> <button class="btn btn-sm btn-lava" data-del-movie="'+m.id+'">Delete</button></td></tr>';}).join('')+
+      '</tbody></table></div>';
+  }
+  bindMovieButtons();
+}
+function bindMovieButtons(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-select]'),function(c){
+    c.onchange=function(){ui.selected[c.getAttribute('data-select')]=c.checked;renderMovies();};});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-edit-movie]'),function(b){
+    b.onclick=function(){movieModal(state.movies.filter(function(m){return m.id===b.getAttribute('data-edit-movie');})[0]);};});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-del-movie]'),function(b){
+    b.onclick=function(){var m=state.movies.filter(function(x){return x.id===b.getAttribute('data-del-movie');})[0];
+      confirmModal('Delete movie?','“'+m.title+'” and its showtimes will be removed.',function(){
+        state.movies=state.movies.filter(function(x){return x.id!==m.id;});
+        state.showtimes=state.showtimes.filter(function(s){return s.movieId!==m.id;});
+        delete ui.selected[m.id];save();renderAll();toast('Movie deleted','success');});};});
+}
+function movieModal(m){
+  m=m||{title:'',genre:'',duration:120,rating:7.5,poster:'',status:'coming',price:900};
+  openModal('<h3>'+(m.id?'Edit Movie':'Add Movie')+'</h3><form id="movieForm" novalidate><div class="form-grid">'+
+    '<div class="field full"><label>Title *</label><input id="mfTitle" value="'+esc(m.title)+'"><div class="err" id="eTitle"></div></div>'+
+    '<div class="field"><label>Genre *</label><input id="mfGenre" value="'+esc(m.genre)+'" placeholder="Action / Drama"><div class="err" id="eGenre"></div></div>'+
+    '<div class="field"><label>Status</label><select id="mfStatus">'+
+      ['now','coming','ended'].map(function(s){return '<option value="'+s+'"'+(m.status===s?' selected':'')+'>'+({now:'Now Showing',coming:'Coming Soon',ended:'Ended'}[s])+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label>Duration (minutes) *</label><input id="mfDuration" type="number" min="30" max="400" value="'+m.duration+'"><div class="err" id="eDuration"></div></div>'+
+    '<div class="field"><label>Rating (0–10) *</label><input id="mfRating" type="number" step="0.1" min="0" max="10" value="'+m.rating+'"><div class="err" id="eRating"></div></div>'+
+    '<div class="field"><label>Ticket price (PKR) *</label><input id="mfPrice" type="number" min="0" value="'+m.price+'"><div class="err" id="ePrice"></div></div>'+
+    '<div class="field"><label>Poster image URL</label><input id="mfPoster" value="'+esc(m.poster)+'" placeholder="https://…"></div>'+
+    '</div><div class="modal-actions"><button type="button" class="btn" id="mfCancel">Cancel</button>'+
+    '<button type="submit" class="btn btn-violet">'+(m.id?'Save changes':'Add movie')+'</button></div></form>');
+  $('mfCancel').onclick=closeModal;
+  $('movieForm').onsubmit=function(e){
+    e.preventDefault();
+    var title=$('mfTitle').value.trim(),genre=$('mfGenre').value.trim(),
+      dur=parseInt($('mfDuration').value,10),rating=parseFloat($('mfRating').value),
+      price=parseInt($('mfPrice').value,10),ok=true;
+    function err(id,msg){$(id).textContent=msg;if(msg)ok=false;}
+    err('eTitle',title?'':'Title is required.');
+    err('eGenre',genre?'':'Genre is required.');
+    err('eDuration',(dur>=30&&dur<=400)?'':'Enter 30–400 minutes.');
+    err('eRating',(rating>=0&&rating<=10)?'':'Enter a rating between 0 and 10.');
+    err('ePrice',(price>=0&&!isNaN(price))?'':'Enter a valid price.');
+    if(!ok)return;
+    var data={title:title,genre:genre,duration:dur,rating:rating,price:price,
+      status:$('mfStatus').value,poster:$('mfPoster').value.trim()};
+    if(m.id){Object.assign(m,data);
+      state.showtimes.forEach(function(s){if(s.movieId===m.id)s.movieTitle=title;});
+      toast('Movie updated','success');}
+    else{data.id=uid('mov');state.movies.unshift(data);toast('Movie added: '+title,'success');}
+    save();closeModal();renderAll();
+  };
+}
+function bulkStatus(status){
+  var ids=Object.keys(ui.selected).filter(function(k){return ui.selected[k];});
+  state.movies.forEach(function(m){if(ids.indexOf(m.id)>-1)m.status=status;});
+  ui.selected={};save();renderAll();toast(ids.length+' movie(s) updated','success');
+}
+
+/* ---------- showtimes ---------- */
+function renderShowtimes(){
+  var q=($('showSearch').value||'').toLowerCase(),hall=$('showHallFilter').value;
+  var list=state.showtimes.filter(function(s){
+    return (!q||s.movieTitle.toLowerCase().indexOf(q)>-1||s.hall.toLowerCase().indexOf(q)>-1)&&(!hall||s.hall===hall);
+  }).sort(function(a,b){return (a.date+a.time)<(b.date+b.time)?-1:1;});
+  if(!list.length){$('showtimesWrap').innerHTML=emptyState('🕐','No showtimes','Add a showtime to start selling tickets.');return;}
+  $('showtimesWrap').innerHTML='<div class="table-wrap"><table><thead><tr><th>Movie</th><th>Hall</th><th>Date</th><th>Time</th><th>Total seats</th><th>Price</th><th>Actions</th></tr></thead><tbody>'+
+    list.map(function(s){return '<tr><td><b>'+esc(s.movieTitle)+'</b></td><td>'+esc(s.hall)+'</td><td>'+fmtDate(s.date)+'</td><td>'+esc(s.time)+'</td><td>'+s.seatsTotal+'</td><td>'+pkr(s.price)+'</td>'+
+      '<td><button class="btn btn-sm" data-edit-show="'+s.id+'">Edit</button> <button class="btn btn-sm btn-lava" data-del-show="'+s.id+'">Delete</button></td></tr>';}).join('')+
+    '</tbody></table></div>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-edit-show]'),function(b){
+    b.onclick=function(){showModal(state.showtimes.filter(function(s){return s.id===b.getAttribute('data-edit-show');})[0]);};});
+  Array.prototype.forEach.call(document.querySelectorAll('[data-del-show]'),function(b){
+    b.onclick=function(){var s=state.showtimes.filter(function(x){return x.id===b.getAttribute('data-del-show');})[0];
+      confirmModal('Delete showtime?','“'+s.movieTitle+'” · '+s.hall+' · '+fmtDate(s.date)+' '+s.time+' will be removed.',function(){
+        state.showtimes=state.showtimes.filter(function(x){return x.id!==s.id;});
+        save();renderAll();toast('Showtime deleted','success');});};});
+}
+function showModal(s){
+  var isNew=!s;
+  s=s||{movieId:state.movies[0]?state.movies[0].id:'',hall:'Hall 1',date:dateOnly(0),time:'18:30',seatsTotal:140,price:1000};
+  openModal('<h3>'+(isNew?'Add Showtime':'Edit Showtime')+'</h3><form id="showForm" novalidate><div class="form-grid">'+
+    '<div class="field full"><label>Movie *</label><select id="sfMovie">'+
+      state.movies.map(function(m){return '<option value="'+m.id+'"'+(m.id===s.movieId?' selected':'')+'>'+esc(m.title)+'</option>';}).join('')+
+      '</select><div class="err" id="eSMovie"></div></div>'+
+    '<div class="field"><label>Hall</label><select id="sfHall">'+
+      ['Hall 1','Hall 2','Hall 3','IMAX'].map(function(h){return '<option'+(h===s.hall?' selected':'')+'>'+h+'</option>';}).join('')+'</select></div>'+
+    '<div class="field"><label>Date *</label><input id="sfDate" type="date" value="'+esc(s.date)+'"><div class="err" id="eSDate"></div></div>'+
+    '<div class="field"><label>Time *</label><input id="sfTime" type="time" value="'+esc(s.time)+'"><div class="err" id="eSTime"></div></div>'+
+    '<div class="field"><label>Total seats *</label><input id="sfSeats" type="number" min="1" max="1000" value="'+s.seatsTotal+'"><div class="err" id="eSSeats"></div></div>'+
+    '<div class="field"><label>Price (PKR) *</label><input id="sfPrice" type="number" min="0" value="'+s.price+'"><div class="err" id="eSPrice"></div></div>'+
+    '</div><div class="modal-actions"><button type="button" class="btn" id="sfCancel">Cancel</button>'+
+    '<button type="submit" class="btn btn-violet">'+(isNew?'Add showtime':'Save changes')+'</button></div></form>');
+  $('sfCancel').onclick=closeModal;
+  $('showForm').onsubmit=function(e){
+    e.preventDefault();
+    var movie=state.movies.filter(function(m){return m.id===$('sfMovie').value;})[0];
+    var seats=parseInt($('sfSeats').value,10),price=parseInt($('sfPrice').value,10),ok=true;
+    function err(id,msg){$(id).textContent=msg;if(msg)ok=false;}
+    err('eSMovie',movie?'':'Pick a movie (add one first if the list is empty).');
+    err('eSDate',$('sfDate').value?'':'Date is required.');
+    err('eSTime',$('sfTime').value?'':'Time is required.');
+    err('eSSeats',(seats>=1&&seats<=1000)?'':'Enter 1–1000 seats.');
+    err('eSPrice',(price>=0&&!isNaN(price))?'':'Enter a valid price.');
+    if(!ok)return;
+    var data={movieId:movie.id,movieTitle:movie.title,hall:$('sfHall').value,
+      date:$('sfDate').value,time:$('sfTime').value,seatsTotal:seats,price:price};
+    if(isNew){data.id=uid('show');state.showtimes.push(data);toast('Showtime added','success');}
+    else{Object.assign(s,data);toast('Showtime updated','success');}
+    save();closeModal();renderAll();
+  };
+}
+
+/* ---------- bookings ---------- */
+function filteredBookings(){
+  var q=($('bookingSearch').value||'').toLowerCase(),st=$('bookingStatusFilter').value;
+  var g=($('globalSearch').value||'').toLowerCase();
+  var list=state.bookings.filter(function(b){
+    var hay=(b.customer+' '+b.phone+' '+b.movieTitle+' '+b.hall).toLowerCase();
+    return (!q||hay.indexOf(q)>-1)&&(!st||b.status===st)&&
+           (!g||ui.section!=='bookings'||hay.indexOf(g)>-1);
+  });
+  var k=ui.bookingSort.key,dir=ui.bookingSort.dir;
+  list.sort(function(a,b){
+    var x=a[k],y=b[k];
+    if(typeof x==='string')return x.localeCompare(y)*dir;
+    return (x-y)*dir;
+  });
+  return list;
+}
+function sortArrow(key){return ui.bookingSort.key===key?(ui.bookingSort.dir===1?' ↑':' ↓'):'';}
+function renderBookings(){
+  var list=filteredBookings();
+  var pages=Math.max(1,Math.ceil(list.length/ui.perPage));
+  if(ui.bookingPage>pages)ui.bookingPage=pages;
+  var start=(ui.bookingPage-1)*ui.perPage,page=list.slice(start,start+ui.perPage);
+  if(!list.length){
+    $('bookingsWrap').innerHTML=emptyState('🎟️','No bookings match','Try clearing the search or status filter.');
+    $('bookingPagination').innerHTML='';return;
+  }
+  var cols=[['customer','Customer'],['movieTitle','Movie'],['hall','Hall'],['seats','Seats'],['total','Total'],['status','Status'],['createdAt','Date']];
+  $('bookingsWrap').innerHTML='<div class="table-wrap"><table><thead><tr>'+
+    cols.map(function(c){return '<th data-sort="'+c[0]+'" title="Click to sort">'+c[1]+sortArrow(c[0])+'</th>';}).join('')+
+    '</tr></thead><tbody>'+page.map(bookingRow).join('')+'</tbody></table></div>'+
+    '<p class="small muted">Showing '+(start+1)+'–'+(start+page.length)+' of '+list.length+' bookings · click a column heading to sort</p>';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-sort]'),function(th){
+    th.onclick=function(){var k=th.getAttribute('data-sort');
+      if(ui.bookingSort.key===k)ui.bookingSort.dir*=-1;
+      else ui.bookingSort={key:k,dir:1};
+      renderBookings();};});
+  var pg='<button id="pgPrev" '+(ui.bookingPage===1?'disabled':'')+'>← Prev</button>';
+  for(var i=1;i<=pages;i++)pg+='<button data-page="'+i+'" class="'+(i===ui.bookingPage?'active':'')+'">'+i+'</button>';
+  pg+='<button id="pgNext" '+(ui.bookingPage===pages?'disabled':'')+'>Next →</button>';
+  $('bookingPagination').innerHTML=pg;
+  $('pgPrev').onclick=function(){ui.bookingPage--;renderBookings();};
+  $('pgNext').onclick=function(){ui.bookingPage++;renderBookings();};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-page]'),function(b){
+    b.onclick=function(){ui.bookingPage=parseInt(b.getAttribute('data-page'),10);renderBookings();};});
+}
+function toCSV(rows){
+  return rows.map(function(r){return r.map(function(c){
+    c=String(c==null?'':c);return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;
+  }).join(',');}).join('\n');
+}
+function downloadCSV(filename,csv){
+  window.__lastCSV=csv; /* kept for tests / fallback */
+  try{
+    var blob=new Blob([csv],{type:'text/csv'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){try{URL.revokeObjectURL(url);}catch(e){}},2000);
+  }catch(e){toast('CSV ready but download was blocked by this preview.','error');}
+}
+function exportBookingsCSV(){
+  var rows=[['Booking ID','Customer','Phone','Movie','Hall','Seats','Total (PKR)','Status','Date']];
+  filteredBookings().forEach(function(b){
+    rows.push([b.id,b.customer,b.phone,b.movieTitle,b.hall,b.seats,b.total,b.status,b.createdAt.slice(0,10)]);});
+  var csv=toCSV(rows);
+  downloadCSV('emberhall-bookings.csv',csv);
+  toast('Bookings CSV exported ('+(rows.length-1)+' rows)','success');
+  return csv;
+}
+
+/* ---------- customers (derived from bookings) ---------- */
+function customers(){
+  var map={};
+  state.bookings.forEach(function(b){
+    var key=b.customer+'|'+b.phone;
+    if(!map[key])map[key]={name:b.customer,phone:b.phone,count:0,spent:0,last:b.createdAt};
+    map[key].count++;
+    if(paid(b))map[key].spent+=b.total;
+    if(b.createdAt>map[key].last)map[key].last=b.createdAt;
+  });
+  return Object.keys(map).map(function(k){return map[k];})
+    .sort(function(a,b){return b.spent-a.spent;});
+}
+function renderCustomers(){
+  var q=($('customerSearch').value||'').toLowerCase();
+  var g=($('globalSearch').value||'').toLowerCase();
+  var list=customers().filter(function(c){
+    var hay=(c.name+' '+c.phone).toLowerCase();
+    return (!q||hay.indexOf(q)>-1)&&(!g||ui.section!=='customers'||hay.indexOf(g)>-1);});
+  $('customerCount').textContent=list.length+' customer(s)';
+  if(!list.length){$('customersWrap').innerHTML=emptyState('👥','No customers found','Customers appear automatically from bookings.');return;}
+  $('customersWrap').innerHTML='<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Bookings</th><th>Total spent</th><th>Last visit</th></tr></thead><tbody>'+
+    list.map(function(c){return '<tr><td><b>'+esc(c.name)+'</b></td><td>'+esc(c.phone)+'</td><td>'+c.count+'</td><td><b style="color:var(--gold)">'+pkr(c.spent)+'</b></td><td>'+fmtDate(c.last)+'</td></tr>';}).join('')+
+    '</tbody></table></div>';
+}
+
+/* ---------- reports ---------- */
+function barRows(map){
+  var keys=Object.keys(map).sort(function(a,b){return map[b]-map[a];});
+  if(!keys.length)return emptyState('📊','No data yet','Revenue will appear once bookings come in.');
+  var max=map[keys[0]]||1;
+  return keys.map(function(k){
+    var pct=Math.max(3,Math.round(map[k]/max*100));
+    return '<div style="margin-bottom:13px"><div class="list-row" style="border:0;padding:0 0 5px"><span>'+esc(k)+'</span><b style="color:var(--gold)">'+pkr(map[k])+'</b></div>'+
+      '<div style="height:9px;background:#0c0820;border-radius:99px;overflow:hidden"><div style="height:100%;width:'+pct+'%;background:linear-gradient(90deg,var(--violet),var(--lava),var(--gold));border-radius:99px"></div></div></div>';
+  }).join('');
+}
+function renderReports(){
+  var bk=state.bookings.filter(function(b){return paid(b)&&inRange(b,30,0);});
+  var rev=sum(bk,function(b){return b.total;});
+  var tickets=sum(bk,function(b){return b.seats;});
+  var avg=bk.length?rev/bk.length:0;
+  var prevRev=sum(state.bookings.filter(function(b){return paid(b)&&inRange(b,37,30);}),function(b){return b.total;});
+  $('reportKpis').innerHTML=
+    kpiCard('Revenue (30 days)',pkr(rev),rev,prevRev||rev)+
+    kpiCard('Bookings (30 days)',bk.length,bk.length,bk.length)+
+    kpiCard('Tickets (30 days)',tickets,tickets,tickets)+
+    kpiCard('Avg booking value',pkr(avg),avg,avg);
+  var byHall={},byMovie={};
+  bk.forEach(function(b){byHall[b.hall]=(byHall[b.hall]||0)+b.total;
+    byMovie[b.movieTitle]=(byMovie[b.movieTitle]||0)+b.total;});
+  $('hallReport').innerHTML=barRows(byHall);
+  $('movieReport').innerHTML=barRows(byMovie);
+  var daily=dailyRevenue(14);
+  $('dailyReport').innerHTML='<div class="table-wrap"><table><thead><tr><th>Day</th><th>Revenue</th></tr></thead><tbody>'+
+    daily.map(function(d){return '<tr><td>'+d.label+'</td><td><b>'+pkr(d.total)+'</b></td></tr>';}).join('')+
+    '</tbody></table></div>';
+}
+function exportReportCSV(){
+  var rows=[['Day','Revenue (PKR)']];
+  dailyRevenue(30).forEach(function(d){rows.push([d.label,d.total]);});
+  downloadCSV('emberhall-revenue-report.csv',toCSV(rows));
+  toast('Report CSV exported','success');
+}
+
+/* ---------- settings ---------- */
+function renderSettings(){
+  $('setAdminName').value=state.settings.adminName||'';
+  $('setCinemaName').value=state.settings.cinemaName||'';
+  $('setSbUrl').value=state.settings.sbUrl||'';
+  $('setSbKey').value=state.settings.sbKey||'';
+  $('adminName').textContent=state.settings.adminName||'Admin';
+  $('adminAvatar').textContent=(state.settings.adminName||'A').split(' ')
+    .map(function(w){return w[0];}).slice(0,2).join('').toUpperCase();
+  var shortcuts=[['/','Focus global search'],['d','Dashboard'],['m','Movies'],['s','Showtimes'],
+    ['b','Bookings'],['c','Customers'],['r','Revenue / Reports'],['g','Settings'],['Esc','Close dialog / menu']];
+  $('shortcutList').innerHTML=shortcuts.map(function(s){
+    return '<div class="list-row"><span><b style="color:var(--gold)">'+s[0]+'</b></span><span class="muted">'+s[1]+'</span></div>';}).join('');
+}
+
+/* ---------- render all + wiring ---------- */
+function renderAll(){
+  renderDashboard();renderMovies();renderShowtimes();renderBookings();
+  renderCustomers();renderReports();renderSettings();
+}
+var booted=false;
+window.__emberBoot=function(){
+  if(booted){renderAll();return;}
+  booted=true;
+  buildNav();renderAll();
+  $('hamburger').onclick=function(){$('sidebar').classList.add('open');$('scrim').classList.remove('hidden');};
+  $('scrim').onclick=closeSidebar;
+  $('logoutBtn').onclick=function(){
+    store.sRemove('emberhall_session');
+    $('appView').classList.add('hidden');$('loginView').classList.remove('hidden');
+    toast('Logged out');};
+  Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'),function(b){
+    b.onclick=function(){navigate(b.getAttribute('data-goto'));};});
+  $('globalSearch').addEventListener('input',function(){
+    if(ui.section==='dashboard'||ui.section==='reports'||ui.section==='settings')navigate('movies');
+    else renderAll();});
+  Array.prototype.forEach.call($('chartToggle').querySelectorAll('button'),function(b){
+    b.onclick=function(){ui.chartDays=parseInt(b.getAttribute('data-days'),10);
+      Array.prototype.forEach.call($('chartToggle').querySelectorAll('button'),function(x){
+        x.classList.toggle('active',x===b);});
+      drawChart();};});
+  ['movieSearch','showSearch','bookingSearch','customerSearch'].forEach(function(id){
+    $(id).addEventListener('input',function(){ui.bookingPage=1;renderAll();});});
+  ['movieStatusFilter','showHallFilter','bookingStatusFilter'].forEach(function(id){
+    $(id).addEventListener('change',function(){ui.bookingPage=1;renderAll();});});
+  Array.prototype.forEach.call($('movieViewToggle').querySelectorAll('button'),function(b){
+    b.onclick=function(){ui.movieView=b.getAttribute('data-view');
+      Array.prototype.forEach.call($('movieViewToggle').querySelectorAll('button'),function(x){
+        x.classList.toggle('active',x===b);});
+      renderMovies();};});
+  $('addMovieBtn').onclick=function(){movieModal(null);};
+  $('addShowBtn').onclick=function(){showModal(null);};
+  $('bulkNow').onclick=function(){bulkStatus('now');};
+  $('bulkEnded').onclick=function(){bulkStatus('ended');};
+  $('bulkDelete').onclick=function(){
+    var ids=Object.keys(ui.selected).filter(function(k){return ui.selected[k];});
+    confirmModal('Delete '+ids.length+' movie(s)?','Selected movies and their showtimes will be removed.',function(){
+      state.movies=state.movies.filter(function(m){return ids.indexOf(m.id)===-1;});
+      state.showtimes=state.showtimes.filter(function(s){return ids.indexOf(s.movieId)===-1;});
+      ui.selected={};save();renderAll();toast(ids.length+' movie(s) deleted','success');});};
+  $('exportCsvBtn').onclick=exportBookingsCSV;
+  $('exportReportBtn').onclick=exportReportCSV;
+  $('saveProfileBtn').onclick=function(){
+    state.settings.adminName=$('setAdminName').value.trim()||'Admin';
+    state.settings.cinemaName=$('setCinemaName').value.trim();
+    save();renderSettings();toast('Profile saved','success');};
+  $('savePasswordBtn').onclick=function(){
+    var pw=$('setNewPassword').value.trim();
+    if(pw.length<3){$('pwErr').textContent='Password must be at least 3 characters.';return;}
+    $('pwErr').textContent='';state.settings.password=pw;$('setNewPassword').value='';
+    save();toast('Password changed. Demo 123 still works as fallback.','success');};
+  $('saveSbBtn').onclick=function(){
+    state.settings.sbUrl=$('setSbUrl').value.trim();
+    state.settings.sbKey=$('setSbKey').value.trim();
+    save();toast('Supabase settings saved (demo still uses localStorage)','success');};
+  $('resetDataBtn').onclick=function(){
+    confirmModal('Reset demo data?','All movies, bookings, showtimes and settings go back to the original demo data.',function(){
+      state=seed();ui.selected={};ui.bookingPage=1;save();renderAll();
+      toast('Demo data reset','success');});};
+  window.addEventListener('resize',function(){if(ui.section==='dashboard')drawChart();});
+  document.addEventListener('keydown',function(e){
+    var tag=(e.target&&e.target.tagName)||'';
+    var typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
+    if(e.key==='Escape'){closeModal();closeSidebar();return;}
+    if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
+    if($('appView').classList.contains('hidden'))return;
+    if(e.key==='/'){e.preventDefault();$('globalSearch').focus();return;}
+    var map={d:'dashboard',m:'movies',s:'showtimes',b:'bookings',c:'customers',r:'reports',g:'settings'};
+    if(map[e.key])navigate(map[e.key]);
+  });
+  toast('Welcome back, '+(state.settings.adminName||'Admin'),'success');
+};
+/* test hooks */
+window.__ember={getState:function(){return state;},navigate:navigate,
+  exportBookingsCSV:exportBookingsCSV,renderAll:renderAll};
+})();
+</script>
+</body>
+</html>
