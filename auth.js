@@ -24,21 +24,72 @@ function displayName(u){
 }
 function notify(){ listeners.forEach(function(f){try{f(currentUser);}catch(e){}}); paintHeader(); }
 
+function isAuthTrigger(el){
+  if(!el||el.nodeType!==1)return false;
+  if(el.closest&&el.closest('#emberAuthModal'))return false;
+  if(el.hasAttribute&&el.hasAttribute('data-auth-btn'))return true;
+  var t=(el.textContent||'').trim().toUpperCase().replace(/\s+/g,' ');
+  return t==='SIGN IN'||t==='LOG IN'||t==='LOGIN'||t==='SIGN UP'||t==='CREATE ACCOUNT'||
+    /^(SIGN IN|LOG IN|LOGIN)\b/.test(t)||el.getAttribute('data-auth-name')==='1';
+}
 function paintHeader(){
   var btns=document.querySelectorAll('[data-auth-btn], a, button');
   btns.forEach(function(el){
-    var t=(el.textContent||'').trim().toUpperCase();
-    if(el.hasAttribute('data-auth-btn')||t==='SIGN IN'||t==='LOG IN'||t==='LOGIN'||el.getAttribute('data-auth-name')){
+    if(isAuthTrigger(el)||el.getAttribute('data-auth-name')){
       el.setAttribute('data-auth-name','1');
-      if(currentUser){
-        el.textContent='👤 '+displayName(currentUser)+' · Logout';
-        el.onclick=function(e){e.preventDefault(); logout();};
-      }else{
-        el.textContent='SIGN IN';
-        el.onclick=function(e){e.preventDefault(); openModal('login');};
-      }
+      el.textContent=currentUser?('👤 '+displayName(currentUser)+' · Logout'):'SIGN IN';
     }
   });
+}
+/* ---- kill old demo modal ---- */
+function killOldDemo(root){
+  root=root||document;
+  var nodes=root.querySelectorAll?root.querySelectorAll('div,section,aside,dialog'):[]; 
+  var killed=0;
+  nodes.forEach(function(el){
+    if(el.id==='emberAuthModal'||(el.closest&&el.closest('#emberAuthModal')))return;
+    var t=el.textContent||'';
+    if(/Demo only:\s*account access is not connected/i.test(t)){
+      var target=el;
+      for(var i=0;i<6&&target.parentElement&&target.parentElement!==document.body;i++){
+        var p=target.parentElement;
+        if((p.textContent||'').length>t.length+400)break;
+        target=p;
+      }
+      target.style.setProperty('display','none','important');
+      target.setAttribute('data-ember-old-demo','hidden');
+      if(target.remove)try{target.remove();}catch(e){}
+      killed++;
+    }
+  });
+  return killed;
+}
+var demoObserver=null;
+function watchOldDemo(){
+  killOldDemo(document);
+  if(demoObserver||typeof MutationObserver==='undefined')return;
+  demoObserver=new MutationObserver(function(muts){
+    var need=false;
+    muts.forEach(function(m){m.addedNodes&&m.addedNodes.forEach(function(n){
+      if(n.nodeType===1&&/Demo only/i.test(n.textContent||''))need=true;});});
+    if(need)setTimeout(function(){killOldDemo(document);},0);
+  });
+  if(document.body)demoObserver.observe(document.body,{childList:true,subtree:true});
+}
+/* Capture-phase intercept: runs before site's own handlers */
+function interceptClicks(){
+  if(window.__eaIntercept)return; window.__eaIntercept=true;
+  document.addEventListener('click',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('a,button,[data-auth-btn]'):null;
+    if(!el||!isAuthTrigger(el))return;
+    e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+    killOldDemo(document);
+    if(currentUser){logout();}
+    else{
+      var t=(el.textContent||'').toUpperCase();
+      openModal(/SIGN UP|CREATE ACCOUNT/.test(t)?'signup':'login');
+    }
+  },true);
 }
 
 /* ---------- modal (EmberHall style) ---------- */
@@ -107,7 +158,7 @@ function friendly(e){
   if(/email not confirmed/i.test(m))return 'Pehle email wala confirmation link click karo.';
   return m;
 }
-function openModal(mode){ensureModal();window.__eaSetMode(mode||'login');
+function openModal(mode){killOldDemo(document);ensureModal();window.__eaSetMode(mode||'login');
   document.getElementById('emberAuthModal').classList.add('open');}
 function closeModal(){var d=document.getElementById('emberAuthModal');if(d)d.classList.remove('open');}
 
@@ -136,6 +187,7 @@ function logout(){
   return Promise.resolve();
 }
 function init(){
+  interceptClicks(); watchOldDemo();
   var c=sb(); paintHeader();
   if(!c)return Promise.resolve(null);
   return c.auth.getSession().then(function(r){
@@ -163,6 +215,7 @@ window.EmberAuth={
   openModal:openModal, closeModal:closeModal, requireLogin:requireLogin,
   user:function(){return currentUser;},
   displayName:displayName,
+  killOldDemo:killOldDemo,
   onChange:function(f){listeners.push(f); if(currentUser)f(currentUser);}
 };
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
