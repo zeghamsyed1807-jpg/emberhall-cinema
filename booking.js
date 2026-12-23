@@ -39,15 +39,15 @@ function bookingRow(user,opts){
 
 function confirmBooking(opts){
   opts=opts||{};
-  if(!window.EmberAuth)return Promise.reject(new Error('auth.js load nahi hua.'));
+  if(!window.EmberAuth)return Promise.reject(new Error('auth.js did not load.'));
   return window.EmberAuth.requireLogin().then(function(user){
     var c=window.EmberAuth.sb();
-    if(!c)throw new Error('Supabase library load nahi hui — internet check karo.');
+    if(!c)throw new Error('The Supabase library did not load — please check your internet connection.');
     var row=bookingRow(user,opts);
     function insert(rw){return c.from('bookings').insert(rw).select().single();}
     return insert(row).then(function(r){
       if(r.error&&/payment_method|snacks|column|schema cache/i.test(r.error.message||'')){
-        /* columns abhi database mein nahi — payment/snacks seat_labels mein note karke dobara try */
+        /* columns not in the database yet — note payment/snacks in seat_labels and retry */
         var rw2=Object.assign({},row); delete rw2.payment_method; delete rw2.snacks;
         var note=[row.payment_method,row.snacks].filter(Boolean).join(' · ');
         if(note)rw2.seat_labels=(rw2.seat_labels||'')+' ('+note+')';
@@ -64,7 +64,7 @@ function confirmBooking(opts){
 }
 
 function showConfirmation(b){
-  /* ticket.js loaded ho to QR receipt + auto-download wala card */
+  /* if ticket.js is loaded, show the QR receipt card with auto-download */
   if(window.EmberTicket&&window.EmberTicket.showReceipt){
     window.EmberTicket.showReceipt(b); return;
   }

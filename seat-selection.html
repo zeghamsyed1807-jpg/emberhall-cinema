@@ -199,19 +199,19 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="auth.js"></script>
 <script src="booking.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="ticket.js"></script>
 
 <script>
-/* EmberHall — seat booking ko Supabase se jodo.
-   CONFIRM BOOKING dabane par: login lazmi, phir booking database
-   mein save, admin panel mein automatic aa jayegi. */
+/* EmberHall — connect seat booking to Supabase.
+   On CONFIRM BOOKING: login is required, then the booking is saved
+   to the database and appears in the admin panel automatically. */
 (function(){
 'use strict';
 var btn=document.getElementById('continueBooking');
 if(!btn)return;
 var notice=document.getElementById('paymentNotice');
-if(notice)notice.textContent='Login karke confirm karo — booking admin panel mein automatic aa jayegi. Payment counter par / demo hai, asal paisay nahi kategay.';
+if(notice)notice.textContent='Log in and confirm — your booking will appear in the admin panel automatically. Payment is at the counter / demo only; no real money will be charged.';
 var busy=false;
 
 function txt(id){var e=document.getElementById(id);return e?(e.textContent||'').trim():'';}
@@ -257,21 +257,21 @@ btn.addEventListener('click',function(e){
   e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
   if(busy)return;
   var seats=parseSeats();
-  if(!seats.length){alert('Pehle seat select karo, phir CONFIRM BOOKING dabao.');return;}
+  if(!seats.length){alert('Please select a seat first, then press CONFIRM BOOKING.');return;}
   var total=money(txt('totalPrice'));
   var bd=txt('priceBreakdown');
   var seatTotal=0; var m=bd.replace(/,/g,'').match(/Seats\s*PKR\s*([\d.]+)/i);
   if(m)seatTotal=+m[1];
   if(!total)total=seatTotal;
-  if(!total){alert('Total price nahi mila — seat dobara select karke try karo.');return;}
+  if(!total){alert('Total price not found — please select your seat again and try again.');return;}
   var pay=document.querySelector('input[name="paymentMethod"]:checked');
   var phoneEl=document.getElementById('walletPhone');
   var scr=screening();
-  if(!window.EmberBooking){alert('Booking system load nahi hua — page refresh karke try karo.');return;}
+  if(!window.EmberBooking){alert('The booking system did not load — please refresh the page and try again.');return;}
   busy=true;
   var oldText=btn.textContent;
   btn.disabled=true; btn.textContent='PROCESSING…';
-  if(notice)notice.textContent='Booking save ho rahi hai…';
+  if(notice)notice.textContent='Saving your booking…';
   window.EmberBooking.confirmBooking({
     movieTitle:scr.movieTitle, hall:scr.hall, showtime:scr.showtime,
     seats:seats,
@@ -282,12 +282,12 @@ btn.addEventListener('click',function(e){
     snacks:snacks()
   }).then(function(ticket){
     btn.textContent='BOOKING CONFIRMED ✓';
-    if(notice)notice.textContent='Booking confirm ho gayi! Ticket ID: '+(ticket&&ticket.id?ticket.id:'')+' — QR wali receipt save ho gayi hai aur booking admin panel mein aa gayi hai.';
+    if(notice)notice.textContent='Booking confirmed! Ticket ID: '+(ticket&&ticket.id?ticket.id:'')+' — your QR receipt has been saved and the booking is now in the admin panel.';
   }).catch(function(err){
     busy=false; btn.disabled=false; btn.textContent=oldText;
     var msg=(err&&err.message)?err.message:String(err||'');
-    if(notice)notice.textContent='Booking nahi hui: '+msg;
-    alert('Booking nahi hui.\n'+msg+'\nLogin karke dobara try karo.');
+    if(notice)notice.textContent='Booking failed: '+msg;
+    alert('Booking failed.\n'+msg+'\nPlease log in and try again.');
   });
 },true);
 })();

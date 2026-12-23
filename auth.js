@@ -139,11 +139,11 @@ function ensureModal(){
     var email=document.getElementById('eaEmail').value.trim();
     var pass=document.getElementById('eaPass').value;
     var name=document.getElementById('eaName').value.trim();
-    if(!email||pass.length<6){msg('Sahi email aur kam az kam 6 characters ka password likho.');return;}
+    if(!email||pass.length<6){msg('Enter a valid email and a password of at least 6 characters.');return;}
     msg('Please wait…',true);
     var p=mode==='signup'?signup(email,pass,name):login(email,pass);
     p.then(function(r){
-      if(r&&r.needsConfirm){msg('Account ban gaya! Email par confirmation link bheja hai, woh click karke phir sign in karo.',true);return;}
+      if(r&&r.needsConfirm){msg('Account created! A confirmation link has been sent to your email — click it, then sign in.',true);return;}
       msg('Welcome to EmberHall! 🎬',true);
       setTimeout(closeModal,700);
       if(window.__eaAfterLogin){var f=window.__eaAfterLogin;window.__eaAfterLogin=null;f(currentUser);}
@@ -153,9 +153,9 @@ function ensureModal(){
 }
 function friendly(e){
   var m=(e&&e.message)||String(e);
-  if(/invalid login/i.test(m))return 'Email ya password galat hai.';
-  if(/already registered/i.test(m))return 'Ye email pehle se registered hai — sign in karo.';
-  if(/email not confirmed/i.test(m))return 'Pehle email wala confirmation link click karo.';
+  if(/invalid login/i.test(m))return 'Incorrect email or password.';
+  if(/already registered/i.test(m))return 'This email is already registered — please sign in.';
+  if(/email not confirmed/i.test(m))return 'Please click the confirmation link in your email first.';
   return m;
 }
 function openModal(mode){killOldDemo(document);ensureModal();window.__eaSetMode(mode||'login');
@@ -164,7 +164,7 @@ function closeModal(){var d=document.getElementById('emberAuthModal');if(d)d.cla
 
 /* ---------- auth actions ---------- */
 function signup(email,password,name){
-  var c=sb(); if(!c)return Promise.reject(new Error('Supabase library load nahi hui — internet check karo.'));
+  var c=sb(); if(!c)return Promise.reject(new Error('The Supabase library did not load — please check your internet connection.'));
   return c.auth.signUp({email:email,password:password,
     options:{data:{full_name:name||email.split('@')[0]}}}).then(function(r){
     if(r.error)throw r.error;
@@ -174,7 +174,7 @@ function signup(email,password,name){
   });
 }
 function login(email,password){
-  var c=sb(); if(!c)return Promise.reject(new Error('Supabase library load nahi hui — internet check karo.'));
+  var c=sb(); if(!c)return Promise.reject(new Error('The Supabase library did not load — please check your internet connection.'));
   return c.auth.signInWithPassword({email:email,password:password}).then(function(r){
     if(r.error)throw r.error;
     currentUser=r.data?r.data.user:null; notify();

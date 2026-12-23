@@ -43,7 +43,7 @@ h1{margin:0 0 4px;font-size:30px;text-align:center}
 <div class="wrap">
   <div class="logo">EMBER<span>HALL</span></div>
   <p class="sub">YOUR TICKET</p>
-  <div class="card" id="card"><p class="msg">Ticket load ho raha hai…</p></div>
+  <div class="card" id="card"><p class="msg">Loading your ticket…</p></div>
   <a class="btn" href="index.html">&larr; EmberHall Home</a>
 </div>
 <script>
@@ -70,7 +70,7 @@ function seatMap(mine){
   var rows='ABCDEFGH'.split(''),maxNum=12;
   mine.forEach(function(s){var n=+s.slice(1);if(n>maxNum)maxNum=n;});
   var html='<div class="map"><div class="map3d" id="map3d"></div>'+
-    '<p class="hint3d">DRAG KARO &middot; 3D MEIN GHUMAO</p>'+
+    '<p class="hint3d">DRAG TO ROTATE IN 3D</p>'+
     '<div id="map2d" style="display:none"><div class="screen">SCREEN</div>';
   rows.forEach(function(r){
     html+='<div class="srow"><span class="rlbl">'+r+'</span>';
@@ -81,10 +81,10 @@ function seatMap(mine){
     }
     html+='<span class="rlbl">'+r+'</span></div>';
   });
-  html+='<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Tumhari seat</span>'+
-        '<span><i class="dot" style="background:#2a2150"></i>Baaki seats</span></div></div>'+
-    '<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Tumhari seat</span>'+
-    '<span><i class="dot" style="background:#2a2150"></i>Baaki seats</span></div></div>';
+  html+='<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Your seat</span>'+
+        '<span><i class="dot" style="background:#2a2150"></i>Other seats</span></div></div>'+
+    '<div class="legend"><span><i class="dot" style="background:linear-gradient(160deg,#FFB300,#FF2E1F)"></i>Your seat</span>'+
+    '<span><i class="dot" style="background:#2a2150"></i>Other seats</span></div></div>';
   return html;
 }
 
@@ -235,9 +235,9 @@ function render(b){
     '<div class="row"><span>Showtime</span><b>'+esc(b.showtime||'—')+'</b></div>'+
     '<div class="row"><span>Payment</span><b>'+esc(b.payment_method||'Pay at Counter')+'</b></div>'+
     '<div class="row total"><span>Total</span><b>PKR '+Number(b.total||0).toLocaleString('en-PK')+'</b></div>'+
-    '<div class="seats-big"><div class="lbl">TUMHARI SEATS</div><div class="seat-chips">'+chips+'</div></div>'+
+    '<div class="seats-big"><div class="lbl">YOUR SEATS</div><div class="seat-chips">'+chips+'</div></div>'+
     seatMap(mine)+
-    '<p class="msg" style="padding:16px 0 0">Cinema par ye ticket dikhao. Enjoy the movie!</p>';
+    '<p class="msg" style="padding:16px 0 0">Show this ticket at the cinema. Enjoy the movie!</p>';
   init3D(mine);
 }
 var id=q.get('id');
