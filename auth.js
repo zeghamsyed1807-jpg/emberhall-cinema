@@ -7,6 +7,20 @@
 'use strict';
 var SB_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
 var SB_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5'; /* publishable = public */
+/* ============================================================
+   ADMIN BUTTON — navbar mein "ADMIN" button sirf admin login
+   par dikhta hai; click karne se admin.html (admin panel)
+   khul jata hai. Aam user ko ye button nahi dikhta.
+
+   >>> Apni exact admin email yahan likho, maslan:
+   >>> var ADMIN_EMAILS = ['tumhari@email.com'];
+   Jab tak email nahi likhi, jis account ke name mein
+   "zaigham" hoga (Zaigham Shah / Zaigham Syed) usi ko
+   admin mana jayega.
+   ============================================================ */
+var ADMIN_EMAILS = [
+  /* 'your-admin-email@example.com' */
+];
 var client=null, currentUser=null, listeners=[];
 
 function sb(){
@@ -32,7 +46,53 @@ function isAuthTrigger(el){
   return t==='SIGN IN'||t==='LOG IN'||t==='LOGIN'||t==='SIGN UP'||t==='CREATE ACCOUNT'||
     /^(SIGN IN|LOG IN|LOGIN)\b/.test(t)||el.getAttribute('data-auth-name')==='1';
 }
+function isAdmin(u){
+  if(!u) return false;
+  var email=(u.email||'').trim().toLowerCase();
+  for(var i=0;i<ADMIN_EMAILS.length;i++){
+    if(email && email===String(ADMIN_EMAILS[i]).trim().toLowerCase()) return true;
+  }
+  /* Email list khaali ho to name se pehchano: Zaigham Shah / Zaigham Syed */
+  var m=u.user_metadata||{};
+  var name=String(m.full_name||m.name||'').toLowerCase();
+  return name.indexOf('zaigham')!==-1;
+}
+function paintAdminBtn(){
+  var existing=document.getElementById('emberAdminBtn');
+  if(!isAdmin(currentUser)){ if(existing)existing.remove(); return; }
+  if(existing) return;
+  if(!document.getElementById('emberAdminBtnStyle')){
+    var st=document.createElement('style');
+    st.id='emberAdminBtnStyle';
+    st.textContent=
+      '#emberAdminBtn{display:inline-flex;align-items:center;gap:6px;'+
+      'padding:8px 16px;margin-left:14px;border-radius:999px;white-space:nowrap;'+
+      'font:inherit;font-size:13px;font-weight:800;letter-spacing:.12em;'+
+      'color:#1a0e00!important;text-decoration:none;'+
+      'background:linear-gradient(92deg,#FFB300,#FF2E1F);'+
+      'border:1px solid rgba(255,179,0,.7);'+
+      'box-shadow:0 6px 22px -6px rgba(255,90,0,.75);'+
+      'transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}'+
+      '#emberAdminBtn:hover{transform:translateY(-2px);'+
+      'box-shadow:0 12px 30px -8px rgba(255,90,0,.9)}';
+    document.head.appendChild(st);
+  }
+  var a=document.createElement('a');
+  a.id='emberAdminBtn';
+  a.href='admin.html';
+  a.textContent='\u2699 ADMIN';
+  a.title='Open admin panel';
+  var nav=document.querySelector('#navigation')||
+          document.querySelector('header nav')||
+          document.querySelector('nav')||
+          document.querySelector('header');
+  if(!nav) return;
+  var trigger=nav.querySelector('[data-auth-btn], #signInTrigger, .nav-auth-link');
+  if(trigger) nav.insertBefore(a, trigger);
+  else nav.appendChild(a);
+}
 function paintHeader(){
+  paintAdminBtn();
   var btns=document.querySelectorAll('[data-auth-btn], a, button');
   btns.forEach(function(el){
     if(isAuthTrigger(el)||el.getAttribute('data-auth-name')){
@@ -214,7 +274,7 @@ window.EmberAuth={
   sb:sb, init:init, signup:signup, login:login, logout:logout,
   openModal:openModal, closeModal:closeModal, requireLogin:requireLogin,
   user:function(){return currentUser;},
-  displayName:displayName,
+  displayName:displayName, isAdmin:isAdmin, ADMIN_EMAILS:ADMIN_EMAILS,
   killOldDemo:killOldDemo,
   onChange:function(f){listeners.push(f); if(currentUser)f(currentUser);}
 };

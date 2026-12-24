@@ -58,6 +58,9 @@ button{font-family:inherit;cursor:pointer}input,select,textarea{font-family:inhe
 .main{min-width:0;display:flex;flex-direction:column}
 .topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:14px 24px;background:rgba(7,5,16,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .topbar h2{font-size:1.7rem;margin-right:auto}
+.view-site-btn{white-space:nowrap;text-decoration:none;border-color:rgba(255,179,0,.55);color:var(--gold);background:rgba(255,179,0,.08)}
+.view-site-btn:hover{background:linear-gradient(92deg,var(--gold),var(--lava));color:#1a0e00;border-color:transparent;box-shadow:0 8px 24px -8px rgba(255,120,0,.8)}
+a.nav-item{text-decoration:none;box-sizing:border-box}
 .hamburger{display:none;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font-size:1.05rem}
 .search{position:relative}.search input{background:#0c0820;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 38px 11px 14px;width:min(320px,44vw);outline:none}
 .search input:focus{border-color:var(--gold)}.search .kbd{position:absolute;right:10px;top:50%;transform:translateY(-50%);color:var(--faint);border:1px solid var(--line);border-radius:5px;padding:0 6px;font-size:.72rem}
@@ -140,6 +143,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
         <div class="err" id="loginError"></div></div>
       <button class="btn btn-violet btn-block" type="submit" style="padding:14px">Sign In</button>
     </form>
+    <p class="small" style="margin-top:14px"><a href="index.html" style="color:var(--gold);font-weight:700;text-decoration:none">← Back to Website</a></p>
     <p class="small muted" style="margin-top:16px">Demo password: <b style="color:var(--gold)">123</b> · also works: ember123</p>
   </div>
 </div>
@@ -186,6 +190,9 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     <div class="brand"><div class="orb"></div><b>EMBER<span>HALL</span><small>Cinema Admin</small></b></div>
     <nav id="mainNav"></nav>
     <div class="side-foot">
+      <a class="nav-item" href="index.html" title="Back to EmberHall website">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        View Website</a>
       <button class="nav-item" id="logoutBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
         Log out</button>
@@ -196,6 +203,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     <header class="topbar">
       <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
       <h2 id="pageTitle">Dashboard</h2>
+      <a class="btn btn-sm view-site-btn" href="index.html" title="Back to EmberHall website">🌐 View Website ↗</a>
       <div class="search"><input id="globalSearch" type="search" autocomplete="off" placeholder="Search movies, customers, bookings…"><span class="kbd">/</span></div>
       <div class="profile"><div class="avatar" id="adminAvatar">ZS</div>
         <div class="who"><b id="adminName">Zaigham Syed</b><small>Admin</small></div></div>
