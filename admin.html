@@ -206,6 +206,47 @@ tbody tr{transition:background .18s}tbody tr:hover td{background:rgba(124,58,237
 footer{border-top:1px solid var(--line)}
 @media(max-width:900px){.content{padding:18px}.topbar{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== CRM (Customers) ===== */
+.crm-intro{margin-top:0;color:var(--muted)}
+.crm-kpi-sub{color:var(--muted);font-size:.85rem;margin-top:2px}
+.crm-filters{display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;flex-wrap:wrap}
+.crm-filters button{background:none;border:0;color:var(--muted);padding:10px 15px;font-weight:700;font-family:inherit;cursor:pointer;transition:.18s}
+.crm-filters button:hover{color:#fff;background:rgba(124,58,237,.16)}
+.crm-filters button.active{background:linear-gradient(92deg,var(--lava),#ff7a00);color:#fff}
+tr.crm-row{cursor:pointer}
+tr.crm-row:hover td{background:rgba(255,179,0,.06)}
+.crm-person{display:flex;align-items:center;gap:12px}
+.crm-avatar{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:800;color:#1a0e00;background:linear-gradient(135deg,var(--gold),var(--lava));box-shadow:0 6px 18px -8px rgba(255,120,0,.8)}
+.crm-avatar.vip{background:linear-gradient(135deg,#ffe9a8,var(--gold) 45%,#b8860b);box-shadow:0 0 0 2px rgba(255,179,0,.55),0 8px 22px -8px rgba(255,179,0,.9)}
+.badge.vip{background:linear-gradient(92deg,rgba(255,179,0,.28),rgba(255,46,31,.22));color:var(--gold);border:1px solid rgba(255,179,0,.5)}
+.badge.regular{background:rgba(124,58,237,.18);color:#c4b5fd}
+.badge.inactive{background:rgba(255,90,77,.14);color:var(--red)}
+.badge.tag{background:rgba(46,230,168,.13);color:var(--green);margin-right:4px}
+.crm-drawer-back{position:fixed;inset:0;background:rgba(3,2,10,.72);backdrop-filter:blur(4px);z-index:90;animation:fade .2s ease}
+.crm-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(560px,100vw);z-index:91;overflow-y:auto;background:linear-gradient(200deg,#201640,#0b0720 55%);border-left:1px solid rgba(255,179,0,.3);box-shadow:-30px 0 70px rgba(0,0,0,.65);padding:26px;animation:crmSlide .32s cubic-bezier(.22,1,.36,1)}
+@keyframes crmSlide{from{transform:translateX(60px);opacity:0}}
+.crm-drawer h3{font-size:2rem;line-height:1.05}
+.crm-close{position:absolute;top:16px;right:16px;background:var(--panel2);border:1px solid var(--line);color:var(--text);width:38px;height:38px;border-radius:11px;font-size:1rem}
+.crm-close:hover{border-color:var(--gold)}
+.crm-head{display:flex;gap:16px;align-items:center;margin-bottom:8px;padding-right:44px}
+.crm-head .crm-avatar{width:64px;height:64px;font-size:1.3rem}
+.crm-badges{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.crm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin:18px 0}
+.crm-stat{background:rgba(12,8,32,.75);border:1px solid var(--line);border-radius:14px;padding:14px}
+.crm-stat .label{color:var(--muted);font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em}
+.crm-stat .value{font-size:1.25rem;font-weight:800;margin-top:4px;color:#ffcf87}
+.crm-drawer h4{font-family:"Bebas Neue",sans-serif;font-size:1.3rem;letter-spacing:.05em;margin:22px 0 8px;font-weight:400}
+.crm-history table{min-width:0}
+.crm-history th,.crm-history td{padding:9px 10px;font-size:.86rem;white-space:normal}
+.crm-actions{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}
+.crm-actions a.btn{text-decoration:none}
+.crm-tag-toggles{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.crm-tag-toggles button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:8px 16px;font-weight:700;font-family:inherit;cursor:pointer;transition:.18s}
+.crm-tag-toggles button.on{background:rgba(46,230,168,.16);border-color:rgba(46,230,168,.55);color:var(--green)}
+.crm-note{width:100%;background:rgba(10,7,26,.85);border:1px solid var(--line);border-radius:13px;color:var(--text);padding:13px 15px;font-family:inherit;font-size:.95rem;outline:none;resize:vertical}
+.crm-note:focus{border-color:rgba(255,179,0,.65);box-shadow:0 0 0 4px rgba(255,179,0,.13)}
+@media(max-width:640px){.crm-drawer{padding:20px 16px}.crm-filters button{padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -344,8 +385,26 @@ footer{border-top:1px solid var(--line)}
     </section>
 
     <section class="section" id="sec-customers">
-      <div class="toolbar"><input id="customerSearch" type="search" autocomplete="off" placeholder="Search customers…"><span class="spacer"></span>
-      <span class="muted small" id="customerCount"></span></div>
+      <p class="crm-intro">Har customer ka poora record ek jagah — kon kitni baar aaya, kitna kharcha kiya, kon <b style="color:var(--gold)">VIP</b> hai aur kon bohat din se nahi aaya. Kisi customer par click karo, us ki profile khul jayegi.</p>
+      <div class="kpis" id="crmKpis"></div>
+      <div class="toolbar">
+        <input id="customerSearch" type="search" autocomplete="off" placeholder="Search name, email, phone…">
+        <div class="crm-filters" id="crmFilters" role="group" aria-label="Customer filter">
+          <button type="button" data-crm-filter="all" class="active">All</button>
+          <button type="button" data-crm-filter="vip">⭐ VIP</button>
+          <button type="button" data-crm-filter="regular">Regular</button>
+          <button type="button" data-crm-filter="inactive">Inactive 30d+</button>
+        </div>
+        <select id="crmSort" aria-label="Sort customers">
+          <option value="spent">Sort: Most spent</option>
+          <option value="bookings">Sort: Most bookings</option>
+          <option value="recent">Sort: Recent booking</option>
+          <option value="name">Sort: Name A–Z</option>
+        </select>
+        <span class="spacer"></span>
+        <span class="muted small" id="customerCount"></span>
+        <button class="btn" id="exportCustomersBtn" type="button">⬇ Export CSV</button>
+      </div>
       <div id="customersWrap"></div>
     </section>
 
@@ -434,10 +493,11 @@ footer{border-top:1px solid var(--line)}
     </section>
 
     </main>
-    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> Customers · <b>r</b> Reports · <b>w</b> Website · <b>g</b> Settings · Admin account only</footer>
+    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> CRM · <b>r</b> Reports · <b>w</b> Website · <b>g</b> Settings · Admin account only</footer>
   </div>
 </div>
 <div id="modalRoot"></div>
+<div id="crmDrawerRoot"></div>
 <div id="toasts" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -752,7 +812,7 @@ var ICONS={
  website:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
  settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'};
 var NAV=[['dashboard','Dashboard','d'],['movies','Movies','m'],['showtimes','Showtimes','s'],
- ['bookings','Bookings','b'],['customers','Customers','c'],['reports','Revenue / Reports','r'],['website','Website','w'],['settings','Settings','g']];
+ ['bookings','Bookings','b'],['customers','Customers / CRM','c'],['reports','Revenue / Reports','r'],['website','Website','w'],['settings','Settings','g']];
 function buildNav(){
   $('mainNav').innerHTML=NAV.map(function(n){
     return '<button class="nav-item'+(ui.section===n[0]?' active':'')+'" data-nav="'+n[0]+'">'+
@@ -1108,7 +1168,65 @@ function exportBookingsCSV(){
   return csv;
 }
 
-/* ---------- customers (derived from bookings) ---------- */
+/* ---------- CRM: customers derived from bookings + notes/tags ---------- */
+var CRM_TAGS=['VIP','Family','Student'];
+var crmNotes={};          /* key -> {email,note,tags,updated_at} */
+var crmRemote=null;       /* null=unknown, true=online notes table ready, false=local only */
+var crmOpenKey=null;
+function crmLocalLoad(){
+  try{var raw=store.get('emberhall_crm_notes');if(raw)crmNotes=JSON.parse(raw)||{};}catch(e){}
+}
+function crmLocalSave(){
+  try{store.set('emberhall_crm_notes',JSON.stringify(crmNotes));}catch(e){}
+}
+crmLocalLoad();
+function loadCrmNotes(){
+  var c=sbClient();
+  if(!c){crmRemote=false;renderCustomers();return Promise.resolve(false);}
+  return Promise.resolve(c.from('customer_notes').select('*')).then(function(r){
+    if(r&&r.error)throw r.error;
+    (r.data||[]).forEach(function(row){
+      if(row&&row.email)crmNotes[String(row.email).toLowerCase()]=
+        {email:row.email,note:row.note||'',tags:Array.isArray(row.tags)?row.tags:[],updated_at:row.updated_at||''};
+    });
+    crmRemote=true;crmLocalSave();renderCustomers();
+    return true;
+  }).catch(function(e){
+    /* Table abhi setup nahi — notes is browser mein local save hote rahenge. */
+    console.warn('[crm] notes load failed',e);
+    crmRemote=false;renderCustomers();
+    return false;
+  });
+}
+function saveCustomerNote(key,note,tags){
+  var entry={email:key,note:note||'',tags:(tags||[]).slice(),updated_at:new Date().toISOString()};
+  crmNotes[key]=entry;crmLocalSave();
+  var c=sbClient();
+  if(!c||crmRemote===false){
+    toast('Note is browser mein save ho gaya (online save ke liye setup query chalao)','success');
+    renderCustomers();return Promise.resolve(false);
+  }
+  return Promise.resolve(c.from('customer_notes').upsert(entry)).then(function(r){
+    if(r&&r.error)throw r.error;
+    crmRemote=true;
+    toast('Customer note save ho gaya','success');
+    renderCustomers();return true;
+  }).catch(function(e){
+    console.warn('[crm] note save failed',e);
+    crmRemote=false;
+    toast('Note is browser mein save ho gaya (online save ke liye setup query chalao)','success');
+    renderCustomers();return false;
+  });
+}
+function favouriteOf(list,field){
+  var counts={},best='',bestN=0;
+  list.forEach(function(b){
+    var v=(b[field]||'').trim();if(!v)return;
+    counts[v]=(counts[v]||0)+1;
+    if(counts[v]>bestN){bestN=counts[v];best=v;}
+  });
+  return best;
+}
 function customers(){
   var map={};
   (state.bookings||[]).forEach(function(b){
@@ -1117,29 +1235,249 @@ function customers(){
       (email?email.split('@')[0]:'')||'Guest';
     var phone=(b.phone||'').trim();
     var key=(email||phone||name).toLowerCase();
-    if(!map[key])map[key]={name:name,email:email,phone:phone,count:0,spent:0,last:b.createdAt||''};
+    if(!map[key])map[key]={key:key,name:name,email:email,phone:phone,count:0,paidCount:0,
+      spent:0,seats:0,first:b.createdAt||'',last:'',bookings:[]};
     var c=map[key];
     if(c.name==='Guest'&&name!=='Guest')c.name=name;
     if(!c.email&&email)c.email=email;
     if(!c.phone&&phone)c.phone=phone;
-    c.count++;
-    if(paid(b))c.spent+=(+b.total||0);
+    c.count++;c.bookings.push(b);
+    if(paid(b)){c.paidCount++;c.spent+=(+b.total||0);c.seats+=(+b.seats||0);}
     if((b.createdAt||'')>c.last)c.last=b.createdAt;
+    if(!c.first||(b.createdAt&&b.createdAt<c.first))c.first=b.createdAt;
   });
-  return Object.keys(map).map(function(k){return map[k];})
-    .sort(function(a,b){return b.spent-a.spent||b.count-a.count;});
+  return Object.keys(map).map(function(k){
+    var c=map[k];
+    c.bookings.sort(function(a,b){return (b.createdAt||'')<(a.createdAt||'')?-1:1;});
+    var paidList=c.bookings.filter(paid);
+    c.avgTicket=c.paidCount?c.spent/c.paidCount:0;
+    c.favMovie=favouriteOf(paidList.length?paidList:c.bookings,'movieTitle');
+    c.favHall=favouriteOf(paidList.length?paidList:c.bookings,'hall');
+    c.daysSinceLast=c.last?Math.floor((Date.now()-new Date(c.last).getTime())/86400000):9999;
+    c.isVip=c.count>=3||c.spent>=5000;
+    c.isInactive=c.daysSinceLast>30;
+    c.segment=c.isVip?'vip':(c.isInactive?'inactive':'regular');
+    var n=crmNotes[c.key]||{};
+    c.note=n.note||'';c.tags=Array.isArray(n.tags)?n.tags:[];
+    return c;
+  }).sort(function(a,b){return b.spent-a.spent||b.count-a.count;});
+}
+function crmInitials(name){
+  return (name||'G').split(/\s+/).map(function(w){return w[0]||'';}).slice(0,2).join('').toUpperCase()||'G';
+}
+function crmBadges(c){
+  var out='';
+  if(c.isVip)out+='<span class="badge vip">⭐ VIP</span>';
+  else if(c.isInactive)out+='<span class="badge inactive">Inactive '+c.daysSinceLast+'d</span>';
+  else out+='<span class="badge regular">Regular</span>';
+  if(c.isVip&&c.isInactive)out+=' <span class="badge inactive">Inactive '+c.daysSinceLast+'d</span>';
+  (c.tags||[]).forEach(function(t){out+=' <span class="badge tag">'+esc(t)+'</span>';});
+  return out;
+}
+function crmKpi(label,value,sub){
+  return '<div class="card kpi"><div class="label">'+label+'</div><div class="value">'+value+
+    '</div><div class="crm-kpi-sub">'+sub+'</div></div>';
+}
+function filteredCustomers(){
+  var q=($('customerSearch')?$('customerSearch').value:'').toLowerCase();
+  var g=($('globalSearch')?$('globalSearch').value:'').toLowerCase();
+  var f=ui.crmFilter||'all';
+  var list=customers().filter(function(c){
+    var hay=(c.name+' '+(c.email||'')+' '+(c.phone||'')+' '+(c.tags||[]).join(' ')).toLowerCase();
+    if(q&&hay.indexOf(q)===-1)return false;
+    if(g&&ui.section==='customers'&&hay.indexOf(g)===-1)return false;
+    if(f==='vip')return c.isVip;
+    if(f==='inactive')return c.isInactive;
+    if(f==='regular')return !c.isVip&&!c.isInactive;
+    return true;
+  });
+  var sort=ui.crmSort||'spent';
+  list.sort(function(a,b){
+    if(sort==='bookings')return b.count-a.count||b.spent-a.spent;
+    if(sort==='recent')return (b.last||'')<(a.last||'')?-1:1;
+    if(sort==='name')return a.name.localeCompare(b.name);
+    return b.spent-a.spent||b.count-a.count;
+  });
+  return list;
 }
 function renderCustomers(){
-  var q=($('customerSearch').value||'').toLowerCase();
-  var g=($('globalSearch').value||'').toLowerCase();
-  var list=customers().filter(function(c){
-    var hay=(c.name+' '+(c.email||'')+' '+(c.phone||'')).toLowerCase();
-    return (!q||hay.indexOf(q)>-1)&&(!g||ui.section!=='customers'||hay.indexOf(g)>-1);});
-  $('customerCount').textContent=list.length+' customer(s)';
-  if(!list.length){$('customersWrap').innerHTML=emptyState('👥','No customers found','Customers appear automatically from bookings.');return;}
-  $('customersWrap').innerHTML='<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Bookings</th><th>Total spent</th><th>Last booking</th></tr></thead><tbody>'+
-    list.map(function(c){return '<tr><td><b>'+esc(c.name)+'</b>'+(c.email?'<br><span class="muted small">'+esc(c.email)+'</span>':'')+'</td><td>'+esc(c.phone||'—')+'</td><td>'+c.count+'</td><td><b style="color:var(--gold)">'+pkr(c.spent)+'</b></td><td>'+(c.last?fmtDate(c.last):'—')+'</td></tr>';}).join('')+
-    '</tbody></table></div>';
+  var wrap=$('customersWrap');if(!wrap)return;
+  var all=customers();
+  var vip=all.filter(function(c){return c.isVip;}).length;
+  var repeat=all.filter(function(c){return c.count>=2;}).length;
+  var totalSpent=sum(all,function(c){return c.spent;});
+  var avgSpend=all.length?totalSpent/all.length:0;
+  var kpis=$('crmKpis');
+  if(kpis)kpis.innerHTML=
+    crmKpi('Total customers',all.length,'bookings se khud bane hain')+
+    crmKpi('⭐ VIP customers',vip,'3+ bookings ya PKR 5,000+ kharcha')+
+    crmKpi('Repeat customers',repeat,'2 ya zyada bookings wale')+
+    crmKpi('Avg spend / customer',pkr(avgSpend),'har customer ka average kharcha');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-crm-filter]'),function(b){
+    b.classList.toggle('active',b.getAttribute('data-crm-filter')===(ui.crmFilter||'all'));});
+  var list=filteredCustomers();
+  var countEl=$('customerCount');
+  if(countEl)countEl.textContent=list.length+' customer(s)';
+  if(!list.length){
+    wrap.innerHTML=emptyState('👥','No customers found',
+      all.length?'Is filter/search mein koi customer nahi. Filter badal kar dekho.':
+      'Customers appear automatically from bookings.');
+    return;
+  }
+  wrap.innerHTML='<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Segment</th><th>Phone</th>'+
+    '<th>Bookings</th><th>Total spent</th><th>Avg ticket</th><th>Last booking</th><th></th></tr></thead><tbody>'+
+    list.map(function(c){
+      return '<tr class="crm-row" data-crm-key="'+encodeURIComponent(c.key)+'" title="Profile kholo">'+
+        '<td><div class="crm-person"><div class="crm-avatar'+(c.isVip?' vip':'')+'">'+esc(crmInitials(c.name))+'</div>'+
+        '<div><b>'+esc(c.name)+'</b>'+(c.email?'<br><span class="muted small">'+esc(c.email)+'</span>':'')+'</div></div></td>'+
+        '<td>'+crmBadges(c)+'</td><td>'+esc(c.phone||'—')+'</td><td>'+c.count+'</td>'+
+        '<td><b style="color:var(--gold)">'+pkr(c.spent)+'</b></td><td>'+pkr(c.avgTicket)+'</td>'+
+        '<td>'+(c.last?fmtDate(c.last):'—')+'</td>'+
+        '<td><button class="btn btn-sm" type="button">View ›</button></td></tr>';
+    }).join('')+'</tbody></table></div>';
+  Array.prototype.forEach.call(wrap.querySelectorAll('[data-crm-key]'),function(row){
+    row.addEventListener('click',function(){
+      openCustomerProfile(decodeURIComponent(row.getAttribute('data-crm-key')));});
+  });
+}
+function crmOfferMailto(c){
+  var subject='EmberHall Cinema — a special offer for you, '+c.name.split(' ')[0]+'!';
+  var lines;
+  if(c.isInactive){
+    lines=['Assalam o Alaikum '+c.name+',','',
+      'We miss you at EmberHall Cinema! It has been a while since your last movie'+
+      (c.favMovie?' ('+c.favMovie+')':'')+'.','',
+      'As a welcome-back treat, here is 20% off your next ticket. '+
+      'Just book your seats on our website and show this email at the counter.','',
+      'See you at the movies!','— Team EmberHall Cinema'];
+  }else if(c.isVip){
+    lines=['Assalam o Alaikum '+c.name+',','',
+      'Thank you for being one of our VIP guests at EmberHall Cinema!','',
+      'As a VIP treat, here is a free popcorn combo with your next booking. '+
+      'Book your seats on our website and show this email at the counter.','',
+      'See you at the movies!','— Team EmberHall Cinema'];
+  }else{
+    lines=['Assalam o Alaikum '+c.name+',','',
+      'New movies are now showing at EmberHall Cinema, and we would love to see you again!','',
+      'Book your seats on our website — premium screens, immersive sound and nights worth remembering.','',
+      'See you at the movies!','— Team EmberHall Cinema'];
+  }
+  return 'mailto:'+encodeURIComponent(c.email)+
+    '?subject='+encodeURIComponent(subject)+
+    '&body='+encodeURIComponent(lines.join('\n'));
+}
+function copyText(text,label){
+  function done(){toast(label+' copy ho gaya','success');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');done();}
+    catch(e){toast('Copy nahi hua — manually copy kar lo: '+text,'error');}
+    ta.remove();
+  }
+}
+function closeCrmDrawer(){
+  var root=$('crmDrawerRoot');if(root)root.innerHTML='';
+  crmOpenKey=null;
+}
+function openCustomerProfile(key){
+  var c=customers().filter(function(x){return x.key===key;})[0];
+  if(!c){toast('Customer nahi mila','error');return null;}
+  crmOpenKey=key;
+  var history=c.bookings.map(function(b){
+    return '<tr><td>'+(b.createdAt?fmtDate(b.createdAt):'—')+'</td><td><b>'+esc(b.movieTitle||'—')+'</b></td>'+
+      '<td>'+esc(b.hall||'—')+'</td><td>'+(b.seats||0)+'</td><td>'+pkr(b.total||0)+'</td>'+
+      '<td>'+statusBadge(b.status)+'</td></tr>';
+  }).join('');
+  var tagBtns=CRM_TAGS.map(function(t){
+    var on=(c.tags||[]).indexOf(t)>-1;
+    return '<button type="button" data-crm-tag="'+esc(t)+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+
+      (on?'✓ ':'')+esc(t)+'</button>';
+  }).join('');
+  $('crmDrawerRoot').innerHTML=
+    '<div class="crm-drawer-back" id="crmDrawerBack"></div>'+
+    '<aside class="crm-drawer" role="dialog" aria-modal="true" aria-label="Customer profile">'+
+    '<button class="crm-close" id="crmCloseBtn" type="button" aria-label="Close profile">✕</button>'+
+    '<div class="crm-head"><div class="crm-avatar'+(c.isVip?' vip':'')+'">'+esc(crmInitials(c.name))+'</div>'+
+    '<div><h3>'+esc(c.name)+'</h3><div class="crm-badges">'+crmBadges(c)+'</div></div></div>'+
+    '<p class="muted" style="margin:6px 0 0">'+
+      (c.email?'✉️ '+esc(c.email):'✉️ Email nahi hai')+
+      (c.phone?'<br>📞 '+esc(c.phone):'')+'</p>'+
+    '<div class="crm-actions">'+
+      (c.email?'<button class="btn btn-sm" id="crmCopyEmail" type="button">📋 Copy email</button>'+
+        '<a class="btn btn-sm btn-violet" id="crmOfferBtn" href="'+esc(crmOfferMailto(c))+'">🎁 Send offer email</a>'
+        :'<span class="muted small">Email nahi hai, is liye offer email nahi bheja ja sakta.</span>')+
+    '</div>'+
+    '<div class="crm-stats">'+
+      '<div class="crm-stat"><div class="label">Bookings</div><div class="value">'+c.count+'</div></div>'+
+      '<div class="crm-stat"><div class="label">Total spent</div><div class="value">'+pkr(c.spent)+'</div></div>'+
+      '<div class="crm-stat"><div class="label">Avg ticket</div><div class="value">'+pkr(c.avgTicket)+'</div></div>'+
+      '<div class="crm-stat"><div class="label">Tickets</div><div class="value">'+c.seats+'</div></div>'+
+    '</div>'+
+    '<div class="list-row"><span class="muted">Pehli booking</span><b>'+(c.first?fmtDate(c.first):'—')+'</b></div>'+
+    '<div class="list-row"><span class="muted">Aakhri booking</span><b>'+(c.last?fmtDate(c.last):'—')+
+      (c.isInactive?' <span class="badge inactive">'+c.daysSinceLast+' din pehle</span>':'')+'</b></div>'+
+    '<div class="list-row"><span class="muted">Pasandeeda movie</span><b>'+esc(c.favMovie||'—')+'</b></div>'+
+    '<div class="list-row"><span class="muted">Pasandeeda hall</span><b>'+esc(c.favHall||'—')+'</b></div>'+
+    '<h4>🏷️ Tags</h4><div class="crm-tag-toggles" id="crmTagToggles">'+tagBtns+'</div>'+
+    '<h4>📝 Notes</h4>'+
+    '<textarea class="crm-note" id="crmNoteInput" rows="3" placeholder="Is customer ke baare mein kuch likho… maslan: hamesha Platinum seat leta hai">'+esc(c.note||'')+'</textarea>'+
+    '<div class="crm-actions"><button class="btn btn-violet" id="crmSaveNote" type="button">💾 Save note &amp; tags</button>'+
+    '<span class="muted small" id="crmNoteStatus">'+
+      (crmRemote===true?'Note online save hota hai — har device par dikhega.':
+       crmRemote===false?'Note abhi sirf is browser mein save hota hai. Online save ke liye di gayi setup query chalao.':'')+
+    '</span></div>'+
+    '<h4>🎟️ Booking history ('+c.count+')</h4>'+
+    '<div class="table-wrap crm-history"><table><thead><tr><th>Date</th><th>Movie</th><th>Hall</th><th>Seats</th><th>Total</th><th>Status</th></tr></thead>'+
+    '<tbody>'+history+'</tbody></table></div>'+
+    '</aside>';
+  $('crmDrawerBack').addEventListener('click',closeCrmDrawer);
+  $('crmCloseBtn').addEventListener('click',closeCrmDrawer);
+  var copyBtn=$('crmCopyEmail');
+  if(copyBtn)copyBtn.addEventListener('click',function(){copyText(c.email,'Email');});
+  var currentTags=(c.tags||[]).slice();
+  Array.prototype.forEach.call(document.querySelectorAll('[data-crm-tag]'),function(b){
+    b.addEventListener('click',function(){
+      var t=b.getAttribute('data-crm-tag');
+      var i=currentTags.indexOf(t);
+      if(i>-1)currentTags.splice(i,1);else currentTags.push(t);
+      var on=currentTags.indexOf(t)>-1;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on));
+      b.textContent=(on?'✓ ':'')+t;
+    });
+  });
+  $('crmSaveNote').addEventListener('click',function(){
+    saveCustomerNote(c.key,$('crmNoteInput').value.trim(),currentTags);
+  });
+  return c;
+}
+function exportCustomersCSV(){
+  var rows=[['Name','Email','Phone','Segment','Tags','Bookings','Total Spent (PKR)','Avg Ticket (PKR)',
+    'First Booking','Last Booking','Favourite Movie','Favourite Hall','Note']];
+  filteredCustomers().forEach(function(c){
+    rows.push([c.name,c.email||'',c.phone||'',
+      c.isVip?'VIP':(c.isInactive?'Inactive':'Regular'),
+      (c.tags||[]).join('; '),c.count,Math.round(c.spent),Math.round(c.avgTicket),
+      c.first?c.first.slice(0,10):'',c.last?c.last.slice(0,10):'',
+      c.favMovie||'',c.favHall||'',c.note||'']);
+  });
+  var csv=toCSV(rows);
+  downloadCSV('emberhall-customers-crm.csv',csv);
+  toast('Customers CSV exported ('+(rows.length-1)+' rows)','success');
+  return csv;
+}
+function wireCrm(){
+  Array.prototype.forEach.call(document.querySelectorAll('[data-crm-filter]'),function(b){
+    b.addEventListener('click',function(){
+      ui.crmFilter=b.getAttribute('data-crm-filter');renderCustomers();});
+  });
+  var sort=$('crmSort');
+  if(sort)sort.addEventListener('change',function(){ui.crmSort=sort.value;renderCustomers();});
+  var exp=$('exportCustomersBtn');
+  if(exp)exp.addEventListener('click',exportCustomersCSV);
 }
 
 /* ---------- reports ---------- */
@@ -1189,7 +1527,7 @@ function renderSettings(){
   $('adminAvatar').textContent=(state.settings.adminName||'A').split(' ')
     .map(function(w){return w[0];}).slice(0,2).join('').toUpperCase();
   var shortcuts=[['/','Focus global search'],['d','Dashboard'],['m','Movies'],['s','Showtimes'],
-    ['b','Bookings'],['c','Customers'],['r','Revenue / Reports'],['w','Website'],['g','Settings'],['Esc','Close dialog / menu']];
+    ['b','Bookings'],['c','Customers / CRM'],['r','Revenue / Reports'],['w','Website'],['g','Settings'],['Esc','Close dialog / menu']];
   $('shortcutList').innerHTML=shortcuts.map(function(s){
     return '<div class="list-row"><span><b style="color:var(--gold)">'+s[0]+'</b></span><span class="muted">'+s[1]+'</span></div>';}).join('');
 }
@@ -1318,7 +1656,7 @@ var booted=false;
 window.__emberBoot=function(){
   if(booted){renderAll();return;}
   booted=true;
-  buildNav();renderAll();sbLoad();wireWebsiteSection();loadSiteSettings();
+  buildNav();renderAll();sbLoad();wireWebsiteSection();loadSiteSettings();wireCrm();loadCrmNotes();
   var _rb=$('sbRetryBtn');if(_rb)_rb.onclick=function(){sbLoad();loadSiteSettings();};
   $('hamburger').onclick=function(){$('sidebar').classList.add('open');$('scrim').classList.remove('hidden');};
   $('scrim').onclick=closeSidebar;
@@ -1384,7 +1722,7 @@ window.__emberBoot=function(){
   document.addEventListener('keydown',function(e){
     var tag=(e.target&&e.target.tagName)||'';
     var typing=tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT';
-    if(e.key==='Escape'){closeModal();closeSidebar();return;}
+    if(e.key==='Escape'){closeModal();closeCrmDrawer();closeSidebar();return;}
     if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
     if($('appView').classList.contains('hidden'))return;
     if(e.key==='/'){e.preventDefault();$('globalSearch').focus();return;}
@@ -1396,7 +1734,7 @@ window.__emberBoot=function(){
 /* test hooks */
 window.__ember={getState:function(){return state;},navigate:navigate,
   exportBookingsCSV:exportBookingsCSV,renderAll:renderAll,
-  sbLoad:sbLoad,getSbMode:function(){return sbMode;},loadSiteSettings:loadSiteSettings,saveSiteSettings:saveSiteSettings,getSiteSettings:function(){return readSiteForm();},fillSiteForm:fillSiteForm,customers:customers,bookingFromDb:bookingFromDb,renderCustomers:renderCustomers};
+  sbLoad:sbLoad,getSbMode:function(){return sbMode;},loadSiteSettings:loadSiteSettings,saveSiteSettings:saveSiteSettings,getSiteSettings:function(){return readSiteForm();},fillSiteForm:fillSiteForm,customers:customers,bookingFromDb:bookingFromDb,renderCustomers:renderCustomers,openCustomerProfile:openCustomerProfile,closeCrmDrawer:closeCrmDrawer,exportCustomersCSV:exportCustomersCSV,saveCustomerNote:saveCustomerNote,loadCrmNotes:loadCrmNotes,getCrmNotes:function(){return crmNotes;},getCrmRemote:function(){return crmRemote;},filteredCustomers:filteredCustomers};
 })();
 </script>
 </body>
