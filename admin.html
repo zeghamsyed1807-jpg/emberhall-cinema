@@ -385,7 +385,7 @@ tr.crm-row:hover td{background:rgba(255,179,0,.06)}
     </section>
 
     <section class="section" id="sec-customers">
-      <p class="crm-intro">Har customer ka poora record ek jagah — kon kitni baar aaya, kitna kharcha kiya, kon <b style="color:var(--gold)">VIP</b> hai aur kon bohat din se nahi aaya. Kisi customer par click karo, us ki profile khul jayegi.</p>
+      <p class="crm-intro">Every customer's full record in one place — how often they visited, how much they spent, who is <b style="color:var(--gold)">VIP</b>, and who has not visited in a long time. Click a customer to open their profile.</p>
       <div class="kpis" id="crmKpis"></div>
       <div class="toolbar">
         <input id="customerSearch" type="search" autocomplete="off" placeholder="Search name, email, phone…">
@@ -421,7 +421,7 @@ tr.crm-row:hover td{background:rgba(255,179,0,.06)}
 
 
     <section class="section" id="sec-website">
-      <p class="muted" style="margin-top:0">Yahan se website ki har cheez asani se badlo — logo, hero text, footer, contact aur announcement bar. <b style="color:var(--gold)">Save</b> dabate hi ye live website par lag jayega. Neeche live preview bhi dikhta hai.</p>
+      <p class="muted" style="margin-top:0">Easily change everything on the website from here — logo, hero text, footer, contact details and the announcement bar. Press <b style="color:var(--gold)">Save</b> and it goes live on the website right away. A live preview is shown below.</p>
       <div class="cms-actions">
         <button class="btn btn-violet" id="wsSaveBtn" type="button">💾 Save &amp; Publish to Website</button>
         <button class="btn" id="wsResetBtn" type="button">Reset to defaults</button>
@@ -430,17 +430,17 @@ tr.crm-row:hover td{background:rgba(255,179,0,.06)}
       </div>
       <div class="cms-grid">
         <div class="card"><div class="card-head"><h3>🏷️ Logo &amp; Site Name</h3></div>
-          <div class="field"><label for="wsSiteName">Site name (browser tab title)</label><input id="wsSiteName" placeholder=""><div class="hint">Maslan: EmberHall Cinema</div></div><div class="field"><label for="wsLogoFirst">Logo — pehla hissa (white)</label><input id="wsLogoFirst" placeholder=""><div class="hint">Maslan: EMBER</div></div><div class="field"><label for="wsLogoAccent">Logo — dusra hissa (red/gold)</label><input id="wsLogoAccent" placeholder=""><div class="hint">Maslan: HALL</div></div><div class="field"><label for="wsLogoSuffix">Logo ke saath chhota text</label><input id="wsLogoSuffix" placeholder=""><div class="hint">Maslan: CINEMA — khaali chhoro to nahi dikhega</div></div><div class="field"><label for="wsLogoImageUrl">Logo image URL (optional)</label><input id="wsLogoImageUrl" placeholder="https://…"><div class="hint">Image ka link do to text logo ki jagah image dikhegi. Khaali = text logo.</div></div><div class="field"><label for="wsTagline">Tagline (intro screen par)</label><input id="wsTagline" placeholder=""><div class="hint">Maslan: FEEL THE FRAME. LIVE THE STORY.</div></div>
+          <div class="field"><label for="wsSiteName">Site name (browser tab title)</label><input id="wsSiteName" placeholder=""><div class="hint">Example: EmberHall Cinema</div></div><div class="field"><label for="wsLogoFirst">Logo — first part (white)</label><input id="wsLogoFirst" placeholder=""><div class="hint">Example: EMBER</div></div><div class="field"><label for="wsLogoAccent">Logo — second part (red/gold)</label><input id="wsLogoAccent" placeholder=""><div class="hint">Example: HALL</div></div><div class="field"><label for="wsLogoSuffix">Small text next to the logo</label><input id="wsLogoSuffix" placeholder=""><div class="hint">Example: CINEMA — leave empty to hide it</div></div><div class="field"><label for="wsLogoImageUrl">Logo image URL (optional)</label><input id="wsLogoImageUrl" placeholder="https://…"><div class="hint">Add an image link to show an image instead of the text logo. Empty = text logo.</div></div><div class="field"><label for="wsTagline">Tagline (on the intro screen)</label><input id="wsTagline" placeholder=""><div class="hint">Example: FEEL THE FRAME. LIVE THE STORY.</div></div>
         </div>
         <div class="card"><div class="card-head"><h3>📣 Announcement Bar</h3></div>
-          <label class="switch-row"><input type="checkbox" id="wsAnnouncementEnabled"> Announcement bar dikhao</label>
-          <div class="field"><label for="wsAnnouncementText">Announcement text</label><input id="wsAnnouncementText" placeholder=""><div class="hint">Maslan: Weekend offer — Gold seats par 20% off!</div></div><div class="field"><label for="wsAnnouncementLinkText">Button text (optional)</label><input id="wsAnnouncementLinkText" placeholder=""><div class="hint">Maslan: Book Now</div></div><div class="field"><label for="wsAnnouncementLinkUrl">Button link</label><input id="wsAnnouncementLinkUrl" placeholder=""><div class="hint">Maslan: movies.html</div></div>
-          <p class="hint">Ye bar website ke sab se upar rang-birangi patti mein dikhegi. Band karna ho to upar wala tick hata kar Save kar do.</p>
+          <label class="switch-row"><input type="checkbox" id="wsAnnouncementEnabled"> Show announcement bar</label>
+          <div class="field"><label for="wsAnnouncementText">Announcement text</label><input id="wsAnnouncementText" placeholder=""><div class="hint">Example: Weekend offer — 20% off Gold seats!</div></div><div class="field"><label for="wsAnnouncementLinkText">Button text (optional)</label><input id="wsAnnouncementLinkText" placeholder=""><div class="hint">Example: Book Now</div></div><div class="field"><label for="wsAnnouncementLinkUrl">Button link</label><input id="wsAnnouncementLinkUrl" placeholder=""><div class="hint">Example: movies.html</div></div>
+          <p class="hint">This bar appears as a colourful strip at the very top of the website. To turn it off, untick the box above and press Save.</p>
         </div>
       </div>
       <div class="cms-grid">
-        <div class="card"><div class="card-head"><h3>🎬 Hero Section (pehli screen)</h3></div>
-          <div class="field"><label for="wsHeroEyebrow">Upar wali chhoti line</label><input id="wsHeroEyebrow" placeholder=""><div class="hint">Maslan: THE FUTURE OF CINEMA IS HERE</div></div><div class="field"><label for="wsHeroLine1">Heading — line 1</label><input id="wsHeroLine1" placeholder=""></div><div class="field"><label for="wsHeroLine2">Heading — line 2 (gold rang)</label><input id="wsHeroLine2" placeholder=""></div><div class="field"><label for="wsHeroLine3">Heading — line 3</label><input id="wsHeroLine3" placeholder=""></div><div class="field"><label for="wsHeroDescription">Heading ke neeche wali line</label><textarea id="wsHeroDescription" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsHeroButtonText">Button text</label><input id="wsHeroButtonText" placeholder=""><div class="hint">Maslan: BOOK TICKETS</div></div><div class="field"><label for="wsHeroButtonUrl">Button link</label><input id="wsHeroButtonUrl" placeholder=""><div class="hint">Maslan: movies.html</div></div>
+        <div class="card"><div class="card-head"><h3>🎬 Hero Section (first screen)</h3></div>
+          <div class="field"><label for="wsHeroEyebrow">Small line at the top</label><input id="wsHeroEyebrow" placeholder=""><div class="hint">Example: THE FUTURE OF CINEMA IS HERE</div></div><div class="field"><label for="wsHeroLine1">Heading — line 1</label><input id="wsHeroLine1" placeholder=""></div><div class="field"><label for="wsHeroLine2">Heading — line 2 (gold colour)</label><input id="wsHeroLine2" placeholder=""></div><div class="field"><label for="wsHeroLine3">Heading — line 3</label><input id="wsHeroLine3" placeholder=""></div><div class="field"><label for="wsHeroDescription">Line below the heading</label><textarea id="wsHeroDescription" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsHeroButtonText">Button text</label><input id="wsHeroButtonText" placeholder=""><div class="hint">Example: BOOK TICKETS</div></div><div class="field"><label for="wsHeroButtonUrl">Button link</label><input id="wsHeroButtonUrl" placeholder=""><div class="hint">Example: movies.html</div></div>
         </div>
         <div class="card"><div class="card-head"><h3>👁️ Live Preview</h3></div>
           <div class="ws-preview">
@@ -453,21 +453,21 @@ tr.crm-row:hover td{background:rgba(255,179,0,.06)}
             </div>
             <div class="ws-prev-foot" id="wsPrevFoot"></div>
           </div>
-          <p class="hint">Jo tum likhoge, preview foran badal jayega. Website par lagane ke liye Save dabana zaroori hai.</p>
+          <p class="hint">The preview updates instantly as you type. Press Save to apply the changes to the website.</p>
         </div>
       </div>
       <div class="cms-grid">
         <div class="card"><div class="card-head"><h3>🦶 Footer</h3></div>
-          <div class="field"><label for="wsFooterKicker">Footer ki chhoti heading</label><input id="wsFooterKicker" placeholder=""><div class="hint">Maslan: CINEMA, REIMAGINED</div></div><div class="field"><label for="wsFooterText">Footer text</label><textarea id="wsFooterText" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsFooterCtaHeading">Footer right heading</label><input id="wsFooterCtaHeading" placeholder=""><div class="hint">Maslan: Ready for the big screen?</div></div><div class="field"><label for="wsFooterCtaText">Footer button text</label><input id="wsFooterCtaText" placeholder=""><div class="hint">Maslan: Find your film</div></div><div class="field"><label for="wsFooterCtaUrl">Footer button link</label><input id="wsFooterCtaUrl" placeholder=""><div class="hint">Maslan: movies.html</div></div><div class="field"><label for="wsCopyright">Copyright line (sab se neeche)</label><input id="wsCopyright" placeholder=""></div>
+          <div class="field"><label for="wsFooterKicker">Footer small heading</label><input id="wsFooterKicker" placeholder=""><div class="hint">Example: CINEMA, REIMAGINED</div></div><div class="field"><label for="wsFooterText">Footer text</label><textarea id="wsFooterText" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsFooterCtaHeading">Footer right heading</label><input id="wsFooterCtaHeading" placeholder=""><div class="hint">Example: Ready for the big screen?</div></div><div class="field"><label for="wsFooterCtaText">Footer button text</label><input id="wsFooterCtaText" placeholder=""><div class="hint">Example: Find your film</div></div><div class="field"><label for="wsFooterCtaUrl">Footer button link</label><input id="wsFooterCtaUrl" placeholder=""><div class="hint">Example: movies.html</div></div><div class="field"><label for="wsCopyright">Copyright line (at the very bottom)</label><input id="wsCopyright" placeholder=""></div>
         </div>
         <div class="card"><div class="card-head"><h3>📞 Contact &amp; Social Links</h3></div>
           <div class="field"><label for="wsContactEmail">Contact email</label><input id="wsContactEmail" placeholder="hello@example.com"></div><div class="field"><label for="wsContactPhone">Contact phone</label><input id="wsContactPhone" placeholder="03xx-xxxxxxx"></div><div class="field"><label for="wsAddress">Address</label><textarea id="wsAddress" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsInstagramUrl">Instagram link</label><input id="wsInstagramUrl" placeholder="https://instagram.com/…"></div><div class="field"><label for="wsFacebookUrl">Facebook link</label><input id="wsFacebookUrl" placeholder="https://facebook.com/…"></div><div class="field"><label for="wsYoutubeUrl">YouTube link</label><input id="wsYoutubeUrl" placeholder="https://youtube.com/…"></div><div class="field"><label for="wsTiktokUrl">TikTok link</label><input id="wsTiktokUrl" placeholder="https://tiktok.com/@…"></div>
-          <p class="hint">Jo khaali chhoroge woh website par nahi dikhega.</p>
+          <p class="hint">Anything you leave empty will not appear on the website.</p>
         </div>
       </div>
       <div class="cms-actions">
         <button class="btn btn-violet" id="wsSaveBtn2" type="button">💾 Save &amp; Publish to Website</button>
-        <span class="muted small">Save ke baad website refresh karo — nayi settings foran dikhengi.</span>
+        <span class="muted small">After saving, refresh the website — the new settings will appear right away.</span>
       </div>
     </section>
 
@@ -502,11 +502,11 @@ tr.crm-row:hover td{background:rgba(255,179,0,.06)}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ================= ADMIN AUTH GATE (Supabase Auth) =================
-   Sirf admin email wala account panel mein aa sakta hai. Website par
-   isi email se login ho to session yahan bhi mil jata hai (same project,
-   same browser storage), is liye ADMIN button se seedha panel khulta hai.
-   Koi aur user login ho to access denied — panel data load hi nahi hota,
-   aur database RLS (secure-rls.sql) asal hifazat hai. */
+   Only the admin email account can enter the panel. If that email is
+   already signed in on the website, the same session is available here
+   (same project, same browser storage), so the ADMIN button opens the
+   panel directly. Any other signed-in user gets access denied — panel
+   data never loads, and database RLS (secure-rls.sql) is the real guard. */
 (function(){
 'use strict';
 var ADMIN_EMAIL='zeghamsyed1807@gmail.com';
@@ -591,7 +591,7 @@ if(c0&&c0.auth.getSession){
   c0.auth.getSession().then(function(r){
     handleUser(r.data&&r.data.session?r.data.session.user:null);
   }).catch(function(e){
-    /* Sirf auth fail par login dikhao; panel boot ki ghalti par nahi. */
+    /* Show the login form only on auth failure, not on a panel boot error. */
     if(!entered){window.__emberShowLogin();
       err('Could not check your session — refresh and sign in again.');}
     else if(window.console)console.warn('[admin gate]',e);
@@ -692,8 +692,8 @@ function sbConfig(){
 function sbClient(){
   var c=sbConfig();
   if(window.__sbMock)return window.__sbMock; /* test hook */
-  /* Authenticated admin session wala client hi CRUD ke liye use karo,
-     taaki secure RLS admin ko pehchane (JWT mein admin email hota hai). */
+  /* Use the authenticated admin session client for CRUD so the secure
+     RLS policies recognise the admin (the JWT carries the admin email). */
   if(window.__emberAdminClient&&c.url===SB_DEFAULT_URL&&c.key===SB_DEFAULT_KEY){
     var gc=window.__emberAdminClient();if(gc)return gc;
   }
@@ -976,7 +976,7 @@ function movieModal(m){
   m=m||{title:'',genre:'',duration:120,rating:7.5,poster:'',status:'coming',price:900};
   openModal('<h3>'+(m.id?'Edit Movie':'Add Movie')+'</h3><form id="movieForm" novalidate><div class="form-grid">'+
     '<div class="field full"><label>Title *</label><input id="mfTitle" value="'+esc(m.title)+'"><div class="err" id="eTitle"></div></div>'+
-    '<div class="field"><label>Genre * (list se chuno ya khud likho)</label><input id="mfGenre" list="genreList" value="'+esc(m.genre)+'" placeholder="Action / Drama"><datalist id="genreList">'+
+    '<div class="field"><label>Genre * (choose from the list or type your own)</label><input id="mfGenre" list="genreList" value="'+esc(m.genre)+'" placeholder="Action / Drama"><datalist id="genreList">'+
       ['Action','Adventure','Animation','Comedy','Crime','Drama','Family','Fantasy','History','Horror','Romance','Sci-Fi','Thriller'].map(function(g){return '<option value="'+g+'">';}).join('')+
       '</datalist><div class="err" id="eGenre"></div></div>'+
     '<div class="field"><label>Status</label><select id="mfStatus">'+
@@ -984,14 +984,14 @@ function movieModal(m){
     '<div class="field"><label>Duration (minutes) *</label><input id="mfDuration" type="number" min="30" max="400" value="'+m.duration+'"><div class="err" id="eDuration"></div></div>'+
     '<div class="field"><label>Rating (0–10) *</label><input id="mfRating" type="number" step="0.1" min="0" max="10" value="'+m.rating+'"><div class="err" id="eRating"></div></div>'+
     '<div class="field"><label>Ticket price (PKR) *</label><input id="mfPrice" type="number" min="0" value="'+m.price+'"><div class="err" id="ePrice"></div></div>'+
-    '<div class="field full"><label>Poster image URL (link paste karo, preview khud dikhega)</label><input id="mfPoster" value="'+esc(m.poster)+'" placeholder="https://…">'+
+    '<div class="field full"><label>Poster image URL (paste a link and the preview appears automatically)</label><input id="mfPoster" value="'+esc(m.poster)+'" placeholder="https://…">'+
       '<div style="display:flex;gap:14px;align-items:center;margin-top:10px"><div class="poster-preview" id="mfPosterPreview"></div>'+
-      '<p class="hint" style="margin:0">Poster sahi dikh raha hai to link theek hai.<br>Khali chhoro to rang-biranga title poster ban jayega.</p></div></div>'+
+      '<p class="hint" style="margin:0">If the poster looks right, the link is correct.<br>Leave it empty to use a colourful title poster instead.</p></div></div>'+
     '</div><div class="modal-actions"><button type="button" class="btn" id="mfCancel">Cancel</button>'+
     '<button type="submit" class="btn btn-violet">'+(m.id?'Save changes':'Add movie')+'</button></div></form>');
   $('mfCancel').onclick=closeModal;
   function paintPoster(){var u=$('mfPoster').value.trim(),box=$('mfPosterPreview');
-    box.innerHTML=u?'<img src="'+esc(u)+'" alt="Poster preview" onerror="this.parentNode.textContent=\'Poster load nahi hua — link check karo\'">':esc($('mfTitle').value||'No poster');}
+    box.innerHTML=u?'<img src="'+esc(u)+'" alt="Poster preview" onerror="this.parentNode.textContent=\'Poster could not load — please check the link\'">':esc($('mfTitle').value||'No poster');}
   $('mfPoster').addEventListener('input',paintPoster);
   $('mfTitle').addEventListener('input',function(){if(!$('mfPoster').value.trim())paintPoster();});
   paintPoster();
@@ -1047,8 +1047,8 @@ function showModal(s){
   var isNew=!s;
   s=s||{movieId:state.movies[0]?state.movies[0].id:'',hall:'Hall 1',date:dateOnly(0),time:'18:30',seatsTotal:140,price:1000};
   openModal('<h3>'+(isNew?'Add Showtime':'Edit Showtime')+'</h3><form id="showForm" novalidate><div class="form-grid">'+
-    '<div class="field full"><label>Movie dhundo (search)</label><input id="sfMovieSearch" placeholder="Movie ka naam likho…"></div>'+
-    '<div class="field full"><label>Movie * (list se chuno)</label><select id="sfMovie">'+
+    '<div class="field full"><label>Search movies</label><input id="sfMovieSearch" placeholder="Type a movie name…"></div>'+
+    '<div class="field full"><label>Movie * (choose from the list)</label><select id="sfMovie">'+
       state.movies.map(function(m){return '<option value="'+m.id+'"'+(m.id===s.movieId?' selected':'')+'>'+esc(m.title)+'</option>';}).join('')+
       '</select><div class="err" id="eSMovie"></div></div>'+
     '<div class="field"><label>Hall</label><select id="sfHall">'+
@@ -1192,7 +1192,7 @@ function loadCrmNotes(){
     crmRemote=true;crmLocalSave();renderCustomers();
     return true;
   }).catch(function(e){
-    /* Table abhi setup nahi — notes is browser mein local save hote rahenge. */
+    /* Notes table not set up yet — notes keep saving locally in this browser. */
     console.warn('[crm] notes load failed',e);
     crmRemote=false;renderCustomers();
     return false;
@@ -1203,18 +1203,18 @@ function saveCustomerNote(key,note,tags){
   crmNotes[key]=entry;crmLocalSave();
   var c=sbClient();
   if(!c||crmRemote===false){
-    toast('Note is browser mein save ho gaya (online save ke liye setup query chalao)','success');
+    toast('Note saved in this browser (run the setup query to save online)','success');
     renderCustomers();return Promise.resolve(false);
   }
   return Promise.resolve(c.from('customer_notes').upsert(entry)).then(function(r){
     if(r&&r.error)throw r.error;
     crmRemote=true;
-    toast('Customer note save ho gaya','success');
+    toast('Customer note saved','success');
     renderCustomers();return true;
   }).catch(function(e){
     console.warn('[crm] note save failed',e);
     crmRemote=false;
-    toast('Note is browser mein save ho gaya (online save ke liye setup query chalao)','success');
+    toast('Note saved in this browser (run the setup query to save online)','success');
     renderCustomers();return false;
   });
 }
@@ -1309,10 +1309,10 @@ function renderCustomers(){
   var avgSpend=all.length?totalSpent/all.length:0;
   var kpis=$('crmKpis');
   if(kpis)kpis.innerHTML=
-    crmKpi('Total customers',all.length,'bookings se khud bane hain')+
-    crmKpi('⭐ VIP customers',vip,'3+ bookings ya PKR 5,000+ kharcha')+
-    crmKpi('Repeat customers',repeat,'2 ya zyada bookings wale')+
-    crmKpi('Avg spend / customer',pkr(avgSpend),'har customer ka average kharcha');
+    crmKpi('Total customers',all.length,'created automatically from bookings')+
+    crmKpi('⭐ VIP customers',vip,'3+ bookings or PKR 5,000+ spent')+
+    crmKpi('Repeat customers',repeat,'customers with 2 or more bookings')+
+    crmKpi('Avg spend / customer',pkr(avgSpend),'average spend per customer');
   Array.prototype.forEach.call(document.querySelectorAll('[data-crm-filter]'),function(b){
     b.classList.toggle('active',b.getAttribute('data-crm-filter')===(ui.crmFilter||'all'));});
   var list=filteredCustomers();
@@ -1320,14 +1320,14 @@ function renderCustomers(){
   if(countEl)countEl.textContent=list.length+' customer(s)';
   if(!list.length){
     wrap.innerHTML=emptyState('👥','No customers found',
-      all.length?'Is filter/search mein koi customer nahi. Filter badal kar dekho.':
+      all.length?'No customers match this filter or search. Try changing the filter.':
       'Customers appear automatically from bookings.');
     return;
   }
   wrap.innerHTML='<div class="table-wrap"><table><thead><tr><th>Customer</th><th>Segment</th><th>Phone</th>'+
     '<th>Bookings</th><th>Total spent</th><th>Avg ticket</th><th>Last booking</th><th></th></tr></thead><tbody>'+
     list.map(function(c){
-      return '<tr class="crm-row" data-crm-key="'+encodeURIComponent(c.key)+'" title="Profile kholo">'+
+      return '<tr class="crm-row" data-crm-key="'+encodeURIComponent(c.key)+'" title="Open profile">'+
         '<td><div class="crm-person"><div class="crm-avatar'+(c.isVip?' vip':'')+'">'+esc(crmInitials(c.name))+'</div>'+
         '<div><b>'+esc(c.name)+'</b>'+(c.email?'<br><span class="muted small">'+esc(c.email)+'</span>':'')+'</div></div></td>'+
         '<td>'+crmBadges(c)+'</td><td>'+esc(c.phone||'—')+'</td><td>'+c.count+'</td>'+
@@ -1344,20 +1344,20 @@ function crmOfferMailto(c){
   var subject='EmberHall Cinema — a special offer for you, '+c.name.split(' ')[0]+'!';
   var lines;
   if(c.isInactive){
-    lines=['Assalam o Alaikum '+c.name+',','',
+    lines=['Hello '+c.name+',','',
       'We miss you at EmberHall Cinema! It has been a while since your last movie'+
       (c.favMovie?' ('+c.favMovie+')':'')+'.','',
       'As a welcome-back treat, here is 20% off your next ticket. '+
       'Just book your seats on our website and show this email at the counter.','',
       'See you at the movies!','— Team EmberHall Cinema'];
   }else if(c.isVip){
-    lines=['Assalam o Alaikum '+c.name+',','',
+    lines=['Hello '+c.name+',','',
       'Thank you for being one of our VIP guests at EmberHall Cinema!','',
       'As a VIP treat, here is a free popcorn combo with your next booking. '+
       'Book your seats on our website and show this email at the counter.','',
       'See you at the movies!','— Team EmberHall Cinema'];
   }else{
-    lines=['Assalam o Alaikum '+c.name+',','',
+    lines=['Hello '+c.name+',','',
       'New movies are now showing at EmberHall Cinema, and we would love to see you again!','',
       'Book your seats on our website — premium screens, immersive sound and nights worth remembering.','',
       'See you at the movies!','— Team EmberHall Cinema'];
@@ -1367,7 +1367,7 @@ function crmOfferMailto(c){
     '&body='+encodeURIComponent(lines.join('\n'));
 }
 function copyText(text,label){
-  function done(){toast(label+' copy ho gaya','success');}
+  function done(){toast(label+' copied','success');}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});
   }else fallback();
@@ -1375,7 +1375,7 @@ function copyText(text,label){
     var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
     document.body.appendChild(ta);ta.select();
     try{document.execCommand('copy');done();}
-    catch(e){toast('Copy nahi hua — manually copy kar lo: '+text,'error');}
+    catch(e){toast('Copy failed — please copy manually: '+text,'error');}
     ta.remove();
   }
 }
@@ -1385,7 +1385,7 @@ function closeCrmDrawer(){
 }
 function openCustomerProfile(key){
   var c=customers().filter(function(x){return x.key===key;})[0];
-  if(!c){toast('Customer nahi mila','error');return null;}
+  if(!c){toast('Customer not found','error');return null;}
   crmOpenKey=key;
   var history=c.bookings.map(function(b){
     return '<tr><td>'+(b.createdAt?fmtDate(b.createdAt):'—')+'</td><td><b>'+esc(b.movieTitle||'—')+'</b></td>'+
@@ -1404,12 +1404,12 @@ function openCustomerProfile(key){
     '<div class="crm-head"><div class="crm-avatar'+(c.isVip?' vip':'')+'">'+esc(crmInitials(c.name))+'</div>'+
     '<div><h3>'+esc(c.name)+'</h3><div class="crm-badges">'+crmBadges(c)+'</div></div></div>'+
     '<p class="muted" style="margin:6px 0 0">'+
-      (c.email?'✉️ '+esc(c.email):'✉️ Email nahi hai')+
+      (c.email?'✉️ '+esc(c.email):'✉️ No email address')+
       (c.phone?'<br>📞 '+esc(c.phone):'')+'</p>'+
     '<div class="crm-actions">'+
       (c.email?'<button class="btn btn-sm" id="crmCopyEmail" type="button">📋 Copy email</button>'+
         '<a class="btn btn-sm btn-violet" id="crmOfferBtn" href="'+esc(crmOfferMailto(c))+'">🎁 Send offer email</a>'
-        :'<span class="muted small">Email nahi hai, is liye offer email nahi bheja ja sakta.</span>')+
+        :'<span class="muted small">No email address, so an offer email cannot be sent.</span>')+
     '</div>'+
     '<div class="crm-stats">'+
       '<div class="crm-stat"><div class="label">Bookings</div><div class="value">'+c.count+'</div></div>'+
@@ -1417,18 +1417,18 @@ function openCustomerProfile(key){
       '<div class="crm-stat"><div class="label">Avg ticket</div><div class="value">'+pkr(c.avgTicket)+'</div></div>'+
       '<div class="crm-stat"><div class="label">Tickets</div><div class="value">'+c.seats+'</div></div>'+
     '</div>'+
-    '<div class="list-row"><span class="muted">Pehli booking</span><b>'+(c.first?fmtDate(c.first):'—')+'</b></div>'+
-    '<div class="list-row"><span class="muted">Aakhri booking</span><b>'+(c.last?fmtDate(c.last):'—')+
-      (c.isInactive?' <span class="badge inactive">'+c.daysSinceLast+' din pehle</span>':'')+'</b></div>'+
-    '<div class="list-row"><span class="muted">Pasandeeda movie</span><b>'+esc(c.favMovie||'—')+'</b></div>'+
-    '<div class="list-row"><span class="muted">Pasandeeda hall</span><b>'+esc(c.favHall||'—')+'</b></div>'+
+    '<div class="list-row"><span class="muted">First booking</span><b>'+(c.first?fmtDate(c.first):'—')+'</b></div>'+
+    '<div class="list-row"><span class="muted">Last booking</span><b>'+(c.last?fmtDate(c.last):'—')+
+      (c.isInactive?' <span class="badge inactive">'+c.daysSinceLast+' days ago</span>':'')+'</b></div>'+
+    '<div class="list-row"><span class="muted">Favourite movie</span><b>'+esc(c.favMovie||'—')+'</b></div>'+
+    '<div class="list-row"><span class="muted">Favourite hall</span><b>'+esc(c.favHall||'—')+'</b></div>'+
     '<h4>🏷️ Tags</h4><div class="crm-tag-toggles" id="crmTagToggles">'+tagBtns+'</div>'+
     '<h4>📝 Notes</h4>'+
-    '<textarea class="crm-note" id="crmNoteInput" rows="3" placeholder="Is customer ke baare mein kuch likho… maslan: hamesha Platinum seat leta hai">'+esc(c.note||'')+'</textarea>'+
+    '<textarea class="crm-note" id="crmNoteInput" rows="3" placeholder="Write something about this customer… for example: always books Platinum seats">'+esc(c.note||'')+'</textarea>'+
     '<div class="crm-actions"><button class="btn btn-violet" id="crmSaveNote" type="button">💾 Save note &amp; tags</button>'+
     '<span class="muted small" id="crmNoteStatus">'+
-      (crmRemote===true?'Note online save hota hai — har device par dikhega.':
-       crmRemote===false?'Note abhi sirf is browser mein save hota hai. Online save ke liye di gayi setup query chalao.':'')+
+      (crmRemote===true?'Notes are saved online and appear on every device.':
+       crmRemote===false?'Notes currently save only in this browser. Run the setup query provided to save them online.':'')+
     '</span></div>'+
     '<h4>🎟️ Booking history ('+c.count+')</h4>'+
     '<div class="table-wrap crm-history"><table><thead><tr><th>Date</th><th>Movie</th><th>Hall</th><th>Seats</th><th>Total</th><th>Status</th></tr></thead>'+
@@ -1594,19 +1594,19 @@ function renderSitePreview(){
 }
 function loadSiteSettings(){
   var c=sbClient();
-  if(!c){fillSiteForm(null);siteStatus('Offline — defaults dikh rahe hain.');return Promise.resolve(false);}
+  if(!c){fillSiteForm(null);siteStatus('Offline — showing the default settings.');return Promise.resolve(false);}
   var q=c.from('site_settings').select('*').eq('key','site');
   var p=(q.maybeSingle?q.maybeSingle():q.single());
   return Promise.resolve(p).then(function(r){
     if(r&&r.error)throw r.error;
     var v=r&&r.data?(r.data.value||r.data.settings||null):null;
-    if(v){fillSiteForm(v);siteStatus('✓ Website settings database se load ho gayi hain.');}
-    else{fillSiteForm(null);siteStatus('Abhi koi saved settings nahi — defaults hain. Badal kar Save dabao.');}
+    if(v){fillSiteForm(v);siteStatus('✓ Website settings loaded from the database.');}
+    else{fillSiteForm(null);siteStatus('No saved settings yet — these are the defaults. Make your changes and press Save.');}
     return true;
   }).catch(function(e){
     console.warn('[site_settings] load failed',e);
     fillSiteForm(null);
-    siteStatus('⚠ Website settings abhi setup nahi hui — pehle di gayi SQL query chala kar setup mukammal karo, phir yahan Save chalega.');
+    siteStatus('⚠ Website settings are not set up yet — first run the SQL query provided to complete the setup, then Save will work here.');
     return false;
   });
 }
@@ -1614,21 +1614,21 @@ function saveSiteSettings(){
   var data=readSiteForm();siteSettings=data;
   try{store.set('emberhall_site_settings',JSON.stringify(data));}catch(e){}
   var c=sbClient();
-  if(!c){toast('Offline hai — settings sirf is browser mein save hui','error');return Promise.resolve(false);}
+  if(!c){toast('You are offline — settings were saved only in this browser','error');return Promise.resolve(false);}
   siteStatus('Saving…');
   var row={key:'site',value:data,updated_at:new Date().toISOString()};
   return Promise.resolve(c.from('site_settings').upsert(row)).then(function(r){
     if(r&&r.error)throw r.error;
-    siteStatus('✓ Saved! Website refresh karo, nayi settings live dikhengi.');
-    toast('Website settings live ho gayi hain','success');
+    siteStatus('✓ Saved! Refresh the website to see the new settings live.');
+    toast('Website settings are now live','success');
     return true;
   }).catch(function(e){
     console.warn('[site_settings] save failed',e);
     var hint=/relation|does not exist|schema cache|404/i.test((e&&e.message)||'')
-      ?'Website settings setup nahi hui — pehle di gayi SQL query chalao.'
+      ?'Website settings are not set up yet — please run the SQL query provided first.'
       :((e&&e.message)||'Save failed');
     siteStatus('⚠ '+hint);
-    toast('Save nahi hua: '+hint,'error');
+    toast('Save failed: '+hint,'error');
     return false;
   });
 }
@@ -1639,7 +1639,7 @@ function wireWebsiteSection(){
     var b=$(id);if(b)b.onclick=function(){saveSiteSettings();};});
   var rb=$('wsResetBtn');
   if(rb)rb.onclick=function(){fillSiteForm(null);
-    siteStatus('Defaults bhar diye hain — website par lagane ke liye Save dabao.');};
+    siteStatus('Defaults filled in — press Save to apply them to the website.');};
 }
 
 /* ---------- render all + wiring ---------- */
