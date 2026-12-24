@@ -125,6 +125,86 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
 .sidebar.open{transform:none}.hamburger{display:block}
 .scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:39}
 .profile .who{display:none}.content{padding:16px}.topbar{padding:12px 16px}.form-grid{grid-template-columns:1fr}}
+
+/* ===== Website CMS (easy edit) ===== */
+.cms-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.cms-grid .card{margin:0}.hint{color:var(--faint);font-size:.78rem;margin-top:4px}
+.cms-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 18px}
+.switch-row{display:flex;align-items:center;gap:12px;margin:14px 0;font-weight:700}
+.switch-row input{width:22px;height:22px;accent-color:var(--gold)}
+.ws-preview{border:1px solid rgba(255,179,0,.35);border-radius:16px;overflow:hidden;background:#070510}
+.ws-prev-bar{background:linear-gradient(92deg,var(--lava),#ff7a00,var(--gold));color:#1a0e00;font-weight:800;text-align:center;padding:9px 14px;font-size:.9rem}
+.ws-prev-hero{padding:26px 22px;text-align:center;background:radial-gradient(420px 220px at 50% 0%,rgba(255,46,31,.35),transparent 70%)}
+.ws-prev-logo{font-family:"Bebas Neue";font-size:2rem;letter-spacing:.08em}.ws-prev-logo span{color:var(--gold)}
+.ws-prev-hero h4{font-family:"Bebas Neue";font-size:2.4rem;line-height:1.05;margin:14px 0 6px;font-weight:400}
+.ws-prev-hero h4 span{color:var(--gold)}
+.ws-prev-foot{border-top:1px solid var(--line);padding:16px 22px;color:var(--muted);font-size:.9rem;text-align:center}
+.poster-preview{width:120px;aspect-ratio:2/3;border-radius:12px;border:1px solid var(--line);background:linear-gradient(150deg,var(--violet),var(--lava));display:grid;place-items:center;overflow:hidden;color:#fff;font-family:"Bebas Neue";text-align:center;padding:8px}
+.poster-preview img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.chips button{background:var(--panel2);border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:5px 12px;font-weight:700;font-size:.82rem}
+@media(max-width:900px){.cms-grid{grid-template-columns:1fr}}
+
+/* ===== PREMIUM POLISH — professional admin design ===== */
+:root{--panel:rgba(20,14,42,.72);--panel2:rgba(28,20,56,.85);--line:rgba(140,120,220,.18);--r:18px}
+body{background:#05030d}
+body::before{background:
+  radial-gradient(900px 520px at 88% -12%,rgba(255,46,31,.16),transparent 62%),
+  radial-gradient(820px 560px at -14% 28%,rgba(124,58,237,.20),transparent 62%),
+  radial-gradient(640px 420px at 55% 115%,rgba(255,179,0,.08),transparent 60%),
+  linear-gradient(180deg,#070510,#05030d)}
+::selection{background:rgba(255,179,0,.35)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#2c2154;border-radius:99px;border:2px solid #05030d}
+::-webkit-scrollbar-thumb:hover{background:#45337e}::-webkit-scrollbar-track{background:transparent}
+/* sidebar */
+.sidebar{background:linear-gradient(180deg,rgba(18,12,40,.96),rgba(9,6,22,.97));border-right:1px solid var(--line);backdrop-filter:blur(16px);padding:22px 16px}
+.brand{padding:2px 10px 20px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.brand .orb{width:44px;height:44px;box-shadow:0 0 0 1px rgba(255,179,0,.35),0 0 30px rgba(255,120,0,.55)}
+.brand b{font-size:1.6rem}
+.nav-item{padding:12px 14px;border-radius:13px;font-size:.97rem;transition:all .22s ease;position:relative}
+.nav-item:hover{background:rgba(124,58,237,.13);color:#fff;transform:translateX(3px)}
+.nav-item.active{background:linear-gradient(92deg,rgba(255,46,31,.28),rgba(124,58,237,.30));border-color:rgba(255,179,0,.45);box-shadow:0 8px 24px -10px rgba(255,90,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.nav-item.active::before{content:"";position:absolute;left:-16px;top:20%;height:60%;width:3px;border-radius:99px;background:linear-gradient(180deg,var(--gold),var(--lava));box-shadow:0 0 12px rgba(255,150,0,.8)}
+.nav-item .kbd{opacity:.55}
+.side-foot{border-top:1px solid var(--line)}
+/* topbar */
+.topbar{background:rgba(7,5,16,.72);backdrop-filter:blur(18px) saturate(1.3);border-bottom:1px solid var(--line);padding:16px 28px}
+.topbar h2{font-size:2rem;background:linear-gradient(92deg,#fff,#ffd9a0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.search input{background:rgba(12,8,32,.8);border-radius:13px;padding:12px 40px 12px 16px;transition:.2s}
+.search input:focus{border-color:rgba(255,179,0,.6);box-shadow:0 0 0 4px rgba(255,179,0,.12)}
+.avatar{box-shadow:0 0 0 2px rgba(255,179,0,.5),0 6px 18px -6px rgba(255,120,0,.7)}
+/* content + cards */
+.content{padding:28px}
+.card{background:linear-gradient(165deg,rgba(30,21,62,.66),rgba(12,8,28,.92));border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:0 18px 44px -22px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.05);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.card:hover{border-color:rgba(255,179,0,.28)}
+.card-head h3{font-size:1.45rem;letter-spacing:.05em}
+.kpi{position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(92deg,var(--lava),var(--gold),var(--violet))}
+.kpi .value{font-size:2.15rem;background:linear-gradient(92deg,#fff,#ffcf87);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi:hover{transform:translateY(-3px);box-shadow:0 24px 48px -22px rgba(255,90,0,.35)}
+/* tables */
+.table-wrap{border-radius:var(--r);background:rgba(10,7,24,.72);box-shadow:0 18px 44px -24px rgba(0,0,0,.8)}
+th{background:rgba(124,58,237,.10);padding:15px 16px}
+td{padding:14px 16px;border-bottom:1px solid rgba(140,120,220,.10)}
+tbody tr{transition:background .18s}tbody tr:hover td{background:rgba(124,58,237,.09)}
+.badge{padding:4px 12px;letter-spacing:.02em}
+/* forms + buttons */
+.field label{font-size:.85rem;letter-spacing:.01em}
+.field input,.field select,.field textarea{background:rgba(10,7,26,.85);border-radius:13px;padding:13px 15px;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(255,179,0,.65);box-shadow:0 0 0 4px rgba(255,179,0,.13)}
+.toolbar input,.toolbar select{background:rgba(10,7,26,.85);border-radius:12px;padding:11px 14px}
+.btn{border-radius:13px;padding:12px 19px;transition:all .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(0,0,0,.7)}
+.btn-violet{background:linear-gradient(135deg,#8b4dff,#5b21b6);box-shadow:0 12px 28px -12px rgba(124,58,237,.75)}
+.btn-lava{background:linear-gradient(135deg,#ff4638,#b80f04);box-shadow:0 12px 28px -12px rgba(255,46,31,.7)}
+.toggle{border-radius:12px}.toggle button{padding:9px 16px}
+.movie-card{border-radius:var(--r);transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.movie-card:hover{transform:translateY(-5px);border-color:rgba(255,179,0,.4);box-shadow:0 26px 50px -24px rgba(255,90,0,.45)}
+.modal{background:linear-gradient(165deg,#201640,#0c0820);border-radius:22px;box-shadow:0 40px 90px -30px rgba(0,0,0,.9)}
+.toast{border-radius:14px;backdrop-filter:blur(10px)}
+.login-card{border-radius:26px;box-shadow:0 40px 100px -30px rgba(0,0,0,.85),0 0 90px -30px rgba(255,90,0,.5)}
+footer{border-top:1px solid var(--line)}
+@media(max-width:900px){.content{padding:18px}.topbar{padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -134,22 +214,26 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     <div class="sun"><div class="ring"></div><div class="core"></div></div>
     <h1>EMBER<span>HALL</span></h1>
     <p class="muted" style="margin:4px 0 6px">Cinema Admin Panel</p>
-    <button id="demoLoginBtn" class="btn btn-gold" type="button">Demo Login — One Click</button>
-    <div class="divider">or use password</div>
+    <p class="small muted" style="margin:0 0 18px">Admin access only. Sign in with the admin account.</p>
     <form id="loginForm" novalidate>
-      <div class="field"><label for="loginPassword">Admin password</label>
-        <div class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password (demo: 123)">
+      <div class="field"><label for="loginEmail">Admin email</label>
+        <input id="loginEmail" type="email" autocomplete="username" placeholder="admin@example.com" value="zeghamsyed1807@gmail.com"></div>
+      <div class="field"><label for="loginPassword">Password</label>
+        <div class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your account password">
         <button type="button" id="togglePw" aria-label="Show or hide password">Show</button></div>
-        <div class="err" id="loginError"></div></div>
-      <button class="btn btn-violet btn-block" type="submit" style="padding:14px">Sign In</button>
+        <div class="err" id="loginError" role="alert"></div></div>
+      <button class="btn btn-violet btn-block" id="loginSubmit" type="submit" style="padding:14px">Sign In</button>
     </form>
+    <p class="small" id="deniedWrap" style="margin-top:14px;display:none">
+      <button type="button" id="signOutCurrentBtn" class="btn btn-sm">Sign out current account</button></p>
     <p class="small" style="margin-top:14px"><a href="index.html" style="color:var(--gold);font-weight:700;text-decoration:none">← Back to Website</a></p>
-    <p class="small muted" style="margin-top:16px">Demo password: <b style="color:var(--gold)">123</b> · also works: ember123</p>
   </div>
 </div>
 <script>
-/* LOGIN FIRST: self-contained, safe storage + in-memory fallback, so preview iframes
-   that block localStorage/sessionStorage can never block sign-in. */
+/* LOGIN FIRST: self-contained safe storage (preview iframes that block
+   localStorage/sessionStorage can never break the panel). Actual admin
+   authentication happens in the gate script after the Supabase CDN loads:
+   only the admin email account (Supabase Auth) can enter. No demo password. */
 (function(){
   var mem={};
   window.__safeStore={
@@ -160,27 +244,23 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     sSet:function(k,v){mem[k]=v;try{window.sessionStorage.setItem(k,v)}catch(e){}},
     sRemove:function(k){delete mem[k];try{window.sessionStorage.removeItem(k)}catch(e){}}
   };
-  function storedPassword(){try{var raw=window.__safeStore.get('emberhall_admin_v3');if(raw){var d=JSON.parse(raw);if(d&&d.settings&&d.settings.password)return d.settings.password;}}catch(e){}return null;}
+  /* Called ONLY by the auth gate after the admin session is verified. */
   window.__emberEnter=function(){
-    window.__safeStore.sSet('emberhall_session','1');
     var lv=document.getElementById('loginView'),app=document.getElementById('appView');
     if(lv)lv.classList.add('hidden');if(app)app.classList.remove('hidden');
     if(window.__emberBoot)window.__emberBoot();
+    else{var tries=0;var iv=setInterval(function(){
+      if(window.__emberBoot){clearInterval(iv);window.__emberBoot();}
+      else if(++tries>50)clearInterval(iv);},100);}
   };
-  document.getElementById('demoLoginBtn').addEventListener('click',function(){window.__emberEnter();});
-  document.getElementById('loginForm').addEventListener('submit',function(e){
-    e.preventDefault();
-    var pw=document.getElementById('loginPassword').value.trim(),custom=storedPassword();
-    if(pw==='123'||pw==='ember123'||(custom&&pw===custom)){window.__emberEnter();}
-    else{document.getElementById('loginError').textContent='Wrong password. Demo password is 123.';}
-  });
+  window.__emberShowLogin=function(){
+    var lv=document.getElementById('loginView'),app=document.getElementById('appView');
+    if(app)app.classList.add('hidden');if(lv)lv.classList.remove('hidden');
+  };
   document.getElementById('togglePw').addEventListener('click',function(){
     var i=document.getElementById('loginPassword'),show=i.type==='password';
     i.type=show?'text':'password';this.textContent=show?'Hide':'Show';i.focus();
   });
-  if(window.__safeStore.sGet('emberhall_session')==='1'){
-    setTimeout(function(){if(document.getElementById('appView'))window.__emberEnter();},0);
-  }
 })();
 </script>
 
@@ -196,7 +276,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
       <button class="nav-item" id="logoutBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>
         Log out</button>
-      <p class="small muted" id="sbSideStatus" style="padding:8px 13px 0">Checking Supabase…</p>
+      <p class="small muted" id="sbSideStatus" style="padding:8px 13px 0">Connecting…</p>
     </div>
   </aside>
   <div class="main">
@@ -209,7 +289,6 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
         <div class="who"><b id="adminName">Zaigham Syed</b><small>Admin</small></div></div>
     </header>
     <main class="content">
-    <div class="sb-banner" id="sbBanner" role="status"><span class="dot"></span><span id="sbBannerText">Checking Supabase connection…</span><button class="btn btn-sm" id="sbRetryBtn" type="button">Retry</button></div>
 
     <section class="section active" id="sec-dashboard">
       <div class="kpis" id="kpiRow"></div>
@@ -229,6 +308,7 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
     <section class="section" id="sec-movies">
       <div class="toolbar">
         <input id="movieSearch" type="search" placeholder="Search movies…">
+        <select id="movieGenreFilter"><option value="">All genres</option></select>
         <select id="movieStatusFilter"><option value="">All statuses</option><option value="now">Now Showing</option><option value="coming">Coming Soon</option><option value="ended">Ended</option></select>
         <div class="toggle" id="movieViewToggle"><button data-view="grid" class="active">Grid</button><button data-view="table">Table</button></div>
         <span class="spacer"></span>
@@ -280,6 +360,58 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
         <div id="dailyReport"></div></div>
     </section>
 
+
+    <section class="section" id="sec-website">
+      <p class="muted" style="margin-top:0">Yahan se website ki har cheez asani se badlo — logo, hero text, footer, contact aur announcement bar. <b style="color:var(--gold)">Save</b> dabate hi ye live website par lag jayega. Neeche live preview bhi dikhta hai.</p>
+      <div class="cms-actions">
+        <button class="btn btn-violet" id="wsSaveBtn" type="button">💾 Save &amp; Publish to Website</button>
+        <button class="btn" id="wsResetBtn" type="button">Reset to defaults</button>
+        <a class="btn" href="index.html" target="_blank" rel="noopener">🌐 Open Website ↗</a>
+        <span class="muted small" id="wsStatus">Loading website settings…</span>
+      </div>
+      <div class="cms-grid">
+        <div class="card"><div class="card-head"><h3>🏷️ Logo &amp; Site Name</h3></div>
+          <div class="field"><label for="wsSiteName">Site name (browser tab title)</label><input id="wsSiteName" placeholder=""><div class="hint">Maslan: EmberHall Cinema</div></div><div class="field"><label for="wsLogoFirst">Logo — pehla hissa (white)</label><input id="wsLogoFirst" placeholder=""><div class="hint">Maslan: EMBER</div></div><div class="field"><label for="wsLogoAccent">Logo — dusra hissa (red/gold)</label><input id="wsLogoAccent" placeholder=""><div class="hint">Maslan: HALL</div></div><div class="field"><label for="wsLogoSuffix">Logo ke saath chhota text</label><input id="wsLogoSuffix" placeholder=""><div class="hint">Maslan: CINEMA — khaali chhoro to nahi dikhega</div></div><div class="field"><label for="wsLogoImageUrl">Logo image URL (optional)</label><input id="wsLogoImageUrl" placeholder="https://…"><div class="hint">Image ka link do to text logo ki jagah image dikhegi. Khaali = text logo.</div></div><div class="field"><label for="wsTagline">Tagline (intro screen par)</label><input id="wsTagline" placeholder=""><div class="hint">Maslan: FEEL THE FRAME. LIVE THE STORY.</div></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>📣 Announcement Bar</h3></div>
+          <label class="switch-row"><input type="checkbox" id="wsAnnouncementEnabled"> Announcement bar dikhao</label>
+          <div class="field"><label for="wsAnnouncementText">Announcement text</label><input id="wsAnnouncementText" placeholder=""><div class="hint">Maslan: Weekend offer — Gold seats par 20% off!</div></div><div class="field"><label for="wsAnnouncementLinkText">Button text (optional)</label><input id="wsAnnouncementLinkText" placeholder=""><div class="hint">Maslan: Book Now</div></div><div class="field"><label for="wsAnnouncementLinkUrl">Button link</label><input id="wsAnnouncementLinkUrl" placeholder=""><div class="hint">Maslan: movies.html</div></div>
+          <p class="hint">Ye bar website ke sab se upar rang-birangi patti mein dikhegi. Band karna ho to upar wala tick hata kar Save kar do.</p>
+        </div>
+      </div>
+      <div class="cms-grid">
+        <div class="card"><div class="card-head"><h3>🎬 Hero Section (pehli screen)</h3></div>
+          <div class="field"><label for="wsHeroEyebrow">Upar wali chhoti line</label><input id="wsHeroEyebrow" placeholder=""><div class="hint">Maslan: THE FUTURE OF CINEMA IS HERE</div></div><div class="field"><label for="wsHeroLine1">Heading — line 1</label><input id="wsHeroLine1" placeholder=""></div><div class="field"><label for="wsHeroLine2">Heading — line 2 (gold rang)</label><input id="wsHeroLine2" placeholder=""></div><div class="field"><label for="wsHeroLine3">Heading — line 3</label><input id="wsHeroLine3" placeholder=""></div><div class="field"><label for="wsHeroDescription">Heading ke neeche wali line</label><textarea id="wsHeroDescription" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsHeroButtonText">Button text</label><input id="wsHeroButtonText" placeholder=""><div class="hint">Maslan: BOOK TICKETS</div></div><div class="field"><label for="wsHeroButtonUrl">Button link</label><input id="wsHeroButtonUrl" placeholder=""><div class="hint">Maslan: movies.html</div></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>👁️ Live Preview</h3></div>
+          <div class="ws-preview">
+            <div class="ws-prev-bar" id="wsPrevBar"></div>
+            <div class="ws-prev-hero">
+              <div class="ws-prev-logo" id="wsPrevLogo"></div>
+              <div class="hint" id="wsPrevEyebrow" style="letter-spacing:.3em"></div>
+              <h4 id="wsPrevHero"></h4>
+              <p class="muted" id="wsPrevDesc" style="margin:0"></p>
+            </div>
+            <div class="ws-prev-foot" id="wsPrevFoot"></div>
+          </div>
+          <p class="hint">Jo tum likhoge, preview foran badal jayega. Website par lagane ke liye Save dabana zaroori hai.</p>
+        </div>
+      </div>
+      <div class="cms-grid">
+        <div class="card"><div class="card-head"><h3>🦶 Footer</h3></div>
+          <div class="field"><label for="wsFooterKicker">Footer ki chhoti heading</label><input id="wsFooterKicker" placeholder=""><div class="hint">Maslan: CINEMA, REIMAGINED</div></div><div class="field"><label for="wsFooterText">Footer text</label><textarea id="wsFooterText" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsFooterCtaHeading">Footer right heading</label><input id="wsFooterCtaHeading" placeholder=""><div class="hint">Maslan: Ready for the big screen?</div></div><div class="field"><label for="wsFooterCtaText">Footer button text</label><input id="wsFooterCtaText" placeholder=""><div class="hint">Maslan: Find your film</div></div><div class="field"><label for="wsFooterCtaUrl">Footer button link</label><input id="wsFooterCtaUrl" placeholder=""><div class="hint">Maslan: movies.html</div></div><div class="field"><label for="wsCopyright">Copyright line (sab se neeche)</label><input id="wsCopyright" placeholder=""></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>📞 Contact &amp; Social Links</h3></div>
+          <div class="field"><label for="wsContactEmail">Contact email</label><input id="wsContactEmail" placeholder="hello@example.com"></div><div class="field"><label for="wsContactPhone">Contact phone</label><input id="wsContactPhone" placeholder="03xx-xxxxxxx"></div><div class="field"><label for="wsAddress">Address</label><textarea id="wsAddress" rows="2" placeholder=""></textarea></div><div class="field"><label for="wsInstagramUrl">Instagram link</label><input id="wsInstagramUrl" placeholder="https://instagram.com/…"></div><div class="field"><label for="wsFacebookUrl">Facebook link</label><input id="wsFacebookUrl" placeholder="https://facebook.com/…"></div><div class="field"><label for="wsYoutubeUrl">YouTube link</label><input id="wsYoutubeUrl" placeholder="https://youtube.com/…"></div><div class="field"><label for="wsTiktokUrl">TikTok link</label><input id="wsTiktokUrl" placeholder="https://tiktok.com/@…"></div>
+          <p class="hint">Jo khaali chhoroge woh website par nahi dikhega.</p>
+        </div>
+      </div>
+      <div class="cms-actions">
+        <button class="btn btn-violet" id="wsSaveBtn2" type="button">💾 Save &amp; Publish to Website</button>
+        <span class="muted small">Save ke baad website refresh karo — nayi settings foran dikhengi.</span>
+      </div>
+    </section>
+
     <section class="section" id="sec-settings">
       <div class="grid2">
         <div class="card"><div class="card-head"><h3>Admin Profile</h3></div>
@@ -287,32 +419,131 @@ footer{padding:18px 24px;color:var(--faint);font-size:.82rem;border-top:1px soli
           <div class="field"><label>Cinema name</label><input id="setCinemaName"></div>
           <button class="btn btn-violet" id="saveProfileBtn">Save profile</button></div>
         <div class="card"><div class="card-head"><h3>Change Password</h3></div>
-          <div class="field"><label>New password (min 3 characters)</label><input id="setNewPassword" type="password" placeholder="New password"><div class="err" id="pwErr"></div></div>
+          <div class="field"><label>New account password (min 6 characters)</label><input id="setNewPassword" type="password" autocomplete="new-password" placeholder="New password"><div class="err" id="pwErr"></div></div>
           <button class="btn btn-violet" id="savePasswordBtn">Change password</button>
-          <p class="small muted">Demo passwords 123 / ember123 always keep working as a fallback.</p></div>
+          <p class="small muted">This changes your EmberHall account password — the same password you use to sign in on the website and this panel.</p></div>
       </div>
       <div class="grid2">
         <div class="card"><div class="card-head"><h3>Data</h3></div>
-          <p class="muted small">When Supabase is connected, movies / showtimes / bookings live in the database and appear on every device. Demo fallback data and settings are cached in this browser (key <code>emberhall_admin_v3</code>). Reset only clears the local demo cache — it does not delete Supabase rows.</p>
+          <p class="muted small">Movies, showtimes and bookings live in the online database and appear on every device. A local copy is cached in this browser for speed. Reset only clears that local cache — it does not delete anything online.</p>
           <button class="btn btn-lava" id="resetDataBtn">Reset demo data</button></div>
-        <div class="card"><div class="card-head"><h3>Supabase Database</h3></div>
-          <p class="muted small" id="sbSettingsStatus">Checking connection…</p>
-          <p class="muted small">Movies, showtimes and bookings load from Supabase tables <code>movies</code>, <code>showtimes</code>, <code>bookings</code> and every add / edit / delete is written back. If the tables are missing or empty, the panel safely falls back to local demo data. First time: run <code>supabase-setup.sql</code> in your Supabase SQL Editor.</p>
-          <div class="field"><label>Supabase project URL</label><input id="setSbUrl" placeholder="https://xxxx.supabase.co"></div>
-          <div class="field"><label>Supabase publishable key</label><input id="setSbKey" placeholder="sb_publishable_…"></div>
-          <button class="btn btn-violet" id="saveSbBtn">Save &amp; reconnect</button></div>
+
       </div>
       <div class="card"><div class="card-head"><h3>Keyboard Shortcuts</h3></div>
         <div id="shortcutList"></div></div>
     </section>
 
     </main>
-    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> Customers · <b>r</b> Reports · <b>g</b> Settings · Supabase + demo fallback</footer>
+    <footer>EmberHall Cinema Admin · Shortcuts: <b>/</b> search · <b>d</b> Dashboard · <b>m</b> Movies · <b>s</b> Showtimes · <b>b</b> Bookings · <b>c</b> Customers · <b>r</b> Reports · <b>w</b> Website · <b>g</b> Settings · Admin account only</footer>
   </div>
 </div>
 <div id="modalRoot"></div>
 <div id="toasts" aria-live="polite"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ================= ADMIN AUTH GATE (Supabase Auth) =================
+   Sirf admin email wala account panel mein aa sakta hai. Website par
+   isi email se login ho to session yahan bhi mil jata hai (same project,
+   same browser storage), is liye ADMIN button se seedha panel khulta hai.
+   Koi aur user login ho to access denied — panel data load hi nahi hota,
+   aur database RLS (secure-rls.sql) asal hifazat hai. */
+(function(){
+'use strict';
+var ADMIN_EMAIL='zeghamsyed1807@gmail.com';
+var SB_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
+var SB_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5'; /* publishable = public */
+var client=null;
+function gateClient(){
+  if(window.__sbMock)return window.__sbMock; /* test hook */
+  if(!client){
+    if(!window.supabase||!window.supabase.createClient)return null;
+    client=window.supabase.createClient(SB_URL,SB_KEY);
+  }
+  return client;
+}
+function isAdminUser(u){
+  return !!(u&&u.email&&u.email.trim().toLowerCase()===ADMIN_EMAIL);
+}
+function err(t){var e=document.getElementById('loginError');if(e)e.textContent=t||'';}
+function denied(user){
+  window.__emberShowLogin();
+  err('Access denied: '+(user&&user.email?user.email:'this account')+
+      ' is not the admin account. Sign in with the admin email to open the panel.');
+  var w=document.getElementById('deniedWrap');if(w)w.style.display='block';
+}
+var entered=false;
+function handleUser(user){
+  if(isAdminUser(user)){
+    err('');
+    if(!entered){entered=true;window.__emberEnter();}
+  }
+  else if(user){entered=false;denied(user);}
+  else{entered=false;window.__emberShowLogin();}
+}
+window.__emberAdminClient=gateClient;
+window.__emberAdminEmail=ADMIN_EMAIL;
+window.__emberIsAdminUser=isAdminUser;
+window.__emberAdminSignOut=function(){
+  entered=false;
+  var c=gateClient();
+  window.__emberShowLogin();
+  if(c&&c.auth.signOut)return c.auth.signOut();
+  return Promise.resolve();
+};
+var form=document.getElementById('loginForm');
+if(form)form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var email=(document.getElementById('loginEmail').value||'').trim().toLowerCase();
+  var pw=document.getElementById('loginPassword').value;
+  var btn=document.getElementById('loginSubmit');
+  if(!email||!pw){err('Enter the admin email and password.');return;}
+  if(email!==ADMIN_EMAIL){
+    err('Access denied: only the admin email can open this panel.');return;
+  }
+  var c=gateClient();
+  if(!c){err('Could not connect — check your internet connection and refresh.');return;}
+  err('');if(btn){btn.disabled=true;btn.textContent='Signing in…';}
+  c.auth.signInWithPassword({email:email,password:pw}).then(function(r){
+    if(btn){btn.disabled=false;btn.textContent='Sign In';}
+    if(r.error){
+      err(/invalid login/i.test(r.error.message||'')
+        ?'Incorrect email or password. If the admin account does not exist yet, create it on the website with this email first.'
+        :(r.error.message||'Sign in failed.'));
+      return;
+    }
+    document.getElementById('loginPassword').value='';
+    handleUser(r.data?r.data.user:null);
+  }).catch(function(ex){
+    if(btn){btn.disabled=false;btn.textContent='Sign In';}
+    err((ex&&ex.message)||'Sign in failed.');
+  });
+});
+var so=document.getElementById('signOutCurrentBtn');
+if(so)so.addEventListener('click',function(){
+  window.__emberAdminSignOut().then(function(){
+    var w=document.getElementById('deniedWrap');if(w)w.style.display='none';
+    err('Signed out. Now sign in with the admin email.');
+  });
+});
+/* Existing session check (e.g. admin already logged in on the website) */
+var c0=gateClient();
+if(c0&&c0.auth.getSession){
+  c0.auth.getSession().then(function(r){
+    handleUser(r.data&&r.data.session?r.data.session.user:null);
+  }).catch(function(e){
+    /* Sirf auth fail par login dikhao; panel boot ki ghalti par nahi. */
+    if(!entered){window.__emberShowLogin();
+      err('Could not check your session — refresh and sign in again.');}
+    else if(window.console)console.warn('[admin gate]',e);
+  });
+  if(c0.auth.onAuthStateChange)c0.auth.onAuthStateChange(function(_e,session){
+    handleUser(session?session.user:null);
+  });
+}else{
+  err('Could not connect — check your internet connection and refresh.');
+}
+})();
+</script>
 <script>
 /* ================= EmberHall Admin — main app =================
    Supabase is the source of truth when its tables exist and have movies;
@@ -395,12 +626,17 @@ var SB_DEFAULT_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
 var SB_DEFAULT_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5';
 var sb=null,sbMode='checking'; /* checking | connected | demo */
 function sbConfig(){
-  return {url:(state.settings.sbUrl||'').trim()||SB_DEFAULT_URL,
-          key:(state.settings.sbKey||'').trim()||SB_DEFAULT_KEY};
+  /* Connection is fixed internally — no settings UI for it. */
+  return {url:SB_DEFAULT_URL,key:SB_DEFAULT_KEY};
 }
 function sbClient(){
   var c=sbConfig();
   if(window.__sbMock)return window.__sbMock; /* test hook */
+  /* Authenticated admin session wala client hi CRUD ke liye use karo,
+     taaki secure RLS admin ko pehchane (JWT mein admin email hota hai). */
+  if(window.__emberAdminClient&&c.url===SB_DEFAULT_URL&&c.key===SB_DEFAULT_KEY){
+    var gc=window.__emberAdminClient();if(gc)return gc;
+  }
   if(!window.supabase||!window.supabase.createClient)return null;
   if(!sb||sb.__url!==c.url||sb.__key!==c.key){
     try{sb=window.supabase.createClient(c.url,c.key);sb.__url=c.url;sb.__key=c.key;}
@@ -410,13 +646,10 @@ function sbClient(){
 }
 function setSbStatus(mode,msg){
   sbMode=mode;
-  var banner=$('sbBanner'),text=$('sbBannerText'),side=$('sbSideStatus'),set=$('sbSettingsStatus');
-  if(banner)banner.classList.toggle('connected',mode==='connected');
-  if(text)text.textContent=msg;
-  if(side)side.textContent=mode==='connected'?'Supabase connected':'Demo mode · localStorage';
-  if(set)set.innerHTML=mode==='connected'
-    ?'<b style="color:var(--green)">● Supabase connected</b> — changes save to the database.'
-    :'<b style="color:var(--gold)">● Demo mode</b> — '+esc(msg);
+  var side=$('sbSideStatus');
+  if(side)side.innerHTML=mode==='connected'
+    ?'<span style="color:var(--green)">●</span> Online · changes save live'
+    :(mode==='checking'?'Connecting…':'<span style="color:var(--gold)">●</span> Offline mode');
 }
 function movieToDb(m){return{id:m.id,title:m.title,genre:m.genre,duration:m.duration,
   rating:m.rating,poster:m.poster||'',status:m.status,price:m.price};}
@@ -443,9 +676,9 @@ function sbWrite(promise,label){
   if(sbMode!=='connected'||!promise)return;
   Promise.resolve(promise).then(function(res){
     if(res&&res.error){console.warn('[Supabase]',label,res.error);
-      toast('Supabase save failed ('+label+'): '+(res.error.message||'check RLS policies'),'error');}
+      toast('Save failed ('+label+'): '+(res.error.message||'please try again'),'error');}
   }).catch(function(e){console.warn('[Supabase]',label,e);
-    toast('Supabase save failed ('+label+')','error');});
+    toast('Save failed ('+label+')','error');});
 }
 function sbUpsert(table,row,label){var c=sbClient();if(c)sbWrite(c.from(table).upsert(row),label);}
 function sbDelete(table,id,label){var c=sbClient();if(c)sbWrite(c.from(table).delete().eq('id',id),label);}
@@ -454,8 +687,8 @@ function sbPushShow(s){sbUpsert('showtimes',showToDb(s),'showtime');}
 function sbPushBooking(b){sbUpsert('bookings',bookingToDb(b),'booking');}
 function sbLoad(){
   var c=sbClient();
-  if(!c){setSbStatus('demo','Demo mode — Supabase library could not load (offline?). Showing local demo data.');return Promise.resolve(false);}
-  setSbStatus('checking','Checking Supabase connection…');
+  if(!c){setSbStatus('demo','Offline — showing local data.');return Promise.resolve(false);}
+  setSbStatus('checking','Connecting…');
   return Promise.all([
     c.from('movies').select('*').order('title'),
     c.from('showtimes').select('*').order('show_date'),
@@ -465,22 +698,22 @@ function sbLoad(){
     if(err)throw err.error;
     var movies=(res[0].data||[]).map(movieFromDb);
     if(!movies.length){
-      setSbStatus('demo','Demo mode — Supabase tables are empty. Run supabase-setup.sql in the SQL Editor, then press Retry.');
+      setSbStatus('demo','No movies in the database yet.');
       return false;
     }
     state.movies=movies;
     state.showtimes=(res[1].data||[]).map(showFromDb);
     state.bookings=(res[2].data||[]).map(bookingFromDb);
     ui.selected={};ui.bookingPage=1;
-    setSbStatus('connected','Supabase connected — '+movies.length+' movies loaded from the database. Changes save online.');
+    setSbStatus('connected','Online');
     save();renderAll();
     return true;
   }).catch(function(e){
     console.warn('[Supabase] load failed',e);
     var hint=/relation|does not exist|schema cache|404/i.test((e&&e.message)||'')
-      ?'Tables not found yet — run supabase-setup.sql in the Supabase SQL Editor, then press Retry.'
-      :'Could not reach Supabase ('+((e&&e.message)||'network error')+').';
-    setSbStatus('demo','Demo mode — '+hint+' Showing local demo data.');
+      ?'Database tables not found yet.'
+      :'Could not reach the database ('+((e&&e.message)||'network error')+').';
+    setSbStatus('demo',hint);
     return false;
   });
 }
@@ -516,9 +749,10 @@ var ICONS={
  bookings:'<path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4z"/><path d="M13 6v2M13 11v2M13 16v2"/>',
  customers:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.2a3.5 3.5 0 0 1 0 5.9M17.8 15.3c2 .7 3.3 2.2 3.8 4.7"/>',
  reports:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ website:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
  settings:'<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2-1.2L14.2 3h-4l-.4 2.7a7 7 0 0 0-2 1.2l-2.3-1-2 3.4 2 1.5A7 7 0 0 0 5 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2 1.2l.4 2.7h4l.4-2.7a7 7 0 0 0 2-1.2l2.3 1 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/>'};
 var NAV=[['dashboard','Dashboard','d'],['movies','Movies','m'],['showtimes','Showtimes','s'],
- ['bookings','Bookings','b'],['customers','Customers','c'],['reports','Revenue / Reports','r'],['settings','Settings','g']];
+ ['bookings','Bookings','b'],['customers','Customers','c'],['reports','Revenue / Reports','r'],['website','Website','w'],['settings','Settings','g']];
 function buildNav(){
   $('mainNav').innerHTML=NAV.map(function(n){
     return '<button class="nav-item'+(ui.section===n[0]?' active':'')+'" data-nav="'+n[0]+'">'+
@@ -625,13 +859,22 @@ function drawChart(){
 /* ---------- movies ---------- */
 function filteredMovies(){
   var q=($('movieSearch').value||'').toLowerCase(),st=$('movieStatusFilter').value;
+  var gfEl=$('movieGenreFilter'),gf=gfEl?gfEl.value:'';
   var g=($('globalSearch').value||'').toLowerCase();
   return state.movies.filter(function(m){
     return (!q||m.title.toLowerCase().indexOf(q)>-1||m.genre.toLowerCase().indexOf(q)>-1)&&
-           (!st||m.status===st)&&(!g||ui.section!=='movies'||m.title.toLowerCase().indexOf(g)>-1);
+           (!st||m.status===st)&&(!gf||m.genre.toLowerCase().indexOf(gf.toLowerCase())>-1)&&(!g||ui.section!=='movies'||m.title.toLowerCase().indexOf(g)>-1);
   });
 }
 function renderMovies(){
+  var gfEl=$('movieGenreFilter');
+  if(gfEl){var cur=gfEl.value,genres=[];
+    state.movies.forEach(function(m){String(m.genre||'').split('/').forEach(function(g){
+      g=g.trim();if(g&&genres.indexOf(g)===-1)genres.push(g);});});
+    genres.sort();
+    var html='<option value="">All genres</option>'+genres.map(function(g){
+      return '<option'+(g===cur?' selected':'')+'>'+esc(g)+'</option>';}).join('');
+    if(gfEl.innerHTML!==html)gfEl.innerHTML=html;}
   var list=filteredMovies();
   var selCount=Object.keys(ui.selected).filter(function(k){return ui.selected[k];}).length;
   $('bulkBar').classList.toggle('hidden',selCount===0);
@@ -673,16 +916,25 @@ function movieModal(m){
   m=m||{title:'',genre:'',duration:120,rating:7.5,poster:'',status:'coming',price:900};
   openModal('<h3>'+(m.id?'Edit Movie':'Add Movie')+'</h3><form id="movieForm" novalidate><div class="form-grid">'+
     '<div class="field full"><label>Title *</label><input id="mfTitle" value="'+esc(m.title)+'"><div class="err" id="eTitle"></div></div>'+
-    '<div class="field"><label>Genre *</label><input id="mfGenre" value="'+esc(m.genre)+'" placeholder="Action / Drama"><div class="err" id="eGenre"></div></div>'+
+    '<div class="field"><label>Genre * (list se chuno ya khud likho)</label><input id="mfGenre" list="genreList" value="'+esc(m.genre)+'" placeholder="Action / Drama"><datalist id="genreList">'+
+      ['Action','Adventure','Animation','Comedy','Crime','Drama','Family','Fantasy','History','Horror','Romance','Sci-Fi','Thriller'].map(function(g){return '<option value="'+g+'">';}).join('')+
+      '</datalist><div class="err" id="eGenre"></div></div>'+
     '<div class="field"><label>Status</label><select id="mfStatus">'+
       ['now','coming','ended'].map(function(s){return '<option value="'+s+'"'+(m.status===s?' selected':'')+'>'+({now:'Now Showing',coming:'Coming Soon',ended:'Ended'}[s])+'</option>';}).join('')+'</select></div>'+
     '<div class="field"><label>Duration (minutes) *</label><input id="mfDuration" type="number" min="30" max="400" value="'+m.duration+'"><div class="err" id="eDuration"></div></div>'+
     '<div class="field"><label>Rating (0–10) *</label><input id="mfRating" type="number" step="0.1" min="0" max="10" value="'+m.rating+'"><div class="err" id="eRating"></div></div>'+
     '<div class="field"><label>Ticket price (PKR) *</label><input id="mfPrice" type="number" min="0" value="'+m.price+'"><div class="err" id="ePrice"></div></div>'+
-    '<div class="field"><label>Poster image URL</label><input id="mfPoster" value="'+esc(m.poster)+'" placeholder="https://…"></div>'+
+    '<div class="field full"><label>Poster image URL (link paste karo, preview khud dikhega)</label><input id="mfPoster" value="'+esc(m.poster)+'" placeholder="https://…">'+
+      '<div style="display:flex;gap:14px;align-items:center;margin-top:10px"><div class="poster-preview" id="mfPosterPreview"></div>'+
+      '<p class="hint" style="margin:0">Poster sahi dikh raha hai to link theek hai.<br>Khali chhoro to rang-biranga title poster ban jayega.</p></div></div>'+
     '</div><div class="modal-actions"><button type="button" class="btn" id="mfCancel">Cancel</button>'+
     '<button type="submit" class="btn btn-violet">'+(m.id?'Save changes':'Add movie')+'</button></div></form>');
   $('mfCancel').onclick=closeModal;
+  function paintPoster(){var u=$('mfPoster').value.trim(),box=$('mfPosterPreview');
+    box.innerHTML=u?'<img src="'+esc(u)+'" alt="Poster preview" onerror="this.parentNode.textContent=\'Poster load nahi hua — link check karo\'">':esc($('mfTitle').value||'No poster');}
+  $('mfPoster').addEventListener('input',paintPoster);
+  $('mfTitle').addEventListener('input',function(){if(!$('mfPoster').value.trim())paintPoster();});
+  paintPoster();
   $('movieForm').onsubmit=function(e){
     e.preventDefault();
     var title=$('mfTitle').value.trim(),genre=$('mfGenre').value.trim(),
@@ -735,18 +987,37 @@ function showModal(s){
   var isNew=!s;
   s=s||{movieId:state.movies[0]?state.movies[0].id:'',hall:'Hall 1',date:dateOnly(0),time:'18:30',seatsTotal:140,price:1000};
   openModal('<h3>'+(isNew?'Add Showtime':'Edit Showtime')+'</h3><form id="showForm" novalidate><div class="form-grid">'+
-    '<div class="field full"><label>Movie *</label><select id="sfMovie">'+
+    '<div class="field full"><label>Movie dhundo (search)</label><input id="sfMovieSearch" placeholder="Movie ka naam likho…"></div>'+
+    '<div class="field full"><label>Movie * (list se chuno)</label><select id="sfMovie">'+
       state.movies.map(function(m){return '<option value="'+m.id+'"'+(m.id===s.movieId?' selected':'')+'>'+esc(m.title)+'</option>';}).join('')+
       '</select><div class="err" id="eSMovie"></div></div>'+
     '<div class="field"><label>Hall</label><select id="sfHall">'+
       ['Hall 1','Hall 2','Hall 3','IMAX'].map(function(h){return '<option'+(h===s.hall?' selected':'')+'>'+h+'</option>';}).join('')+'</select></div>'+
     '<div class="field"><label>Date *</label><input id="sfDate" type="date" value="'+esc(s.date)+'"><div class="err" id="eSDate"></div></div>'+
-    '<div class="field"><label>Time *</label><input id="sfTime" type="time" value="'+esc(s.time)+'"><div class="err" id="eSTime"></div></div>'+
+    '<div class="field"><label>Time *</label><input id="sfTime" type="time" value="'+esc(s.time)+'">'+
+      '<div class="chips">'+['12:30','15:45','18:30','21:15','23:45'].map(function(t){
+        return '<button type="button" data-time-chip="'+t+'">'+t+'</button>';}).join('')+'</div>'+
+      '<div class="err" id="eSTime"></div></div>'+
     '<div class="field"><label>Total seats *</label><input id="sfSeats" type="number" min="1" max="1000" value="'+s.seatsTotal+'"><div class="err" id="eSSeats"></div></div>'+
     '<div class="field"><label>Price (PKR) *</label><input id="sfPrice" type="number" min="0" value="'+s.price+'"><div class="err" id="eSPrice"></div></div>'+
     '</div><div class="modal-actions"><button type="button" class="btn" id="sfCancel">Cancel</button>'+
     '<button type="submit" class="btn btn-violet">'+(isNew?'Add showtime':'Save changes')+'</button></div></form>');
   $('sfCancel').onclick=closeModal;
+  var sfAllMovies=state.movies.slice();
+  $('sfMovieSearch').addEventListener('input',function(){
+    var q=this.value.toLowerCase(),sel=$('sfMovie'),keep=sel.value;
+    var list=sfAllMovies.filter(function(m){return !q||m.title.toLowerCase().indexOf(q)>-1;});
+    sel.innerHTML=list.map(function(m){return '<option value="'+m.id+'">'+esc(m.title)+'</option>';}).join('');
+    if(list.some(function(m){return m.id===keep;}))sel.value=keep;
+    syncShowDefaults();});
+  function syncShowDefaults(){
+    var mv=state.movies.filter(function(m){return m.id===$('sfMovie').value;})[0];
+    if(mv&&mv.price)$('sfPrice').value=mv.price+($('sfHall').value==='IMAX'?500:0);
+    $('sfSeats').value=$('sfHall').value==='IMAX'?220:140;}
+  $('sfMovie').addEventListener('change',syncShowDefaults);
+  $('sfHall').addEventListener('change',syncShowDefaults);
+  Array.prototype.forEach.call(document.querySelectorAll('[data-time-chip]'),function(b){
+    b.onclick=function(){$('sfTime').value=b.getAttribute('data-time-chip');};});
   $('showForm').onsubmit=function(e){
     e.preventDefault();
     var movie=state.movies.filter(function(m){return m.id===$('sfMovie').value;})[0];
@@ -914,15 +1185,123 @@ function exportReportCSV(){
 function renderSettings(){
   $('setAdminName').value=state.settings.adminName||'';
   $('setCinemaName').value=state.settings.cinemaName||'';
-  $('setSbUrl').value=state.settings.sbUrl||SB_DEFAULT_URL;
-  $('setSbKey').value=state.settings.sbKey||SB_DEFAULT_KEY;
   $('adminName').textContent=state.settings.adminName||'Admin';
   $('adminAvatar').textContent=(state.settings.adminName||'A').split(' ')
     .map(function(w){return w[0];}).slice(0,2).join('').toUpperCase();
   var shortcuts=[['/','Focus global search'],['d','Dashboard'],['m','Movies'],['s','Showtimes'],
-    ['b','Bookings'],['c','Customers'],['r','Revenue / Reports'],['g','Settings'],['Esc','Close dialog / menu']];
+    ['b','Bookings'],['c','Customers'],['r','Revenue / Reports'],['w','Website'],['g','Settings'],['Esc','Close dialog / menu']];
   $('shortcutList').innerHTML=shortcuts.map(function(s){
     return '<div class="list-row"><span><b style="color:var(--gold)">'+s[0]+'</b></span><span class="muted">'+s[1]+'</span></div>';}).join('');
+}
+
+
+/* ---------- Website CMS: site_settings (logo / hero / footer / announcement) ---------- */
+var SITE_DEFAULTS={
+  siteName:'EmberHall Cinema',logoFirst:'EMBER',logoAccent:'HALL',logoSuffix:'CINEMA',
+  logoImageUrl:'',tagline:'FEEL THE FRAME. LIVE THE STORY.',
+  announcementEnabled:false,announcementText:'',announcementLinkText:'',announcementLinkUrl:'movies.html',
+  heroEyebrow:'THE FUTURE OF CINEMA IS HERE',heroLine1:'FEEL THE',heroLine2:'FRAME.',heroLine3:'LIVE THE STORY.',
+  heroDescription:'Big-screen stories. A universe of cinematic fire.',
+  heroButtonText:'BOOK TICKETS',heroButtonUrl:'movies.html',
+  footerKicker:'CINEMA, REIMAGINED',
+  footerText:'Big-screen stories, immersive sound, and nights worth remembering.',
+  footerCtaHeading:'Ready for the big screen?',footerCtaText:'Find your film',footerCtaUrl:'movies.html',
+  copyright:'© 2026 EMBERHALL CINEMA. ALL RIGHTS RESERVED.',
+  contactEmail:'',contactPhone:'',address:'',
+  instagramUrl:'',facebookUrl:'',youtubeUrl:'',tiktokUrl:''
+};
+var SITE_FIELDS={wsSiteName:'siteName',wsLogoFirst:'logoFirst',wsLogoAccent:'logoAccent',
+  wsLogoSuffix:'logoSuffix',wsLogoImageUrl:'logoImageUrl',wsTagline:'tagline',
+  wsAnnouncementText:'announcementText',wsAnnouncementLinkText:'announcementLinkText',
+  wsAnnouncementLinkUrl:'announcementLinkUrl',wsHeroEyebrow:'heroEyebrow',
+  wsHeroLine1:'heroLine1',wsHeroLine2:'heroLine2',wsHeroLine3:'heroLine3',
+  wsHeroDescription:'heroDescription',wsHeroButtonText:'heroButtonText',wsHeroButtonUrl:'heroButtonUrl',
+  wsFooterKicker:'footerKicker',wsFooterText:'footerText',wsFooterCtaHeading:'footerCtaHeading',
+  wsFooterCtaText:'footerCtaText',wsFooterCtaUrl:'footerCtaUrl',wsCopyright:'copyright',
+  wsContactEmail:'contactEmail',wsContactPhone:'contactPhone',wsAddress:'address',
+  wsInstagramUrl:'instagramUrl',wsFacebookUrl:'facebookUrl',wsYoutubeUrl:'youtubeUrl',wsTiktokUrl:'tiktokUrl'};
+var siteSettings=Object.assign({},SITE_DEFAULTS);
+function siteStatus(msg){var e=$('wsStatus');if(e)e.textContent=msg;}
+function fillSiteForm(s){
+  siteSettings=Object.assign({},SITE_DEFAULTS,s||{});
+  Object.keys(SITE_FIELDS).forEach(function(id){
+    var el=$(id);if(el)el.value=siteSettings[SITE_FIELDS[id]]||'';});
+  var t=$('wsAnnouncementEnabled');if(t)t.checked=!!siteSettings.announcementEnabled;
+  renderSitePreview();
+}
+function readSiteForm(){
+  var out=Object.assign({},siteSettings);
+  Object.keys(SITE_FIELDS).forEach(function(id){
+    var el=$(id);if(el)out[SITE_FIELDS[id]]=el.value.trim();});
+  var t=$('wsAnnouncementEnabled');out.announcementEnabled=!!(t&&t.checked);
+  return out;
+}
+function renderSitePreview(){
+  var s=readSiteForm();
+  var bar=$('wsPrevBar');
+  if(bar){bar.style.display=(s.announcementEnabled&&s.announcementText)?'block':'none';
+    bar.textContent=s.announcementText+(s.announcementLinkText?'  ·  '+s.announcementLinkText+' ↗':'');}
+  var logo=$('wsPrevLogo');
+  if(logo)logo.innerHTML=s.logoImageUrl
+    ?'<img src="'+esc(s.logoImageUrl)+'" alt="logo" style="max-height:52px;max-width:220px" onerror="this.remove()">'
+    :esc(s.logoFirst)+'<span>'+esc(s.logoAccent)+'</span>'+(s.logoSuffix?' <small style="font-size:.85rem;color:var(--gold)">'+esc(s.logoSuffix)+'</small>':'');
+  var eb=$('wsPrevEyebrow');if(eb)eb.textContent=s.heroEyebrow;
+  var hero=$('wsPrevHero');
+  if(hero)hero.innerHTML=esc(s.heroLine1)+'<br><span>'+esc(s.heroLine2)+'</span><br>'+esc(s.heroLine3);
+  var desc=$('wsPrevDesc');if(desc)desc.textContent=s.heroDescription;
+  var foot=$('wsPrevFoot');
+  if(foot)foot.innerHTML='<b style="color:var(--gold)">'+esc(s.footerKicker)+'</b><br>'+esc(s.footerText)+
+    (s.contactEmail||s.contactPhone?'<br>'+esc([s.contactEmail,s.contactPhone].filter(Boolean).join(' · ')):'')+
+    '<br><span class="hint">'+esc(s.copyright)+'</span>';
+}
+function loadSiteSettings(){
+  var c=sbClient();
+  if(!c){fillSiteForm(null);siteStatus('Offline — defaults dikh rahe hain.');return Promise.resolve(false);}
+  var q=c.from('site_settings').select('*').eq('key','site');
+  var p=(q.maybeSingle?q.maybeSingle():q.single());
+  return Promise.resolve(p).then(function(r){
+    if(r&&r.error)throw r.error;
+    var v=r&&r.data?(r.data.value||r.data.settings||null):null;
+    if(v){fillSiteForm(v);siteStatus('✓ Website settings database se load ho gayi hain.');}
+    else{fillSiteForm(null);siteStatus('Abhi koi saved settings nahi — defaults hain. Badal kar Save dabao.');}
+    return true;
+  }).catch(function(e){
+    console.warn('[site_settings] load failed',e);
+    fillSiteForm(null);
+    siteStatus('⚠ Website settings abhi setup nahi hui — pehle di gayi SQL query chala kar setup mukammal karo, phir yahan Save chalega.');
+    return false;
+  });
+}
+function saveSiteSettings(){
+  var data=readSiteForm();siteSettings=data;
+  try{store.set('emberhall_site_settings',JSON.stringify(data));}catch(e){}
+  var c=sbClient();
+  if(!c){toast('Offline hai — settings sirf is browser mein save hui','error');return Promise.resolve(false);}
+  siteStatus('Saving…');
+  var row={key:'site',value:data,updated_at:new Date().toISOString()};
+  return Promise.resolve(c.from('site_settings').upsert(row)).then(function(r){
+    if(r&&r.error)throw r.error;
+    siteStatus('✓ Saved! Website refresh karo, nayi settings live dikhengi.');
+    toast('Website settings live ho gayi hain','success');
+    return true;
+  }).catch(function(e){
+    console.warn('[site_settings] save failed',e);
+    var hint=/relation|does not exist|schema cache|404/i.test((e&&e.message)||'')
+      ?'Website settings setup nahi hui — pehle di gayi SQL query chalao.'
+      :((e&&e.message)||'Save failed');
+    siteStatus('⚠ '+hint);
+    toast('Save nahi hua: '+hint,'error');
+    return false;
+  });
+}
+function wireWebsiteSection(){
+  Object.keys(SITE_FIELDS).concat(['wsAnnouncementEnabled']).forEach(function(id){
+    var el=$(id);if(el)el.addEventListener('input',renderSitePreview);});
+  ['wsSaveBtn','wsSaveBtn2'].forEach(function(id){
+    var b=$(id);if(b)b.onclick=function(){saveSiteSettings();};});
+  var rb=$('wsResetBtn');
+  if(rb)rb.onclick=function(){fillSiteForm(null);
+    siteStatus('Defaults bhar diye hain — website par lagane ke liye Save dabao.');};
 }
 
 /* ---------- render all + wiring ---------- */
@@ -939,18 +1318,19 @@ var booted=false;
 window.__emberBoot=function(){
   if(booted){renderAll();return;}
   booted=true;
-  buildNav();renderAll();sbLoad();
-  $('sbRetryBtn').onclick=function(){sbLoad();};
+  buildNav();renderAll();sbLoad();wireWebsiteSection();loadSiteSettings();
+  var _rb=$('sbRetryBtn');if(_rb)_rb.onclick=function(){sbLoad();loadSiteSettings();};
   $('hamburger').onclick=function(){$('sidebar').classList.add('open');$('scrim').classList.remove('hidden');};
   $('scrim').onclick=closeSidebar;
   $('logoutBtn').onclick=function(){
     store.sRemove('emberhall_session');
-    $('appView').classList.add('hidden');$('loginView').classList.remove('hidden');
+    if(window.__emberAdminSignOut)window.__emberAdminSignOut();
+    else{$('appView').classList.add('hidden');$('loginView').classList.remove('hidden');}
     toast('Logged out');};
   Array.prototype.forEach.call(document.querySelectorAll('[data-goto]'),function(b){
     b.onclick=function(){navigate(b.getAttribute('data-goto'));};});
   $('globalSearch').addEventListener('input',function(){
-    if(ui.section==='dashboard'||ui.section==='reports'||ui.section==='settings')navigate('movies');
+    if(ui.section==='dashboard'||ui.section==='reports'||ui.section==='settings'||ui.section==='website')navigate('movies');
     else renderAll();});
   Array.prototype.forEach.call($('chartToggle').querySelectorAll('button'),function(b){
     b.onclick=function(){ui.chartDays=parseInt(b.getAttribute('data-days'),10);
@@ -959,7 +1339,7 @@ window.__emberBoot=function(){
       drawChart();};});
   ['movieSearch','showSearch','bookingSearch','customerSearch'].forEach(function(id){
     $(id).addEventListener('input',function(){ui.bookingPage=1;renderAll();});});
-  ['movieStatusFilter','showHallFilter','bookingStatusFilter'].forEach(function(id){
+  ['movieStatusFilter','movieGenreFilter','showHallFilter','bookingStatusFilter'].forEach(function(id){
     $(id).addEventListener('change',function(){ui.bookingPage=1;renderAll();});});
   Array.prototype.forEach.call($('movieViewToggle').querySelectorAll('button'),function(b){
     b.onclick=function(){ui.movieView=b.getAttribute('data-view');
@@ -984,20 +1364,22 @@ window.__emberBoot=function(){
     state.settings.cinemaName=$('setCinemaName').value.trim();
     save();renderSettings();toast('Profile saved','success');};
   $('savePasswordBtn').onclick=function(){
-    var pw=$('setNewPassword').value.trim();
-    if(pw.length<3){$('pwErr').textContent='Password must be at least 3 characters.';return;}
-    $('pwErr').textContent='';state.settings.password=pw;$('setNewPassword').value='';
-    save();toast('Password changed. Demo 123 still works as fallback.','success');};
-  $('saveSbBtn').onclick=function(){
-    state.settings.sbUrl=$('setSbUrl').value.trim();
-    state.settings.sbKey=$('setSbKey').value.trim();
-    sb=null;save();toast('Supabase settings saved — reconnecting…','success');sbLoad();};
+    var pw=$('setNewPassword').value;
+    if(pw.length<6){$('pwErr').textContent='Password must be at least 6 characters.';return;}
+    var c=window.__emberAdminClient?window.__emberAdminClient():sbClient();
+    if(!c||!c.auth.updateUser){$('pwErr').textContent='Not signed in — sign in again, then change the password.';return;}
+    $('pwErr').textContent='';
+    c.auth.updateUser({password:pw}).then(function(r){
+      if(r.error){$('pwErr').textContent=r.error.message||'Password change failed.';return;}
+      state.settings.password='';$('setNewPassword').value='';save();
+      toast('Account password changed','success');
+    }).catch(function(e){$('pwErr').textContent=(e&&e.message)||'Password change failed.';});};
   $('resetDataBtn').onclick=function(){
     confirmModal('Reset demo data?','All movies, bookings, showtimes and settings go back to the original demo data.',function(){
       var keepSb={sbUrl:state.settings.sbUrl,sbKey:state.settings.sbKey};
       state=seed();state.settings.sbUrl=keepSb.sbUrl;state.settings.sbKey=keepSb.sbKey;
       ui.selected={};ui.bookingPage=1;save();renderAll();sbLoad();
-      toast('Local demo cache reset (Supabase rows untouched)','success');});};
+      toast('Local cache reset (online data untouched)','success');});};
   window.addEventListener('resize',function(){if(ui.section==='dashboard')drawChart();});
   document.addEventListener('keydown',function(e){
     var tag=(e.target&&e.target.tagName)||'';
@@ -1006,7 +1388,7 @@ window.__emberBoot=function(){
     if(typing||e.metaKey||e.ctrlKey||e.altKey)return;
     if($('appView').classList.contains('hidden'))return;
     if(e.key==='/'){e.preventDefault();$('globalSearch').focus();return;}
-    var map={d:'dashboard',m:'movies',s:'showtimes',b:'bookings',c:'customers',r:'reports',g:'settings'};
+    var map={d:'dashboard',m:'movies',s:'showtimes',b:'bookings',c:'customers',r:'reports',w:'website',g:'settings'};
     if(map[e.key])navigate(map[e.key]);
   });
   toast('Welcome back, '+(state.settings.adminName||'Admin'),'success');
@@ -1014,7 +1396,7 @@ window.__emberBoot=function(){
 /* test hooks */
 window.__ember={getState:function(){return state;},navigate:navigate,
   exportBookingsCSV:exportBookingsCSV,renderAll:renderAll,
-  sbLoad:sbLoad,getSbMode:function(){return sbMode;},customers:customers,bookingFromDb:bookingFromDb,renderCustomers:renderCustomers};
+  sbLoad:sbLoad,getSbMode:function(){return sbMode;},loadSiteSettings:loadSiteSettings,saveSiteSettings:saveSiteSettings,getSiteSettings:function(){return readSiteForm();},fillSiteForm:fillSiteForm,customers:customers,bookingFromDb:bookingFromDb,renderCustomers:renderCustomers};
 })();
 </script>
 </body>

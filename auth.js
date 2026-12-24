@@ -8,19 +8,13 @@
 var SB_URL='https://lwyitqezkncvyvdkpkjx.supabase.co';
 var SB_KEY='sb_publishable_jdXk8VFWbm-IuBf2_-2Tqg_HWuMMDm5'; /* publishable = public */
 /* ============================================================
-   ADMIN BUTTON — navbar mein "ADMIN" button sirf admin login
-   par dikhta hai; click karne se admin.html (admin panel)
-   khul jata hai. Aam user ko ye button nahi dikhta.
-
-   >>> Apni exact admin email yahan likho, maslan:
-   >>> var ADMIN_EMAILS = ['tumhari@email.com'];
-   Jab tak email nahi likhi, jis account ke name mein
-   "zaigham" hoga (Zaigham Shah / Zaigham Syed) usi ko
-   admin mana jayega.
+   ADMIN BUTTON — navbar mein "ADMIN" button SIRF admin email
+   se login karne par dikhta hai; click karne se admin.html
+   (admin panel) khul jata hai. Koi aur user login kare to
+   button bilkul nahi dikhta. Name-based rule khatam hai —
+   sirf ye exact email hi admin hai.
    ============================================================ */
-var ADMIN_EMAILS = [
-  /* 'your-admin-email@example.com' */
-];
+var ADMIN_EMAILS = ['zeghamsyed1807@gmail.com'];
 var client=null, currentUser=null, listeners=[];
 
 function sb(){
@@ -49,13 +43,11 @@ function isAuthTrigger(el){
 function isAdmin(u){
   if(!u) return false;
   var email=(u.email||'').trim().toLowerCase();
+  if(!email) return false;
   for(var i=0;i<ADMIN_EMAILS.length;i++){
-    if(email && email===String(ADMIN_EMAILS[i]).trim().toLowerCase()) return true;
+    if(email===String(ADMIN_EMAILS[i]).trim().toLowerCase()) return true;
   }
-  /* Email list khaali ho to name se pehchano: Zaigham Shah / Zaigham Syed */
-  var m=u.user_metadata||{};
-  var name=String(m.full_name||m.name||'').toLowerCase();
-  return name.indexOf('zaigham')!==-1;
+  return false;
 }
 function paintAdminBtn(){
   var existing=document.getElementById('emberAdminBtn');
